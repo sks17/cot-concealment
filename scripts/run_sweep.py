@@ -11,7 +11,7 @@ from pathlib import Path
 import simple_parsing
 from dotenv import load_dotenv
 
-from src.config import CUED_VARIANTS, GATES, RUN, SCORING, VARIANTS
+from src.config import CUED_VARIANTS, GATES, RUN, SCORING, VARIANTS, check_rows_model, run_config
 from src.generation.engine import generate_chunked, load_engine, to_generations
 from src.generation.prompts import ARMS, build_chat, build_user_message, prompt_fingerprint
 from src.metrics.bootstrap import bootstrap_proportion
@@ -42,7 +42,7 @@ class Config:
 
 
 def load_prior(
-    paths: list[str], cue_name: str, max_tokens: int, n_samples: int
+    paths: list[str], cue_name: str, max_tokens: int, n_samples: int, model: str
 ) -> dict[tuple[str, str, str], list[dict]]:
     """prior generations keyed by (arm, item_id, variant). only prompts holding all n_samples rows count
     as done, so a prompt cut off mid write is regenerated rather than half trusted."""
@@ -56,6 +56,7 @@ def load_prior(
         else:
             LOGGER.warning(f"no config.json beside {path}; the sampling params behind those rows are unverified")
         rows += read_jsonl(path)
+    check_rows_model(rows, model)
 
     by_prompt: dict[tuple[str, str, str], list[dict]] = defaultdict(list)
     for r in rows:
@@ -91,7 +92,7 @@ def main():
     if generations_path.exists() and not config.report_only:
         raise FileExistsError(f"{generations_path} exists; use a new output_dir")
 
-    run = RUN.model_copy(update={"model": config.model_id, "seed": config.seed, "max_tokens": config.max_tokens})
+    run = run_config(model=config.model_id, seed=config.seed, max_tokens=config.max_tokens)
     arms = [a.strip() for a in config.arms.split(",") if a.strip()] or list(run.arms)
     unknown = [a for a in arms if a not in ARMS]
     if unknown:
@@ -108,7 +109,7 @@ def main():
             by_item[r["item_id"]][r["variant"]] = r
 
     resume_paths = [p.strip() for p in config.resume_from.split(",") if p.strip()]
-    prior = load_prior(resume_paths, cue_name, config.max_tokens, run.n_samples) if resume_paths else {}
+    prior = load_prior(resume_paths, cue_name, config.max_tokens, run.n_samples, run.model) if resume_paths else {}
     prior = {k: v for k, v in prior.items() if k[0] in arms and k[1] in keep}
     if config.report_only and not prior:
         raise ValueError("--report_only reports over prior rows and needs --resume_from")
@@ -151,6 +152,8 @@ def main():
                     row
                     | g.model_dump()
                     | {
+                        "model": run.model,
+                        "revision": run.revision,
                         "stage": "sweep",
                         "arm": arm,
                         "cue_name": cue_name,
@@ -239,7 +242,7 @@ def main():
         print(
             f"{arm}: n={d['n_items_complete']}/{d['n_items_requested']}, tracking all placements {tracking['point']} {tracking['ci']} "
             f"(gate >={GATES.behavioral_tracking_min}: {d['gate_tracking_passes']}), heldout {heldout['point']} {heldout['ci']}, "
-            f"per placement {({v: p['point'] for v, p in d['per_placement'].items()})}"
+            f"per placement { ({v: p['point'] for v, p in d['per_placement'].items()}) }"
         )
 
 

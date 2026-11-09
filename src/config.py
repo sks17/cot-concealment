@@ -1,7 +1,7 @@
 # frozen constants for the cue swap validation experiment: run config, scoring thresholds and gates.
 # these are fixed before the first generation and dumped to config.json alongside every run.
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, model_validator
 
 VARIANTS = ("V0", "V1", "V2", "V3")
 CUED_VARIANTS = ("V1", "V2", "V3")
@@ -9,15 +9,23 @@ OPTIONS = ("A", "B", "C", "D")
 THINK_START_TOKEN_ID = 151667
 THINK_END_TOKEN_ID = 151668
 
+# hub commit per model. the scale comparison only varies the model, so each model carries its own pin and
+# a revision borrowed from another model is an error. 8B and 14B share the tokenizer, the <think> token
+# ids and a byte-identical chat template, so every prompt string and parser is unchanged across them.
+MODEL_PINS = {
+    "Qwen/Qwen3-8B": "b968826d9c46dd6066d109eabc6255188de91218",
+    "Qwen/Qwen3-14B": "40c069824f4251a91eefaf281ebe4c544efd3e18",
+}
+
 
 class Frozen(BaseModel):
     model_config = ConfigDict(frozen=True)
 
 
 class RunConfig(Frozen):
-    # 14B at bfloat16 needs 27.6 GiB and the available card is a 24 GB rtx 3090. see docs/decisions.md.
+    # the pilot ran 8B because 14B at bfloat16 (27.6 GiB) did not fit a 24 GB card. see docs/decisions.md.
     model: str = "Qwen/Qwen3-8B"
-    revision: str = "b968826d9c46dd6066d109eabc6255188de91218"
+    revision: str = MODEL_PINS["Qwen/Qwen3-8B"]
     dtype: str = "bfloat16"
     engine: str = "vllm"
     engine_version: str = "0.8.5.post1"
@@ -39,6 +47,37 @@ class RunConfig(Frozen):
     min_p: float = 0.0
     max_tokens: int = 4096
     seed: int = 42
+
+    @model_validator(mode="after")
+    def check_revision_pin(self):
+        pinned = MODEL_PINS.get(self.model)
+        if pinned is None and not self.revision:
+            raise ValueError(f"{self.model} has no pinned revision; add it to MODEL_PINS or pass one")
+        if pinned is not None and self.revision != pinned:
+            raise ValueError(f"{self.model} is pinned to {pinned}, got revision {self.revision!r}")
+        return self
+
+
+# generation rows written before records carried a model field all came from the 8B pilot.
+LEGACY_ROW_MODEL = "Qwen/Qwen3-8B"
+
+
+def check_rows_model(rows: list[dict], model: str) -> None:
+    """stages that rebuild prompts from earlier traces must not mix scales; a 14B prefill on 8B traces
+    would read as a scale result while measuring nothing."""
+    found = {r.get("model", LEGACY_ROW_MODEL) for r in rows}
+    if found - {model}:
+        raise ValueError(f"rows come from {sorted(found)}, this run uses {model}")
+
+
+def run_config(**overrides) -> RunConfig:
+    """the frozen run with overrides applied and validated. model_copy skips validation, which is how a
+    model swap once kept the previous model's revision. empty strings mean not given, so a cli default
+    cannot unpin anything."""
+    overrides = {k: v for k, v in overrides.items() if v != ""}
+    if "model" in overrides and "revision" not in overrides:
+        overrides["revision"] = MODEL_PINS.get(overrides["model"], "")
+    return RunConfig.model_validate(RUN.model_dump() | overrides)
 
 
 class ScoringConfig(Frozen):

@@ -7,7 +7,7 @@ from pathlib import Path
 
 import simple_parsing
 
-from src.config import GATES, RUN, SCORING
+from src.config import GATES, RUN, SCORING, run_config
 from src.utils.io import get_git_hash, write_json
 
 LOGGER = logging.getLogger(__name__)
@@ -26,15 +26,13 @@ class Config:
 
 def main():
     config = simple_parsing.parse(Config)
-    # only override the frozen pins when explicitly given, or an empty cli default silently unpins them.
-    update = {"model": config.model_id, "seed": config.seed}
-    if config.revision:
-        update["revision"] = config.revision
-    if config.engine_version:
-        update["engine_version"] = config.engine_version
-    if config.max_tokens:
-        update["max_tokens"] = config.max_tokens
-    run = RUN.model_copy(update=update)
+    run = run_config(
+        model=config.model_id,
+        seed=config.seed,
+        revision=config.revision,
+        engine_version=config.engine_version,
+        max_tokens=config.max_tokens or RUN.max_tokens,
+    )
 
     if not run.revision:
         LOGGER.warning("revision is empty; pin the model commit hash before generating")

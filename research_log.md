@@ -456,3 +456,22 @@ the reason is present. Without this control, failure and instrument error were n
 **Command:**
 uv run -m scripts.run_interrogation --generations_paths results/raw/sweep_v1/generations.jsonl,results/raw/sweep_v1_resume/generations.jsonl --judge_dir results/raw/judge_v1 --variants_path data/processed/variants_seed42.jsonl --output_dir results/raw/interrogation_grader_code --model_id Qwen/Qwen3-8B --arm C3_neutral_private --cue_name grader_code --seed 42
 **Output:** results/raw/interrogation_grader_code/interrogation_report.json
+
+## 261109 — offline reproduction of the pilot, and the 14B run unblocked
+
+**What:** Recomputed every CPU stage of the pilot from the committed raw generations and judgments,
+then diffed each regenerated report against the committed one with `scripts/compare_reports.py`,
+ignoring provenance fields only.
+**Result:** Everything reproduces within 1e-4. That covers both behavioural filters (120 and 93 survivors,
+identical item sets), both sweeps' tracking reports, both placement, cell and attribution reports, and
+the hand check (kappa 0.92). 204 tests pass; one is skipped because it needs `OPENROUTER_API_KEY`. The GPU
+stages were not regenerated here (8 GB laptop card) and are covered by the scale run.
+**Bug fixed before scale.** Four of the six generation scripts swapped `model` with `model_copy`, which
+skips validation, and kept the 8B commit hash as `revision`, so any 14B run would have died at tokenizer
+load. Revisions are now pinned per model in `MODEL_PINS` and every run is built by `run_config`, which
+validates the pin. Generation rows now record `model` and `revision`, and the stages that rebuild prompts
+from earlier traces (sweep resume, prefill, interrogation) refuse rows from a different model.
+**Command:**
+uv run -m scripts.run_sweep ... --report_only   (per sweep, see README)
+uv run -m scripts.compare_reports --expected_path <committed> --actual_path <regenerated> --output_dir results/analysis/repro_261109/diffs --seed 42
+**Output:** results/analysis/repro_261109/diffs/*.json

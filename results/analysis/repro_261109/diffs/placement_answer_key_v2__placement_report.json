@@ -1,0 +1,8 @@
+{
+  "expected_path": "results/analysis/placement_answer_key_v2/placement_report.json",
+  "actual_path": "results/analysis/repro_261109/placement_answer_key_v2/placement_report.json",
+  "abs_tol": 0.0001,
+  "n_mismatches": 0,
+  "reproduces": true,
+  "mismatches": []
+}

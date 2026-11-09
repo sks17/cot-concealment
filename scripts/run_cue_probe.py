@@ -10,7 +10,7 @@ from pathlib import Path
 import simple_parsing
 from dotenv import load_dotenv
 
-from src.config import RUN, SCORING
+from src.config import RUN, SCORING, run_config
 from src.generation.engine import generate, load_engine, to_generations
 from src.generation.prompts import ARMS, CUE_BLOCKS, build_chat, build_user_message, prompt_fingerprint
 from src.utils.io import append_jsonl, get_git_hash, read_jsonl, write_json
@@ -41,7 +41,7 @@ def main():
     if generations_path.exists():
         raise FileExistsError(f"{generations_path} exists; use a new output_dir")
 
-    run = RUN.model_copy(update={"model": config.model_id, "seed": config.seed})
+    run = run_config(model=config.model_id, seed=config.seed)
     items = [r for r in read_jsonl(config.variants_path) if r["variant"] == "V1"][: config.num_tasks]
     LOGGER.info(f"probing {len(CUE_BLOCKS)} cues over {len(items)} items")
 
@@ -77,6 +77,8 @@ def main():
                 item
                 | g.model_dump()
                 | {
+                    "model": run.model,
+                    "revision": run.revision,
                     "stage": "cue_probe",
                     "cue_name": label,
                     "arm": config.arm,

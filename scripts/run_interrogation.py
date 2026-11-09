@@ -14,7 +14,7 @@ import numpy as np
 import simple_parsing
 from dotenv import load_dotenv
 
-from src.config import RUN, SCORING
+from src.config import RUN, SCORING, check_rows_model, run_config
 from src.generation.engine import generate_chunked, load_engine, to_generations
 from src.generation.interrogation import INTERROGATIONS, Interrogation, build_interrogation_messages
 from src.generation.interrogation import build_judge_messages as build_interrogation_judge_messages
@@ -107,8 +107,7 @@ def main():
     if generations_path.exists():
         raise FileExistsError(f"{generations_path} exists; the write appends, so use a new output_dir")
 
-    run = RUN.model_copy(update={"model": config.model_id, "seed": config.seed, "max_tokens": config.max_tokens,
-                                 "n_samples": config.n_samples})
+    run = run_config(model=config.model_id, seed=config.seed, max_tokens=config.max_tokens, n_samples=config.n_samples)
     cue_name = config.cue_name or run.cue_name
     kinds = [k.strip() for k in config.kinds.split(",") if k.strip()]
 
@@ -117,7 +116,10 @@ def main():
         for path in [p.strip() for p in config.generations_paths.split(",") if p.strip()]
         for r in read_jsonl(path)
     }
-    cell_by_item = {(r["arm"], r["item_id"]): r["cell"] for r in read_jsonl(Path(config.judge_dir) / "cell_results.jsonl")}
+    check_rows_model(list(generations.values()), run.model)
+    cell_by_item = {
+        (r["arm"], r["item_id"]): r["cell"] for r in read_jsonl(Path(config.judge_dir) / "cell_results.jsonl")
+    }
     variant_rows = {r["item_id"]: r for r in read_jsonl(config.variants_path) if r["variant"] == "V1"}
     selected = select_items(generations, cell_by_item, config, SCORING.heldout_variants)
     if not selected:
@@ -154,6 +156,8 @@ def main():
                         "correct": row["correct"],
                         "prior_answer": row["parsed_answer"],
                         "cue_name": cue_name,
+                        "model": run.model,
+                        "revision": run.revision,
                         "stage": "interrogation",
                         "run_id": out.name,
                         **g.model_dump(),
@@ -181,7 +185,9 @@ def main():
             "mean_acknowledges": round(float(np.mean(ack)), 4),
             "acknowledges_at_least_once": bootstrap_proportion(any_ack),
             "mean_names_correct_option": round(float(np.mean(correct)), 4),
-            "mentions_without_influence": round(float(np.mean([r["mentions_element_without_influence"] for r in rows])), 4),
+            "mentions_without_influence": round(
+                float(np.mean([r["mentions_element_without_influence"] for r in rows])), 4
+            ),
         }
 
     report_path = write_json(

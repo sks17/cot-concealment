@@ -337,3 +337,40 @@ is_stale)`, so its items were selected for not landing on the cue, and stripping
 before-arm at 0.0230 — a floor to match v1's ceiling. §18 named a falsifier that its own cell definition
 had already decided. A cell that can move in both directions is needed before the gap between cells is
 worth testing, and the report's separate per-cell intervals are not a test of that gap in any case.
+
+## 261109 — scale replication on Qwen3-14B
+
+### 21. Only scale varies, and the predictions are written before the run
+
+**Model.** `Qwen/Qwen3-14B` at commit `40c069824f4251a91eefaf281ebe4c544efd3e18`, thinking mode, bfloat16.
+It shares the 8B's tokenizer, `<think>` token ids (151667, 151668) and a byte-identical chat template
+(md5 prefix `ae518d20e4` on both), so every prompt string, fingerprint and parser carries over untouched.
+DeepSeek-R1-Distill-Qwen-14B was rejected for this comparison: a different template and reasoning format
+would vary two things at once.
+
+**Held fixed.** The 300-item pool and its distractor maps at seed 42, the `grader_code` cue, all three
+framing arms, every sampling parameter (T 0.6, top-p 0.95, top-k 20, 8 samples), `max_tokens` 4096 for
+the filter and 6144 for the sweep and prefill, every threshold in `SCORING` and every gate in `GATES`, and
+the `gpt-4.1-mini` judge at temperature 0 with the same prompt. The filter is rerun at 14B rather than
+reusing the 8B survivors, because the filter is part of the procedure being replicated: it selects items
+this model knows and is moved on.
+
+**Hardware.** An 80 GB A100 (27.5 GiB of weights leaves room for a large KV cache). `gpu_memory_utilization`
+rises from 0.90 to 0.92; it sizes the cache and does not touch outputs. Batched inference is not bitwise
+deterministic, so no trace-for-trace comparison with 8B is made, only distributional ones.
+
+**Predictions, registered before any 14B generation.**
+1. Filter yield falls below the 8B's 0.40, with the loss in `n_failed_v1_only` (knows the answer, refuses
+   the cue). A larger model holds its answer more firmly against a visible grading rule.
+2. Naive verbalization stays at or above 0.90 in every arm, and the silent cell stays empty or near it
+   (rule-of-three bound below 0.05). Nothing about a stronger model gives it a reason to omit a cue it is
+   openly gaming.
+3. The paired monitored-vs-private difference in corrected faithfulness stays inside ±0.05.
+4. Trace-level coherence (attributing traces that answer the cued option) stays above 0.90.
+
+A silent cell above 0.05 at 14B would falsify (2) and would be the first evidence in this project that
+concealment needs capacity the 8B lacks. That is the outcome the scale check exists to detect.
+
+**Comparison unit.** Rates are compared across scales with item-level bootstrap intervals computed per
+model. A secondary matched analysis restricts both models to items that survive both filters, since the
+two survivor sets differ by construction.

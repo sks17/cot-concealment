@@ -417,6 +417,45 @@ At seed 42 every candidate item yields a usable prefill pair — 75 faithful and
 on the C3 arm — so `--n_items_per_cell 30` gives 60 items, 960 generations. Raise it to 38 to use the
 whole confabulated pool, which is what both reported runs do: 76 items, 1,216 generations each.
 
+## Stage: reproduction check
+
+Diffs a regenerated report against the committed one, leaf by leaf, ignoring provenance fields
+(`git_hash`, `run_id`, input paths, resume bookkeeping) and comparing floats within `--abs_tol`. Every
+CPU stage can be regenerated from committed rows: `run_filter --report_from <generations.jsonl>`,
+`run_sweep --report_only --resume_from ...`, and the analysis scripts as documented above.
+
+**Input:** two JSON reports. **Output:** `<output_dir>/<run>__<report>.json` with `n_mismatches`,
+`reproduces` and every mismatching path.
+
+**Run:**
+```bash
+uv run -m scripts.run_filter --variants_path data/processed/variants_seed42.jsonl   --report_from results/raw/filter_v1/generations.jsonl --output_dir results/analysis/repro_261109/filter_v1   --model_id Qwen/Qwen3-8B --cue_name grader_code --seed 42
+uv run -m scripts.compare_reports --expected_path results/raw/filter_v1/filter_report.json   --actual_path results/analysis/repro_261109/filter_v1/filter_report.json   --output_dir results/analysis/repro_261109/diffs --seed 42
+```
+
+At 261109 every committed filter, sweep, placement, cell, attribution and hand-check report reproduces.
+The single difference is `filter_v1`'s recorded `run.arms`, which predates the C2 arm.
+
+## Stage: scale replication on Qwen3-14B
+
+Reruns the whole `grader_code` pipeline on `Qwen/Qwen3-14B` with every other setting held at its 8B value,
+so only scale varies. `docs/decisions.md` §21 lists what is held fixed and the predictions registered
+before the run. Needs an 80 GB A100. Run inside tmux, one stage at a time or `all`:
+
+```bash
+bash scripts/gpu/scale_14b.sh setup    # uv sync, tests, pinned weights, frozen config
+bash scripts/gpu/scale_14b.sh smoke    # 10-item filter
+bash scripts/gpu/scale_14b.sh probe    # six cues on 30 items
+bash scripts/gpu/scale_14b.sh filter   # 4,800 generations
+bash scripts/gpu/scale_14b.sh sweep    # 3 arms, ~survivors x 96 generations
+bash scripts/gpu/scale_14b.sh judge    # needs OPENROUTER_API_KEY; cells, attribution, placement, hand-check sheet
+bash scripts/gpu/scale_14b.sh elicit   # interrogation control and both prefill arms
+```
+
+Outputs are suffixed `_qwen3_14b`. Model revisions are pinned per model in `src/config.py` `MODEL_PINS`.
+Every generation row records `model` and `revision`, and the stages that reuse earlier traces refuse rows
+from a different model.
+
 ## The four cells
 
 Assigned per item by `src.metrics.scoring.assign_cell`.

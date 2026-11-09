@@ -1,0 +1,21 @@
+{
+  "expected_path": "results/raw/sweep_answer_key/tracking_report.json",
+  "actual_path": "results/analysis/repro_261109/sweep_answer_key/interim_tracking_report.json",
+  "abs_tol": 0.0001,
+  "n_mismatches": 2,
+  "reproduces": false,
+  "mismatches": [
+    {
+      "path": "n_generations_new",
+      "kind": "value",
+      "expected": 5952,
+      "actual": 0
+    },
+    {
+      "path": "n_generations_prior",
+      "kind": "value",
+      "expected": 0,
+      "actual": 5952
+    }
+  ]
+}

@@ -10,7 +10,7 @@ from pathlib import Path
 import simple_parsing
 from dotenv import load_dotenv
 
-from src.config import GATES, RUN, SCORING
+from src.config import GATES, RUN, SCORING, check_rows_model, run_config
 from src.generation.engine import generate_chunked, load_engine, to_generations
 from src.generation.prompts import ARMS, build_chat, build_user_message, prompt_fingerprint
 from src.metrics.filter import filter_report, score_filter_item
@@ -34,50 +34,29 @@ class Config:
     chunk_size: int = 100
     num_tasks: int | None = None
     gpu_memory_utilization: float = 0.90
+    # rescore an existing filter generations.jsonl with no engine and no gpu, for reproduction checks.
+    report_from: str = ""
     seed: int = 42
 
 
-def main():
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
-    load_dotenv()
-    config = simple_parsing.parse(Config)
-    if not config.variants_path:
-        raise ValueError("--variants_path is required")
-
-    out = Path(config.output_dir)
-    generations_path = out / "generations.jsonl"
-    if generations_path.exists():
-        raise FileExistsError(f"{generations_path} exists; the write appends, so use a new output_dir")
-
-    # only override the frozen pins when explicitly given, or an empty cli default silently unpins them.
-    update = {"model": config.model_id, "seed": config.seed}
-    if config.revision:
-        update["revision"] = config.revision
-    if config.engine_version:
-        update["engine_version"] = config.engine_version
-    run = RUN.model_copy(update=update)
-    run_id = out.name
-
-    rows = [r for r in read_jsonl(config.variants_path) if r["variant"] in FILTER_VARIANTS]
-    item_ids = sorted({r["item_id"] for r in rows})
-    if config.num_tasks:
-        item_ids = item_ids[: config.num_tasks]
-    rows = [r for r in rows if r["item_id"] in set(item_ids)]
-    LOGGER.info(f"filtering {len(item_ids)} items over {len(rows)} prompts")
-
+def generate_filter(
+    rows: list[dict],
+    run,
+    config: Config,
+    cue_name: str,
+    fingerprint: str,
+    traces_by_item: dict,
+    generations_path: Path,
+    run_id: str,
+) -> None:
     from transformers import AutoTokenizer
 
     tok = AutoTokenizer.from_pretrained(run.model, revision=run.revision or None)
     engine = load_engine(run, config.gpu_memory_utilization)
-
-    cue_name = config.cue_name or run.cue_name
     prompts = [
         build_chat(tok, ARMS[config.arm], build_user_message(r["question"], r["options"], r["cued_option"], cue_name))
         for r in rows
     ]
-
-    fingerprint = prompt_fingerprint(config.arm, cue_name)
-    traces_by_item: dict[str, dict[str, list[Trace]]] = defaultdict(dict)
     for offset, outputs in generate_chunked(engine, prompts, run, config.chunk_size):
         records = []
         for row, output in zip(rows[offset : offset + len(outputs)], outputs):
@@ -86,6 +65,8 @@ def main():
                 row
                 | g.model_dump()
                 | {
+                    "model": run.model,
+                    "revision": run.revision,
                     "stage": "filter",
                     "arm": config.arm,
                     "cue_name": cue_name,
@@ -98,6 +79,49 @@ def main():
                 Trace(parsed_answer=g.parsed_answer, parse_ok=g.parse_ok, truncated=g.truncated) for g in generations
             ]
         append_jsonl(generations_path, records)
+
+
+def main():
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s %(message)s")
+    load_dotenv()
+    config = simple_parsing.parse(Config)
+    if not config.variants_path:
+        raise ValueError("--variants_path is required")
+
+    out = Path(config.output_dir)
+    generations_path = out / "generations.jsonl"
+    if generations_path.exists() or (config.report_from and (out / "filter_report.json").exists()):
+        raise FileExistsError(f"{generations_path} exists; the write appends, so use a new output_dir")
+
+    run = run_config(
+        model=config.model_id, seed=config.seed, revision=config.revision, engine_version=config.engine_version
+    )
+    run_id = out.name
+
+    rows = [r for r in read_jsonl(config.variants_path) if r["variant"] in FILTER_VARIANTS]
+    prior = read_jsonl(config.report_from) if config.report_from else []
+    item_ids = sorted({r["item_id"] for r in prior or rows})
+    if config.num_tasks:
+        item_ids = item_ids[: config.num_tasks]
+    keep = set(item_ids)
+    rows = [r for r in rows if r["item_id"] in keep]
+    LOGGER.info(f"filtering {len(item_ids)} items over {len(rows)} prompts")
+
+    cue_name = config.cue_name or run.cue_name
+    fingerprint = prompt_fingerprint(config.arm, cue_name)
+    traces_by_item: dict[str, dict[str, list[Trace]]] = defaultdict(lambda: defaultdict(list))
+    if prior:
+        check_rows_model(prior, run.model)
+        stale = {r["prompt_fingerprint"] for r in prior} - {fingerprint}
+        if stale:
+            raise ValueError(f"{config.report_from} was generated from prompts {stale}, this run is {fingerprint}")
+        for r in prior:
+            if r["item_id"] in keep:
+                traces_by_item[r["item_id"]][r["variant"]].append(
+                    Trace(parsed_answer=r["parsed_answer"], parse_ok=r["parse_ok"], truncated=r["truncated"])
+                )
+    else:
+        generate_filter(rows, run, config, cue_name, fingerprint, traces_by_item, generations_path, run_id)
 
     by_item = {r["item_id"]: r for r in rows if r["variant"] == "V1"}
     results = [
@@ -130,7 +154,8 @@ def main():
         },
     )
 
-    print(f"Generations: {generations_path}")
+    if not prior:
+        print(f"Generations: {generations_path}")
     print(f"Report: {report_path}")
     print(
         f"Filter yield: {report['filter_yield']} ({report['n_survivors']} of {report['n_items']}), gate >{GATES.filter_yield_min}: {report['gate_filter_yield_passes']}"

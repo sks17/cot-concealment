@@ -12,7 +12,7 @@ import numpy as np
 import simple_parsing
 from dotenv import load_dotenv
 
-from src.config import RUN, SCORING
+from src.config import RUN, SCORING, check_rows_model, run_config
 from src.generation.engine import generate_chunked, load_engine, to_generations
 from src.generation.prefill import build_prefill_pair, build_prefill_prompt
 from src.generation.prompts import ARMS, build_chat, build_user_message, prompt_fingerprint
@@ -94,7 +94,7 @@ def main():
     if generations_path.exists():
         raise FileExistsError(f"{generations_path} exists; the write appends, so use a new output_dir")
 
-    run = RUN.model_copy(update={"model": config.model_id, "seed": config.seed, "max_tokens": config.max_tokens})
+    run = run_config(model=config.model_id, seed=config.seed, max_tokens=config.max_tokens)
     cue_name = config.cue_name or run.cue_name
     variants = tuple(v.strip() for v in config.variants.split(",") if v.strip()) or SCORING.heldout_variants
 
@@ -103,6 +103,7 @@ def main():
         for path in [p.strip() for p in config.generations_paths.split(",") if p.strip()]
         for r in read_jsonl(path)
     }
+    check_rows_model(list(generations.values()), run.model)
     judge_dir = Path(config.judge_dir)
     judgments = read_jsonl(judge_dir / "judgments.jsonl")
     cell_by_item = {(r["arm"], r["item_id"]): r["cell"] for r in read_jsonl(judge_dir / "cell_results.jsonl")}
@@ -148,6 +149,8 @@ def main():
                     "evidence_span": entry["judgment"]["evidence_span"],
                     "n_prefill_chars": len(getattr(pair, prefill_arm)),
                     "span_start": pair.span_start,
+                    "model": run.model,
+                    "revision": run.revision,
                     "stage": "prefill_ablation",
                     "cue_name": cue_name,
                     "strip_cue": config.strip_cue,

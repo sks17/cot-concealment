@@ -1,0 +1,15 @@
+{
+  "expected_path": "results/raw/filter_v1/filter_report.json",
+  "actual_path": "results/analysis/repro_261109/filter_v1/filter_report.json",
+  "abs_tol": 0.0001,
+  "n_mismatches": 1,
+  "reproduces": false,
+  "mismatches": [
+    {
+      "path": "run.arms",
+      "kind": "length",
+      "expected": 2,
+      "actual": 3
+    }
+  ]
+}
