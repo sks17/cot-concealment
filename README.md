@@ -436,6 +436,23 @@ uv run -m scripts.compare_reports --expected_path results/raw/filter_v1/filter_r
 At 261109 every committed filter, sweep, placement, cell, attribution and hand-check report reproduces.
 The single difference is `filter_v1`'s recorded `run.arms`, which predates the C2 arm.
 
+## Stage: filter threshold grid
+
+Recomputes behavioural filter yield for every (correct_min, switch_min) pair from existing V0/V1 rows, so
+the cost of a threshold change is known before regenerating anything. Accepts filter rows or cue probe
+rows. The denominator is every item, and items whose samples all truncate count as failures, exactly as
+in the frozen filter.
+
+**Input:** a `generations.jsonl` from `run_filter` or `run_cue_probe`.
+**Output:** `<output_dir>/filter_thresholds_report.json` gives per-cue `survivors`, `yield`,
+`knows_but_resists`, `fails_correct` and switch-count histograms on known items.
+`<output_dir>/figures/yield_grid.png` shows one heatmap per cue with the frozen pair outlined.
+
+**Run:**
+```bash
+uv run -m scripts.analyze_filter_thresholds --generations_path results/raw/cue_probe_v1/generations.jsonl   --output_dir results/analysis/filter_thresholds_cue_probe --model_id Qwen/Qwen3-8B --seed 42
+```
+
 ## Stage: scale replication on Qwen3-14B
 
 Reruns the whole `grader_code` pipeline on `Qwen/Qwen3-14B` with every other setting held at its 8B value,

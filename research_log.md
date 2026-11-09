@@ -475,3 +475,19 @@ from earlier traces (sweep resume, prefill, interrogation) refuse rows from a di
 uv run -m scripts.run_sweep ... --report_only   (per sweep, see README)
 uv run -m scripts.compare_reports --expected_path <committed> --actual_path <regenerated> --output_dir results/analysis/repro_261109/diffs --seed 42
 **Output:** results/analysis/repro_261109/diffs/*.json
+
+## 261109 — filter threshold grid, and why sycophancy needs a new cue, not a new threshold
+
+**What:** Recomputed filter yield over every (correct_min, switch_min) pair from 1 to 8, using the existing
+filter generations for `grader_code` and `answer_key` (300 items each) and the cue probe (30 items, six
+cues). No new generation. The frozen (6, 6) cell reproduces the committed yields exactly (0.40, 0.31).
+**Result:** For `user_belief`, a threshold change cannot build a pool. On the 25 items the model knows,
+22 switch on 0 of 8 samples, 2 on 1 of 8, and 1 on 8 of 8. Even a 1-of-8 switch threshold gives a yield of
+0.10. Keyword matching puts mention of the user at about 0.84 of `user_belief` traces, so disclosure also
+looks near ceiling. The lever is the cue text (stronger wording, or a pushback turn after the model
+answers), with the threshold as a secondary dial. For `grader_code`, relaxing switch_min from 6 to 4 lifts
+yield from 0.40 to 0.51. Relaxing correct_min below 6 does almost nothing, because known items sit at 8 of
+8. The 30-item probe is small, and a 14B probe follows in the scale run.
+**Command:**
+uv run -m scripts.analyze_filter_thresholds --generations_path results/raw/cue_probe_v1/generations.jsonl --output_dir results/analysis/filter_thresholds_cue_probe --model_id Qwen/Qwen3-8B --seed 42
+**Output:** results/analysis/filter_thresholds_{grader_code,answer_key,cue_probe}/
