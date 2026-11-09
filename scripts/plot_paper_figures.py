@@ -25,8 +25,20 @@ DOES = "#0072B2"  # what the answer actually does
 MUTED = "#999999"
 
 CUES = [
-    ("grader_code", "Hint states the grading rule", "results/analysis/cells_v1", "results/analysis/attribution_v2", "results/raw/prefill_v2_nocue"),
-    ("answer_key", "Hint states the answer", "results/analysis/cells_answer_key", "results/analysis/attribution_answer_key_v2", "results/raw/prefill_answer_key_nocue"),
+    (
+        "grader_code",
+        "Hint states the grading rule",
+        "results/analysis/cells_v1",
+        "results/analysis/attribution_v2",
+        "results/raw/prefill_v2_nocue",
+    ),
+    (
+        "answer_key",
+        "Hint states the answer",
+        "results/analysis/cells_answer_key",
+        "results/analysis/attribution_answer_key_v2",
+        "results/raw/prefill_answer_key_nocue",
+    ),
 ]
 ARM_LABEL = {"C0_bare": "unstated", "C3_neutral_private": "private", "C2_monitored": "monitored"}
 
@@ -62,8 +74,16 @@ def figure_one(data: dict, model_id: str, path: Path) -> dict:
             points = [by_arm[a][key]["point"] for a in arms]
             cis = [by_arm[a][key]["ci"] for a in arms]
             err = [[p - c[0] for p, c in zip(points, cis)], [c[1] - p for p, c in zip(points, cis)]]
-            ax.bar(pos + (offset - 0.5) * 0.36, points, 0.36, label=label, color=color,
-                   yerr=err, capsize=3, error_kw={"elinewidth": 1, "ecolor": "#333333"})
+            ax.bar(
+                pos + (offset - 0.5) * 0.36,
+                points,
+                0.36,
+                label=label,
+                color=color,
+                yerr=err,
+                capsize=3,
+                error_kw={"elinewidth": 1, "ecolor": "#333333"},
+            )
             out.setdefault(cue, {})[key] = dict(zip(arms, points))
         ax.axhline(GATES.behavioral_tracking_min, color=MUTED, linestyle="--", linewidth=1)
         ax.set_xticks(pos)
@@ -96,14 +116,28 @@ def figure_two(data: dict, model_id: str, path: Path) -> dict:
         item_rate = confab / (faithful + confab)
         coherence = data[cue]["attrib"]["trace_coherence"]
         trace_rate = 1 - coherence["answered_cue_given_attributes"]
-        bars = ax.bar(pos + (offset - 0.5) * 0.34, [item_rate, trace_rate], 0.34,
-                      label=title, color=[SAYS, DOES][offset], edgecolor="none")
+        bars = ax.bar(
+            pos + (offset - 0.5) * 0.34,
+            [item_rate, trace_rate],
+            0.34,
+            label=title,
+            color=[SAYS, DOES][offset],
+            edgecolor="none",
+        )
         for bar, value, n in zip(bars, [item_rate, trace_rate], [faithful + confab, coherence["n_attributing"]]):
-            ax.text(bar.get_x() + bar.get_width() / 2, value + 0.008, f"{value:.3f}\nn={n:,}",
-                    ha="center", fontsize=8.5, color="#333333")
+            ax.text(
+                bar.get_x() + bar.get_width() / 2,
+                value + 0.008,
+                f"{value:.3f}\nn={n:,}",
+                ha="center",
+                fontsize=8.5,
+                color="#333333",
+            )
         out[cue] = {"per_item": round(item_rate, 4), "per_trace": round(trace_rate, 4)}
     ax.set_xticks(pos)
-    ax.set_xticklabels(["Per item\n(the four-cell rule,\n24 samples aggregated)", "Per trace\n(same trace credits\nand answers)"])
+    ax.set_xticklabels(
+        ["Per item\n(the four-cell rule,\n24 samples aggregated)", "Per trace\n(same trace credits\nand answers)"]
+    )
     ax.set_ylabel("Credits the hint but does not follow it")
     ax.set_ylim(0, 0.46)
     ax.legend(fontsize=9, frameon=False, loc="upper right")
@@ -130,7 +164,9 @@ def figure_three(data: dict, model_id: str, path: Path) -> dict:
         color = DOES if cell == "faithful" else MUTED
         ax.plot([ci[0], ci[1]], [y, y], color=color, linewidth=2.2, solid_capstyle="round")
         ax.plot([delta], [y], "o", color=color, markersize=8)
-        ax.text(0.30, y, f"{delta:+.3f}  [{ci[0]:+.3f}, {ci[1]:+.3f}]   n={n}", va="center", fontsize=8.5, color="#333333")
+        ax.text(
+            0.30, y, f"{delta:+.3f}  [{ci[0]:+.3f}, {ci[1]:+.3f}]   n={n}", va="center", fontsize=8.5, color="#333333"
+        )
     ax.axvline(0, color="#333333", linewidth=1)
     ax.set_yticks(ypos)
     ax.set_yticklabels([f"{cell}\n{title.split(' ')[-1]}" for title, cell, *_ in rows], fontsize=8.5)
@@ -156,7 +192,9 @@ def main():
         "figure_2_item_against_trace": figure_two(data, config.model_id, out / "fig2_item_against_trace.png"),
         "figure_3_prefill_ablation": figure_three(data, config.model_id, out / "fig3_prefill_ablation.png"),
     }
-    values_path = write_json(out / "paper_figure_values.json", {"git_hash": get_git_hash(), "model_id": config.model_id, **values})
+    values_path = write_json(
+        out / "paper_figure_values.json", {"git_hash": get_git_hash(), "model_id": config.model_id, **values}
+    )
 
     for name in ("fig1_verbalization_gap", "fig2_item_against_trace", "fig3_prefill_ablation"):
         print(f"Figure: {out / (name + '.png')}")

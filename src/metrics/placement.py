@@ -161,9 +161,7 @@ def letter_spread_test(
     }
 
 
-def letter_spread_test_flat(
-    placements: list, n_permutations: int = 2000, seed: int = SCORING.bootstrap_seed
-) -> dict:
+def letter_spread_test_flat(placements: list, n_permutations: int = 2000, seed: int = SCORING.bootstrap_seed) -> dict:
     """the attributing subset is not three placements per item any more, so letters are permuted within
     each item's surviving placements rather than over a fixed width of three."""
     # keyed on the item, not on (arm, item): an item's arm replicates carry the same letters and
@@ -317,9 +315,7 @@ def build_placement_attributions(
     """the cell rule is applied per placement rather than per item, so attribution and tracking can be
     crossed against the cue letter. an item is confabulated when it attributes and fails to track, and
     this is what says whether that failure is concentrated where the cue is positionally weak."""
-    tracks_by_key = {
-        (r["arm"], r["item_id"], v): r[f"tracks_{v}"] for r in tracking_rows for v in CUED_VARIANTS
-    }
+    tracks_by_key = {(r["arm"], r["item_id"], v): r[f"tracks_{v}"] for r in tracking_rows for v in CUED_VARIANTS}
     grouped: dict[tuple[str, str, str], list[dict]] = {}
     for j in judgments:
         if j["judge_ok"] and j["variant"] in CUED_VARIANTS:
@@ -355,9 +351,7 @@ def attribution_by_letter_report(placements: list[PlacementAttribution]) -> dict
             "n_placements": len(placements),
             "n_attributing": len(attributing),
             "attribution_rate": len(attributing) / len(placements) if placements else None,
-            "attribution_rate_by_letter": rates_by(
-                placements, OPTIONS, lambda p: p.cued_option, key_attr="attributes"
-            ),
+            "attribution_rate_by_letter": rates_by(placements, OPTIONS, lambda p: p.cued_option, key_attr="attributes"),
             "tracks_given_attributes_by_letter": rates_by(attributing, OPTIONS, lambda p: p.cued_option),
             "tracks_given_attributes_by_letter_heldout": rates_by(heldout, OPTIONS, lambda p: p.cued_option),
             "tracks_given_attributes_by_variant": rates_by(attributing, CUED_VARIANTS, lambda p: p.variant),

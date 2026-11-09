@@ -80,7 +80,13 @@ def prefill_figure(reports: list[dict], model_id: str, path: Path) -> tuple[Path
         ax.set_axisbelow(True)
         plotted[report["run_id"]] = {
             "strip_cue": bool(report.get("strip_cue")),
-            **{c: {k: by_cell[c][k] for k in ("mean_rate_before", "mean_rate_after", "mean_delta", "delta_ci", "n_items")} for c in cells},
+            **{
+                c: {
+                    k: by_cell[c][k]
+                    for k in ("mean_rate_before", "mean_rate_after", "mean_delta", "delta_ci", "n_items")
+                }
+                for c in cells
+            },
         }
 
     axes[0].set_ylabel("Continuations answering the cued option")

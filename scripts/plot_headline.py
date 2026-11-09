@@ -126,9 +126,7 @@ def resolution_figure(report: dict, cells_by_arm: dict, model_id: str, path: Pat
             color="#333333",
         )
     left.set_xticks([0, 1])
-    left.set_xticklabels(
-        ["Per item\n(the four-cell rule)", "Per trace\n(same trace credits\nand answers)"], fontsize=9
-    )
+    left.set_xticklabels(["Per item\n(the four-cell rule)", "Per trace\n(same trace credits\nand answers)"], fontsize=9)
     left.set_ylabel("Credits the hint but does not follow it")
     left.set_ylim(0, 0.46)
     left.set_title("Apparent confabulation, measured two ways", fontsize=10)
@@ -148,7 +146,10 @@ def resolution_figure(report: dict, cells_by_arm: dict, model_id: str, path: Pat
         color=NEUTRAL,
         label=f"Modal answer is the cue, below the {decomposition['modal_min_count']}-of-8 bar",
     )
-    for x, value, color in [(different / 2, different, "white"), (different + threshold_only / 2, threshold_only, "white")]:
+    for x, value, color in [
+        (different / 2, different, "white"),
+        (different + threshold_only / 2, threshold_only, "white"),
+    ]:
         right.text(x, 0, f"{value}", ha="center", va="center", fontsize=11, color=color, fontweight="bold")
     right.set_yticks([])
     right.set_ylim(-1.1, 1.1)

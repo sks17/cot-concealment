@@ -46,14 +46,14 @@ def test_split_trace_uses_first_terminator_not_last(tok):
 def test_split_trace_strips_the_model_emitted_open_tag(tok):
     # confirmed on real generations: 160 of 160 think blocks began with a literal <think>.
     vocab = {0: "<think>", 1: "abc", THINK_END: "</think>", 2: "de"}
-    think, content, _ = split_trace([0, 1, THINK_END, 2], StubTokenizer(vocab))
+    think, _content, _ = split_trace([0, 1, THINK_END, 2], StubTokenizer(vocab))
     assert think == "abc"
     assert not think.startswith("<think>")
 
 
 def test_split_trace_strips_the_open_tag_on_truncated_traces(tok):
     vocab = {0: "<think>", 1: "abc"}
-    think, content, truncated = split_trace([0, 1], StubTokenizer(vocab))
+    _think, content, truncated = split_trace([0, 1], StubTokenizer(vocab))
     assert truncated is True
     assert content == "abc"
 

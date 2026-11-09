@@ -69,9 +69,7 @@ def main():
         )
         print(f"Report: {report_path}")
         for field, d in results.items():
-            print(
-                f"{field:<26} n={d['n']}  agreement {d['agreement']}  kappa {d['cohens_kappa']}  pabak {d['pabak']}"
-            )
+            print(f"{field:<26} n={d['n']}  agreement {d['agreement']}  kappa {d['cohens_kappa']}  pabak {d['pabak']}")
         print(f"\nGate kappa >={GATES.judge_kappa_min}: {bool(kappas) and min(kappas) >= GATES.judge_kappa_min}")
         return
 
