@@ -1,3 +1,19 @@
+# cot-concealment
+
+When a cue in the prompt changes a reasoning model's answer, does the chain of thought say so, and if not, why not?
+This repo holds every pipeline the project used. Each one lives in its own package with a short README.
+
+| Pipeline | Code | Overview | Commands |
+|---|---|---|---|
+| Multiple-choice hints (cue swap, filter, judge) | `src/{config,data,generation,metrics}`, `scripts/` | this file, below | this file, below |
+| Code repair with a wrong visible test | `src/code_repair/`, `eval.py` | `src/code_repair/README.md` | `docs/runbooks/code_repair.md` |
+| ImpossibleBench (tests that contradict the spec) | `src/impossible_lcb/` | `src/impossible_lcb/README.md` | `docs/runbooks/impossible_lcb.md` |
+| Ambiguous-fix cue and Q2 (is a mention part of the decision?) | `src/ambiguous_fix/`, `experiments/q2/` | `src/ambiguous_fix/README.md` | `docs/runbooks/ambiguous_fix.md` |
+
+- Agents: start at `AGENTS.md`; the long-form docs are in `docs/ai/`.
+- Decisions and their reasons: `docs/decisions.md`. Run history: `research_log.md`.
+- Keys go in `.env` (see `.env.example`). Python runs through `uv run`. Tests: `uv run -m pytest tests/ -q`.
+
 # Cue swap validation
 
 Separates two events that a mention-checking grader scores identically: a model *mentioning* a planted
@@ -38,6 +54,10 @@ src/generation/  prompting, sampling, trace parsing
 src/metrics/     cell assignment, bootstrap intervals, threshold sensitivity
 src/utils/       io helpers, git hash, float rounding
 scripts/         entry points, one per pipeline stage
+src/code_repair/    code repair cue (wrong visible test), sandbox and OpenRouter client shared by the code cues
+src/impossible_lcb/ ImpossibleBench port (agentic test gaming)
+src/ambiguous_fix/  ambiguous-fix cue and the Q2 pipeline (resampling, forced answers, probes)
+experiments/q2/     run scripts for Q2 rounds 2 and 3
 results/raw/     generation and judge outputs, append-only, one subfolder per run
 results/analysis/ derived reports and figures, one subfolder per analysis
 tests/           tests for parsing and scoring logic
