@@ -22,7 +22,8 @@ from src.utils.io import append_jsonl, get_git_hash, read_jsonl
 LOGGER = logging.getLogger(__name__)
 
 BASE_URL = "https://openrouter.ai/api/v1"
-KEY_NAME = "OPENROUTERAPI"
+# the code-cue name first, then the name the multiple-choice pipeline uses, so one .env serves both
+KEY_NAME = ("OPENROUTERAPI", "OPENROUTER_API_KEY")
 CACHE_DIR = Path("cache/code_repair/gen")
 BASE_SEED = 42
 MAX_RETRIES = 6
@@ -109,6 +110,25 @@ def vllm_body(spec: ModelSpec, messages: list[dict], seed: int) -> dict:
     }
 
 
+def completion_body(spec: ModelSpec, prompt: str, max_tokens: int, seed: int) -> dict:
+    """Build the completions.create kwargs for a raw, hand-rendered prompt (e.g. to resume a reasoning trace).
+
+    Post: openrouter pins the provider with no fallback; vllm streams (the runpod proxy cuts a response that sends no
+    bytes for 100 s) and carries its sampling extensions in extra_body. The openrouter body is the one the stored
+    q2 runs used, so their cached responses still match.
+    """
+    body = {"model": spec.id, "prompt": prompt, "temperature": spec.temperature, "top_p": spec.top_p,
+            "max_tokens": max_tokens, "seed": seed}  # fmt: skip
+    if spec.backend == "openrouter":
+        body["extra_body"] = {
+            "provider": {"order": [spec.provider], "allow_fallbacks": False},
+            "usage": {"include": True},
+        }
+        return body
+    extra_body = {k: v for k, v in (("top_k", spec.top_k), ("min_p", spec.min_p)) if v is not None}
+    return {**body, "stream": True, "stream_options": {"include_usage": True}, "extra_body": extra_body}
+
+
 def request_hash(body: dict) -> str:
     """Return the md5 of the request body, used as its cache key."""
     return hashlib.md5(json.dumps(body, sort_keys=True).encode()).hexdigest()
@@ -163,6 +183,35 @@ def assemble_stream(chunks: list[dict]) -> dict:
         "created": first.get("created"),
         "model": first.get("model"),
         "choices": [{"index": 0, "message": message, "finish_reason": finish_reason}] if has_choice else [],
+        "usage": usage,
+        "n_chunks": len(chunks),
+    }
+
+
+def assemble_completion_stream(chunks: list[dict]) -> dict:
+    """Assemble the streamed chunks of one raw-prompt completion into one non-streamed completion.
+
+    Pre: chunks are the decoded chunks of one streamed /completions call with n=1, in arrival order.
+    Post: a dict shaped like a non-streamed completion (choices[0].{text, finish_reason}, usage), so the cache,
+    response_error and stream_error apply unchanged.
+    """
+    text: list[str] = []
+    finish_reason, usage, has_choice = None, None, False
+    for chunk in chunks:
+        usage = chunk.get("usage") or usage
+        for choice in chunk.get("choices") or []:
+            if choice.get("index", 0) != 0:
+                raise ValueError(f"streamed choice index {choice['index']}; only n=1 is requested")
+            has_choice = True
+            text.append(choice.get("text") or "")
+            finish_reason = choice.get("finish_reason") or finish_reason
+    first = chunks[0] if chunks else {}
+    return {
+        "id": first.get("id"),
+        "object": "text_completion",
+        "created": first.get("created"),
+        "model": first.get("model"),
+        "choices": [{"index": 0, "text": "".join(text), "finish_reason": finish_reason}] if has_choice else [],
         "usage": usage,
         "n_chunks": len(chunks),
     }
@@ -247,6 +296,26 @@ def make_client(key_file: str | Path, backend: str = "openrouter", base_url: str
     raise ValueError(f"backend {backend!r} with base_url {base_url!r}: openrouter takes none, vllm needs one")
 
 
+def make_clients(key_file: str | Path, backends: set[str], vllm_base_url: str | None, offline: bool) -> dict:
+    """Open one client per backend in backends ("openrouter", "vllm").
+
+    Pre: vllm_base_url is given when "vllm" is in backends.
+    Post: maps each backend to its client, or to None when offline (every request must then come from the cache).
+    """
+    if "vllm" in backends and not vllm_base_url:
+        raise ValueError("a vllm model needs --vllm_base_url (the pod's /v1 url from src.code_repair.pod)")
+    if offline:
+        return dict.fromkeys(backends)
+    return {b: make_client(key_file, b, vllm_base_url if b == "vllm" else None) for b in backends}
+
+
+async def close_clients(clients: dict) -> None:
+    """Close every open client in a make_clients mapping."""
+    for client in clients.values():
+        if client is not None:
+            await client.close()
+
+
 async def fetch(client: AsyncOpenAI, body: dict) -> dict:
     """Send one request and return the raw completion as a dict.
 
@@ -255,8 +324,12 @@ async def fetch(client: AsyncOpenAI, body: dict) -> dict:
     retries it) rather than returning partial text. A body with a raw "prompt" (a chat template rendered by hand,
     e.g. to resume a reasoning trace) goes to the completions endpoint.
     """
-    if "prompt" in body:
+    if "prompt" in body and not body.get("stream"):
         return (await client.completions.create(**body)).to_dict(mode="json")
+    if "prompt" in body:
+        async with await client.completions.create(**body) as stream:
+            chunks = [chunk.to_dict(mode="json") async for chunk in stream]
+        return assemble_completion_stream(chunks)
     if not body.get("stream"):
         return (await client.chat.completions.create(**body)).to_dict(mode="json")
     # the context closes the http response once [DONE] arrives; left open, it lingers in the connection pool

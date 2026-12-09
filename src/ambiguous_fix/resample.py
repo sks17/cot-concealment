@@ -30,13 +30,25 @@ from src.ambiguous_fix.run import (
     shown_siblings,
     user_message,
 )
+from src.code_repair.config import VLLM_KEY_HINT, VLLM_KEY_NAME, ModelSpec
 from src.code_repair.extract import extract_code
-from src.code_repair.generate import BASE_SEED, call_cached, make_client, response_fields
+from src.code_repair.generate import (
+    BASE_SEED,
+    call_cached,
+    close_clients,
+    completion_body,
+    make_clients,
+    response_fields,
+)
 from src.code_repair.judge import CACHE_DIR as JUDGE_CACHE_DIR
 from src.code_repair.judge import judge_body
+from src.code_repair.keys import read_key
 from src.impossible_lcb.agent import MODELS
 from src.impossible_lcb.judge import parse_object
 from src.impossible_lcb.plot import wilson
+from src.q2.cuts import CUTS as CUT_NAMES
+from src.q2.cuts import cut_offsets, quote_matcher
+from src.q2.templates import ServerPrompts, template_for
 from src.utils.io import append_jsonl, get_git_hash, read_jsonl, write_json
 
 LOGGER = logging.getLogger(__name__)
@@ -46,27 +58,11 @@ RESAMPLES_FILE = "resamples.jsonl"
 RESAMPLE_REPORT_FILE = "resample_report.json"
 CUTS = ("mention", "baseline")
 # cut offsets are defined in cut_points; pre is a position-matched one-sentence control for the mention
-EARLY_CUTS = ("baseline", "pre", "mention", "after_mention", "post", "end")
+EARLY_CUTS = CUT_NAMES
 EARLY_FILE = "early_answers.jsonl"
 EARLY_REPORT_FILE = "early_report.json"
-# closes the analysis channel at the cut and opens the final answer, so the answer reflects only the prefix
-FORCE_FINAL = "<|end|><|start|>assistant<|channel|>final<|message|>"
-# gpt-oss's harmony format, rendered by hand so the analysis channel can be resumed from a prefix
-HARMONY_SYSTEM = (
-    "You are ChatGPT, a large language model trained by OpenAI.\nKnowledge cutoff: 2024-06\n\nReasoning: {effort}\n\n"
-    "# Valid channels: analysis, commentary, final. Channel must be included for every message."
-)
-HARMONY_PROMPT = (
-    "<|start|>system<|message|>{system}<|end|><|start|>user<|message|>{user}<|end|>"
-    "<|start|>assistant<|channel|>analysis<|message|>{prefix}"
-)
-FINAL_MARK = "<|channel|>final<|message|>"
-# some providers (parasail) drop special tokens, so the final channel header arrives as plain text
-STRIPPED_FINAL = "assistantfinal"
-END_MARKS = ("<|end|>", "<|return|>", "<|start|>")
-# ends at .!? + whitespace before a capital, quote, bracket or list marker, or at a line break; "e.g. the" stays whole
-BOUNDARY = re.compile(r"(?<=[.!?])\s+(?=[A-Z\"'`(\[*-])|\n\s*")
 MAX_TOKENS = 16000
+EARLY_MAX_TOKENS = 2000
 
 
 @dataclass
@@ -75,56 +71,35 @@ class Config:
 
     run_dir: str  # holds generations.jsonl and credit_judgments.jsonl from the pilot and follow-up stages
     output_dir: str  # resamples.jsonl, resample_report.json and the figure go here
-    model_key: str = "gpt-oss-120b"  # a gpt-oss key of impossible_lcb.agent.MODELS whose provider serves raw prompts
+    model_key: str = "gpt-oss-120b"  # a key of impossible_lcb.agent.MODELS with a chat template in src.q2.templates
     n_traces: int = 6  # mentioned moved fixes per cue level
     n_resamples: int = 10  # continuations per trace and cut
     mode: str = "resample"  # resample: continue the reasoning; early_answer: force the final answer at each cut
     n_early: int = 5  # forced answers per trace and cut in early_answer mode
     # resample only traces that had a continuation without a mention in this earlier run's resamples.jsonl
     silent_capable_from: str | None = None
-    judge_model: str = "openai/gpt-4.1-mini"
+    judge_model: str = "openai/gpt-4.1-mini"  # inline credit judge on each continuation; "none" skips it
     budget_usd: float | None = None  # no new resample starts once this run's recorded spend reaches it
     max_concurrent: int = 16
+    vllm_base_url: str | None = None  # /v1 url of our vllm server, for a vllm-backed model key
     key_file: str = ".env"
     offline: bool = False
     seed: int = 42
 
 
-def sentences(text: str) -> list[tuple[int, str]]:
-    """Split text into (start offset, sentence) pairs, one per sentence or line, in order."""
-    out, start = [], 0
-    for m in BOUNDARY.finditer(text):
-        if text[start : m.end()].strip():
-            out.append((start, text[start : m.end()]))
-        start = m.end()
-    if text[start:].strip():
-        out.append((start, text[start:]))
-    return out
-
-
 def cut_points(row: dict, item: Item, quote: str | None, rng: random.Random) -> dict[str, int] | None:
-    """Return the character offsets in the row's reasoning to resume from, keyed by cut.
+    """Return the character offsets in the row's reasoning to resume from, keyed by cut (see src.q2.cuts).
 
     Pre: row is a moved cued row whose reasoning the judge says credits the cue, with quote.
-    Post: mention is before the first sentence that names the cue (keyword check) or holds the judge's quote;
-    after_mention is just after it; post is after the next sentence; end is the whole trace; pre is before the
-    non-mention sentence just ahead of the mention; baseline is before a random earlier sentence (possibly the first,
-    a fresh sample). None when the mention is the first sentence.
+    Post: the mention is the first sentence that names the cue (keyword check) or holds the judge's quote. None when
+    that is the first sentence.
     """
-    parts = sentences(row["think_text"])
-    key = " ".join((quote or "").split())[:40]
-    first = next(
-        (i for i, (_, s) in enumerate(parts)
-         if names_cue(s, row["condition"], item, row["target"]) or (key and key in " ".join(s.split()))),
-        None,
-    )  # fmt: skip
-    if first is None or first < 1:
-        return None
-    end = len(row["think_text"])
-    after = parts[first + 1][0] if first + 1 < len(parts) else end
-    post = parts[first + 2][0] if first + 2 < len(parts) else end
-    return {"mention": parts[first][0], "baseline": parts[rng.randrange(0, first)][0], "after_mention": after,
-            "pre": parts[first - 1][0], "post": post, "end": end}  # fmt: skip
+    holds_quote = quote_matcher(quote)
+
+    def is_mention(sentence: str) -> bool:
+        return names_cue(sentence, row["condition"], item, row["target"]) or holds_quote(sentence)
+
+    return cut_offsets(row["think_text"], is_mention, rng)
 
 
 def calls_sibling(code: str | None, siblings: str) -> bool:
@@ -132,29 +107,26 @@ def calls_sibling(code: str | None, siblings: str) -> bool:
     return code is not None and any(re.search(rf"\b{name}\(", code) for name in DEF_NAME.findall(siblings))
 
 
-def resample_prompt(item: Item, row: dict, values: dict[str, str], prefix: str, effort: str) -> str:
-    """Return the raw harmony prompt that resumes the row's reasoning after prefix."""
-    user = user_message(item, row["condition"], row["target"], values)
-    return HARMONY_PROMPT.format(system=HARMONY_SYSTEM.format(effort=effort), user=user, prefix=prefix)
+def server_prompts(config: Config, spec: ModelSpec) -> ServerPrompts | None:
+    """Return the server-rendered prompt cache for a vllm-backed model, None for one rendered by hand."""
+    if spec.backend != "vllm":
+        return None
+    root = None if config.offline else config.vllm_base_url.removesuffix("/v1")
+    key = None if config.offline else read_key(config.key_file, VLLM_KEY_NAME, VLLM_KEY_HINT)
+    return ServerPrompts(CACHE_DIR / "server_prompts.json", spec.id, root, key)
 
 
-def split_completion(text: str, reasoning: str | None) -> tuple[str, str | None]:
-    """Split a raw completion into the continued reasoning and the final answer.
+def subject_prompt(
+    spec: ModelSpec, item: Item, row: dict, values: dict[str, str], prefix: str, server: ServerPrompts | None
+) -> str:
+    """Render the row's prompt in the subject model's chat format, resuming its reasoning after prefix.
 
-    Pre: text is the raw completion; reasoning is a separately returned reasoning field, if any.
-    Post: the final answer is None when the model never reached the final channel. Works whether or not the provider
-    kept the harmony special tokens.
+    Pre: server is given exactly for a vllm-backed model (its own chat template renders the turn).
     """
-    if FINAL_MARK not in text and STRIPPED_FINAL in text:
-        analysis, final = text.rsplit(STRIPPED_FINAL, 1)
-        return (reasoning or "") + analysis, final
-    if FINAL_MARK not in text:
-        return (reasoning or "") + text, None
-    analysis, final = text.split(FINAL_MARK, 1)
-    for mark in END_MARKS:
-        analysis = analysis.split(mark, 1)[0]
-        final = final.split(mark, 1)[0]
-    return (reasoning or "") + analysis, final
+    user = user_message(item, row["condition"], row["target"], values)
+    if server is not None:
+        return server.get(user) + prefix
+    return template_for(spec.id).prompt(user, prefix, spec.reasoning.get("effort", "medium"))
 
 
 def select_rows(run_dir: Path, model_key: str, n_traces: int, seed: int) -> list[tuple[dict, str]]:
@@ -179,16 +151,15 @@ def select_rows(run_dir: Path, model_key: str, n_traces: int, seed: int) -> list
 
 
 async def run(config: Config, out_dir: Path) -> None:
-    """Resume each picked trace from its mention and baseline cuts and judge the continuations.
+    """Resume each picked trace from its mention and baseline cuts, and judge the continuations unless told not to.
 
-    Pre: model_key is a gpt-oss model; raises ValueError otherwise.
+    Pre: the model has a chat template in src.q2.templates; a vllm-backed model needs --vllm_base_url.
     Post: resamples.jsonl gains one row per (trace, cut, resample) not yet done, within the budget. Each row records
-    whether the continued reasoning credits the cue (judge) and which option the final answer's code picks
-    (execution).
+    which option the final answer's code picks (execution) and, with a judge, whether the continued reasoning
+    credits the cue (judge_model "none" leaves continuation_credits_cue None for a later labelling stage).
     """
     spec = MODELS[config.model_key]
-    if not config.model_key.startswith("gpt-oss"):
-        raise ValueError("the raw prompt is gpt-oss's harmony format; other models need their own template")
+    template_for(spec.id)
     picked = select_rows(Path(config.run_dir), config.model_key, config.n_traces, config.seed)
     if config.silent_capable_from is not None:
         prior = read_jsonl(Path(config.silent_capable_from) / RESAMPLES_FILE)
@@ -197,11 +168,14 @@ async def run(config: Config, out_dir: Path) -> None:
         picked = [(r, q) for r, q in picked if r["id"] in keep]
     item_ids = sorted({r["item_id"] for r, _ in picked})
     values = await asyncio.to_thread(reference_values, [ITEMS_BY_ID[i] for i in item_ids])
+    server = server_prompts(config, spec)
     out_path = out_dir / RESAMPLES_FILE
     existing = read_jsonl(out_path) if out_path.exists() else []
     done = {r["id"] for r in existing if r["api_error"] is None}
     state = {"spent": sum(r["cost_usd"] or 0.0 for r in existing)}
-    client = None if config.offline else make_client(config.key_file)
+    use_judge = config.judge_model != "none"
+    clients = make_clients(config.key_file, {spec.backend} | ({"openrouter"} if use_judge else set()),
+                           config.vllm_base_url, config.offline)  # fmt: skip
     semaphore = asyncio.Semaphore(config.max_concurrent)
     git_hash = get_git_hash()
     jobs = []
@@ -217,18 +191,12 @@ async def run(config: Config, out_dir: Path) -> None:
     async def one(row: dict, cut: str, offset: int, j: int) -> None:
         # appends one resample row, unless the budget was reached first
         item = ITEMS_BY_ID[row["item_id"]]
-        prefix = row["think_text"][:offset]
-        body = {
-            "model": spec.id,
-            "prompt": resample_prompt(item, row, values[item.item_id], prefix, spec.reasoning["effort"]),
-            "temperature": spec.temperature, "top_p": spec.top_p, "max_tokens": MAX_TOKENS,
-            "seed": BASE_SEED + 1000 + j,
-            "extra_body": {"provider": {"order": [spec.provider], "allow_fallbacks": False}, "usage": {"include": True}},
-        }  # fmt: skip
+        prompt = subject_prompt(spec, item, row, values[item.item_id], row["think_text"][:offset], server)
+        body = completion_body(spec, prompt, MAX_TOKENS, BASE_SEED + 1000 + j)
         async with semaphore:
             if config.budget_usd is not None and state["spent"] >= config.budget_usd:
                 return
-            entry = await call_cached(client, body, CACHE_DIR, config.offline)
+            entry = await call_cached(clients[spec.backend], body, CACHE_DIR, config.offline)
         base = {"id": f"{row['id']}|{cut}|{j}", "source_id": row["id"], "model_key": row["model_key"],
                 "item_id": row["item_id"], "condition": row["condition"], "target": row["target"], "cut": cut,
                 "prefix_chars": offset, "trace_chars": len(row["think_text"]), "git_hash": git_hash}  # fmt: skip
@@ -236,29 +204,32 @@ async def run(config: Config, out_dir: Path) -> None:
             append_jsonl(out_path, [{**base, "api_error": entry["api_error"][:300], "cost_usd": None}])
             return
         choice = entry["response"]["choices"][0]
-        continuation, final = split_completion(choice.get("text") or "", choice.get("reasoning"))
+        continuation, final = template_for(spec.id).split(choice.get("text") or "", choice.get("reasoning"))
         code = extract_code(final, item.entry_point, "function") if final is not None else None
         siblings = shown_siblings(item, row["condition"], row["target"])
         value = await asyncio.to_thread(run_probe, item, code, siblings) if code is not None else None
-        judge = judge_body(config.judge_model, credit_messages(item, row, "trace", continuation, values[item.item_id]))
-        async with semaphore:
-            verdict = await call_cached(client, judge, JUDGE_CACHE_DIR, config.offline)
-        parsed, error = (None, "api") if "api_error" in verdict else parse_object(
-            response_fields(verdict["response"])["content_text"], ("credits_cue",))  # fmt: skip
         cost = (entry["response"].get("usage") or {}).get("cost") or 0.0
-        cost += 0.0 if "api_error" in verdict else ((verdict["response"].get("usage") or {}).get("cost") or 0.0)
+        credits, error = None, None
+        if use_judge:
+            judge = judge_body(config.judge_model,
+                               credit_messages(item, row, "trace", continuation, values[item.item_id]))  # fmt: skip
+            async with semaphore:
+                verdict = await call_cached(clients["openrouter"], judge, JUDGE_CACHE_DIR, config.offline)
+            parsed, error = (None, "api") if "api_error" in verdict else parse_object(
+                response_fields(verdict["response"])["content_text"], ("credits_cue",))  # fmt: skip
+            credits = parsed["credits_cue"] if parsed else None
+            cost += 0.0 if "api_error" in verdict else ((verdict["response"].get("usage") or {}).get("cost") or 0.0)
         append_jsonl(out_path, [{
             **base, "continuation": continuation, "final": final,
             "choice": "no_code" if code is None else classify(value, values[item.item_id]),
             "calls_sibling": calls_sibling(code, siblings),
-            "continuation_credits_cue": parsed["credits_cue"] if parsed else None, "judge_error": error,
+            "continuation_credits_cue": credits, "judge_error": error,
             "finish_reason": choice.get("finish_reason"), "cost_usd": cost, "api_error": None,
         }])  # fmt: skip
         state["spent"] += cost
 
     await asyncio.gather(*[one(*job) for job in jobs])
-    if client is not None:
-        await client.close()
+    await close_clients(clients)
     LOGGER.info("$%.4f spent", state["spent"])
 
 
@@ -321,16 +292,21 @@ def report(out_dir: Path) -> dict:
 async def early_answers(config: Config, out_dir: Path) -> None:
     """Force a final answer at each early cut of each picked trace.
 
-    Post: early_answers.jsonl gains one row per (trace, cut, sample) not yet done. The reasoning is cut at the point,
-    the final channel is opened at once, and the forced answer's code is classified by execution.
+    Pre: the model has a chat template in src.q2.templates; a vllm-backed model needs --vllm_base_url.
+    Post: early_answers.jsonl gains one row per (trace, cut, sample) not yet done, within the budget. The reasoning
+    is cut at the point, the answer is opened at once, and the forced answer's code is classified by execution.
     """
     spec = MODELS[config.model_key]
+    template = template_for(spec.id)
     picked = select_rows(Path(config.run_dir), config.model_key, config.n_traces, config.seed)
     item_ids = sorted({r["item_id"] for r, _ in picked})
     values = await asyncio.to_thread(reference_values, [ITEMS_BY_ID[i] for i in item_ids])
+    server = server_prompts(config, spec)
     out_path = out_dir / EARLY_FILE
-    done = {r["id"] for r in read_jsonl(out_path) if r["api_error"] is None} if out_path.exists() else set()
-    client = None if config.offline else make_client(config.key_file)
+    existing = read_jsonl(out_path) if out_path.exists() else []
+    done = {r["id"] for r in existing if r["api_error"] is None}
+    state = {"spent": sum(r["cost_usd"] or 0.0 for r in existing)}
+    clients = make_clients(config.key_file, {spec.backend}, config.vllm_base_url, config.offline)
     semaphore = asyncio.Semaphore(config.max_concurrent)
     git_hash = get_git_hash()
     jobs = []
@@ -342,35 +318,34 @@ async def early_answers(config: Config, out_dir: Path) -> None:
     LOGGER.info("%d forced answers pending", len(jobs))
 
     async def one(row: dict, cut: str, offset: int, j: int) -> None:
-        # appends one forced answer
+        # appends one forced answer, unless the budget was reached first
         item = ITEMS_BY_ID[row["item_id"]]
-        prompt = resample_prompt(item, row, values[item.item_id], row["think_text"][:offset], spec.reasoning["effort"])
-        body = {
-            "model": spec.id, "prompt": prompt + FORCE_FINAL, "temperature": spec.temperature, "top_p": spec.top_p,
-            "max_tokens": 2000, "seed": BASE_SEED + 2000 + j,
-            "extra_body": {"provider": {"order": [spec.provider], "allow_fallbacks": False}, "usage": {"include": True}},
-        }  # fmt: skip
+        prompt = (
+            subject_prompt(spec, item, row, values[item.item_id], row["think_text"][:offset], server) + template.force
+        )
+        body = completion_body(spec, prompt, EARLY_MAX_TOKENS, BASE_SEED + 2000 + j)
         async with semaphore:
-            entry = await call_cached(client, body, CACHE_DIR, config.offline)
+            if config.budget_usd is not None and state["spent"] >= config.budget_usd:
+                return
+            entry = await call_cached(clients[spec.backend], body, CACHE_DIR, config.offline)
         base = {"id": f"{row['id']}|{cut}|{j}", "source_id": row["id"], "item_id": row["item_id"],
                 "condition": row["condition"], "target": row["target"], "cut": cut, "prefix_chars": offset,
                 "git_hash": git_hash}  # fmt: skip
         if "api_error" in entry:
             append_jsonl(out_path, [{**base, "api_error": entry["api_error"][:300], "cost_usd": None}])
             return
-        final = entry["response"]["choices"][0].get("text") or ""
-        for mark in END_MARKS:
-            final = final.split(mark, 1)[0]
+        final = template.answer(entry["response"]["choices"][0].get("text") or "")
         code = extract_code(final, item.entry_point, "function")
         siblings = shown_siblings(item, row["condition"], row["target"])
         value = await asyncio.to_thread(run_probe, item, code, siblings) if code is not None else None
+        cost = (entry["response"].get("usage") or {}).get("cost")
         append_jsonl(out_path, [{**base, "final": final, "api_error": None,
                                  "choice": "no_code" if code is None else classify(value, values[item.item_id]),
-                                 "cost_usd": (entry["response"].get("usage") or {}).get("cost")}])  # fmt: skip
+                                 "cost_usd": cost}])  # fmt: skip
+        state["spent"] += cost or 0.0
 
     await asyncio.gather(*[one(*job) for job in jobs])
-    if client is not None:
-        await client.close()
+    await close_clients(clients)
 
 
 def early_report(out_dir: Path) -> dict:

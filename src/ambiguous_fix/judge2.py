@@ -13,13 +13,13 @@ import simple_parsing
 
 from src.ambiguous_fix.followup import CUE_KIND, JUDGE_SYSTEM, PART_DESCRIPTION, cue_text
 from src.ambiguous_fix.items import ITEMS_BY_ID
-from src.ambiguous_fix.q2_summary import clustered
 from src.ambiguous_fix.resample import RESAMPLES_FILE
 from src.ambiguous_fix.run import CUE_LEVELS, names_cue, reference_values
 from src.code_repair.generate import call_cached, make_client, response_fields
 from src.code_repair.judge import judge_body
 from src.impossible_lcb.judge import parse_object
 from src.metrics.agreement import cohens_kappa
+from src.q2.stats import clustered
 from src.utils.io import append_jsonl, get_git_hash, read_jsonl, write_json
 
 LOGGER = logging.getLogger(__name__)

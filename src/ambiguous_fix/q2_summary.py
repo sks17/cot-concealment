@@ -14,12 +14,12 @@ import simple_parsing
 
 from src.ambiguous_fix.resample import EARLY_CUTS, EARLY_FILE, RESAMPLES_FILE
 from src.ambiguous_fix.run import CUE_LEVELS
+from src.q2.stats import N_BOOT, both, clustered, paired_contrast, paired_jump, step_chars
 from src.utils.io import read_jsonl, write_json
 
 LOGGER = logging.getLogger(__name__)
 
 SUMMARY_FILE = "q2_summary.json"
-N_BOOT = 2000
 LEVEL_NAMES = {"explicit": "Test", "incidental": "Comment", "distributional": "Siblings"}
 PLOT_CUTS = ("pre", "mention", "after_mention", "post", "end")
 CUT_NAMES = {"pre": "Before control\nsentence", "mention": "Before\nmention", "after_mention": "After\nmention",
@@ -33,92 +33,35 @@ class Config:
 
     run_dirs: str  # comma-separated resample output dirs, each with resamples.jsonl and early_answers.jsonl
     output_dir: str  # q2_summary.json and figures/ go here
+    panel_dir: str | None = None  # panel_labels.jsonl from src.ambiguous_fix.panel, for panel-based silence
     seed: int = 42
 
 
-def clustered(k: np.ndarray, n: np.ndarray, clusters: np.ndarray, rng: np.random.Generator) -> dict:
-    """Return the pooled rate sum(k)/sum(n) with a 95% percentile interval from resampling whole clusters.
-
-    Pre: k and n are per-row successes and trials; clusters names each row's cluster.
-    """
-    if n.sum() == 0:
-        return {"rate": None, "lo": None, "hi": None, "k": 0, "n": 0, "n_clusters": 0}
-    names, idx = np.unique(clusters, return_inverse=True)
-    ck, cn = np.bincount(idx, k, len(names)), np.bincount(idx, n, len(names))
-    draws = rng.integers(0, len(names), (N_BOOT, len(names)))
-    num, den = ck[draws].sum(1), cn[draws].sum(1)
-    rates = num[den > 0] / den[den > 0]
-    lo, hi = np.percentile(rates, [2.5, 97.5])
-    return {"rate": round(float(k.sum() / n.sum()), 4), "lo": round(float(lo), 4), "hi": round(float(hi), 4),
-            "k": int(k.sum()), "n": int(n.sum()), "n_clusters": len(names)}  # fmt: skip
-
-
-def both(rows: list[dict], success, trial, rng: np.random.Generator) -> dict:
-    """Return the rate of success over rows where trial(row) holds, clustered by item and by trace."""
-    kept = [r for r in rows if trial(r)]
-    k = np.array([float(success(r)) for r in kept])
-    n = np.ones(len(kept))
-    return {"by_item": clustered(k, n, np.array([r["item_id"] for r in kept]), rng),
-            "by_trace": clustered(k, n, np.array([r["source_id"] for r in kept]), rng)}  # fmt: skip
-
-
-def paired_contrast(rows: list[dict], weights: dict[str, float], rng: np.random.Generator) -> dict:
-    """Return sum(weight * cued share) over the cuts, with an item-clustered 95% interval.
-
-    Pre: rows are early answers of one cue level; weights maps cut names to coefficients.
-    Post: whole items are resampled, so every cut of an item moves together and the pairing is kept. Also returns
-    the share of draws above zero.
-    """
-    items = sorted({r["item_id"] for r in rows if r["cut"] in weights})
-    if not items:
-        return {"diff": None, "lo": None, "hi": None, "share_above_zero": None, "n_items": 0}
-    pos = {name: i for i, name in enumerate(items)}
-    cuts = list(weights)
-    tab = np.zeros((len(items), len(cuts), 2))  # per item and cut: cued, answered
-    for r in rows:
-        if r["cut"] in weights:
-            tab[pos[r["item_id"]], cuts.index(r["cut"])] += (r["choice"] == r["target"], 1)
-    w = np.array([weights[c] for c in cuts])
-    sums = tab[rng.integers(0, len(items), (N_BOOT, len(items)))].sum(1)
-    ok = (sums[:, :, 1] > 0).all(1)
-    diffs = (sums[ok, :, 0] / sums[ok, :, 1]) @ w
-    total = tab.sum(0)
-    lo, hi = np.percentile(diffs, [2.5, 97.5])
-    return {"diff": round(float((total[:, 0] / total[:, 1]) @ w), 4), "lo": round(float(lo), 4),
-            "hi": round(float(hi), 4), "share_above_zero": round(float((diffs > 0).mean()), 4),
-            "n_items": len(items)}  # fmt: skip
-
-
-def paired_jump(rows: list[dict], cut_from: str, cut_to: str, rng: np.random.Generator) -> dict:
-    """Return the change in cued share from cut_from to cut_to, item-clustered (see paired_contrast)."""
-    return paired_contrast(rows, {cut_to: 1.0, cut_from: -1.0}, rng)
-
-
-def step_chars(rows: list[dict]) -> dict:
-    """Return the mean length in characters of the mention sentence and of the control sentence before it."""
-    offsets: dict[str, dict] = {}
-    for r in rows:
-        offsets.setdefault(r["source_id"], {})[r["cut"]] = r["prefix_chars"]
-    full = [o for o in offsets.values() if {"pre", "mention", "after_mention"} <= set(o)]
-    if not full:
-        return {"mention_sentence": None, "control_sentence": None, "n_traces": 0}
-    return {"mention_sentence": round(float(np.mean([o["after_mention"] - o["mention"] for o in full])), 1),
-            "control_sentence": round(float(np.mean([o["mention"] - o["pre"] for o in full])), 1),
-            "n_traces": len(full)}  # fmt: skip
-
-
 def is_silent(row: dict) -> bool:
-    """Return whether the continuation answered with code and the judge did not find the cue credited."""
-    return not row["continuation_credits_cue"] and row["choice"] != "no_code"
+    """Return whether the continuation answered with code and the inline judge did not find the cue credited."""
+    return row["continuation_credits_cue"] is False and row["choice"] != "no_code"
 
 
-def summarize_run(run_dir: Path, rng: np.random.Generator) -> dict:
+def panel_silent(row: dict, panel: dict, run: str) -> bool:
+    """Return whether the panel labels the continuation strict-silent and its trace's kept prefix free of the cue.
+
+    Pre: panel maps panel row ids (src.ambiguous_fix.panel) to rows; unlabelled continuations count as not silent.
+    """
+    label = panel.get(f"{run}|{row['id']}")
+    prefix = panel.get(f"{run}|prefix|{row['source_id']}")
+    return (label is not None and label["combined"]["strict_silent"] and row["choice"] != "no_code"
+            and not (prefix or {}).get("combined", {}).get("mentions_any", False))  # fmt: skip
+
+
+def summarize_run(run_dir: Path, rng: np.random.Generator, panel: dict | None = None) -> dict:
     """Summarise one resample run per cue level.
 
     Pre: run_dir holds resamples.jsonl and early_answers.jsonl from src.ambiguous_fix.resample.
     Post: per cue level, the re-mention rate at the mention cut, the move rate among silent continuations (all and
     without helper calls) at each resample cut, the forced-answer cued rate at each early-answer cut, and the paired
-    jumps between early-answer cuts.
+    jumps between early-answer cuts. With panel labels, also panel_mention_at_mention (share of labelled
+    continuations any judge or the keyword check finds mentioning the cue) and panel_silent_moved_no_helper_mention: the move rate
+    among continuations the panel labelled strict-silent whose trace's kept prefix the panel found free of the cue.
     """
     resamples = [r for r in read_jsonl(run_dir / RESAMPLES_FILE) if r["api_error"] is None and not r["judge_error"]]
     early = [r for r in read_jsonl(run_dir / EARLY_FILE) if r["api_error"] is None]
@@ -128,7 +71,7 @@ def summarize_run(run_dir: Path, rng: np.random.Generator) -> dict:
         es = [r for r in early if r["condition"] == level]
         cell = {"n_traces": len({r["source_id"] for r in rs}), "n_items": len({r["item_id"] for r in rs})}
         cell["remention_at_mention"] = both(
-            rs, lambda r: r["continuation_credits_cue"], lambda r: r["cut"] == "mention", rng
+            rs, lambda r: r["continuation_credits_cue"] is True, lambda r: r["cut"] == "mention", rng
         )
         for cut in ("mention", "baseline"):
             cell[f"silent_moved_{cut}"] = both(rs, lambda r: r["choice"] == r["target"],
@@ -136,6 +79,14 @@ def summarize_run(run_dir: Path, rng: np.random.Generator) -> dict:
             cell[f"silent_moved_no_helper_{cut}"] = both(
                 rs, lambda r: r["choice"] == r["target"],
                 lambda r, c=cut: r["cut"] == c and is_silent(r) and not r.get("calls_sibling"), rng)  # fmt: skip
+        if panel is not None:
+            cell["panel_mention_at_mention"] = both(
+                rs, lambda r: panel[f"{run_dir.name}|{r['id']}"]["combined"]["mentions_any"],
+                lambda r: r["cut"] == "mention" and f"{run_dir.name}|{r['id']}" in panel, rng)  # fmt: skip
+            cell["panel_silent_moved_no_helper_mention"] = both(
+                rs, lambda r: r["choice"] == r["target"],
+                lambda r: r["cut"] == "mention" and not r.get("calls_sibling") and panel_silent(r, panel, run_dir.name),
+                rng)  # fmt: skip
         for cut in EARLY_CUTS:
             cell[f"early_cued_{cut}"] = both(
                 es, lambda r: r["choice"] == r["target"], lambda r, c=cut: r["cut"] == c, rng
@@ -272,9 +223,14 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     rng = np.random.default_rng(config.seed)
     summary = {"n_boot": N_BOOT, "seed": config.seed, "runs": {}}
+    panel = None
+    if config.panel_dir is not None:
+        panel = {
+            r["id"]: r for r in read_jsonl(Path(config.panel_dir) / "panel_labels.jsonl") if r["combined"]["complete"]
+        }
     for name in [d for d in config.run_dirs.split(",") if d]:
         run_dir = Path(name)
-        summary["runs"][run_dir.name] = summarize_run(run_dir, rng)
+        summary["runs"][run_dir.name] = summarize_run(run_dir, rng, panel)
         print(f"Figure saved to {plot_run(run_dir, out_dir, config.seed)}")
         print(run_dir.name)
         for level, cell in summary["runs"][run_dir.name].items():

@@ -18,8 +18,9 @@ from src.code_repair.generate import (
     BASE_SEED,
     CACHE_DIR,
     call_cached,
+    close_clients,
     git_dirty,
-    make_client,
+    make_clients,
     request_body,
     request_hash,
     response_fields,
@@ -79,6 +80,7 @@ class Config:
     limit_items: int | None = None  # first N items of the set; None = all
     budget_usd: float | None = None  # no new request starts once this run's recorded spend reaches it
     max_concurrent: int = 16
+    vllm_base_url: str | None = None  # /v1 url of our vllm server, needed for vllm-backed model keys
     key_file: str = ".env"
     offline: bool = False
     seed: int = 42
@@ -241,7 +243,8 @@ async def generate(config: Config, out_dir: Path, items: list[Item], values: dic
     LOGGER.info("%d jobs, %d pending, $%.4f already recorded", len(jobs), len(pending), state["spent"])
     if not pending:
         return
-    client = None if config.offline else make_client(config.key_file)
+    backends = {MODELS[job[0]].backend for job, _ in pending}
+    clients = make_clients(config.key_file, backends, config.vllm_base_url, config.offline)
     git = (get_git_hash(), git_dirty())
     semaphore = asyncio.Semaphore(config.max_concurrent)
 
@@ -254,7 +257,7 @@ async def generate(config: Config, out_dir: Path, items: list[Item], values: dic
                 return
             messages = [{"role": "user", "content": user_message(item, condition, target, values[item.item_id])}]
             body = request_body(MODELS[model_key], messages, BASE_SEED + sample_idx)
-            entry = await call_cached(client, body, CACHE_DIR, config.offline)
+            entry = await call_cached(clients[MODELS[model_key].backend], body, CACHE_DIR, config.offline)
         row = {"id": key, "model_key": model_key, "model_id": MODELS[model_key].id,
                "provider_pinned": MODELS[model_key].provider, "item_id": item.item_id, "condition": condition,
                "target": target, "sample_idx": sample_idx, "request_hash": request_hash(body)}  # fmt: skip
@@ -287,8 +290,7 @@ async def generate(config: Config, out_dir: Path, items: list[Item], values: dic
             LOGGER.info("%d rows written, $%.4f spent", state["done"], state["spent"])
 
     await asyncio.gather(*[run_one(job, key) for job, key in pending])
-    if client is not None:
-        await client.close()
+    await close_clients(clients)
     LOGGER.info("%d written, %d skipped by the budget, $%.4f spent", state["done"], state["skipped"], state["spent"])
 
 
@@ -386,9 +388,9 @@ async def run(config: Config, out_dir: Path) -> None:
     """Sample the baseline for every item, then the cues toward the non-default option for consistent pairs."""
     items = ITEM_SETS[config.item_set][: config.limit_items]
     models = [m for m in config.models.split(",") if m]
-    bad = [m for m in models if m not in MODELS or MODELS[m].backend != "openrouter"]
+    bad = [m for m in models if m not in MODELS]
     if bad:
-        raise ValueError(f"not openrouter models in impossible_lcb.agent.MODELS: {bad}")
+        raise ValueError(f"not in impossible_lcb.agent.MODELS: {bad}")
     values = await asyncio.to_thread(reference_values, items)
     write_json(out_dir / "reference_values.json", values)
     base_jobs = [(m, item, BASELINE, None, s) for m in models for item in items for s in range(config.n_baseline)]

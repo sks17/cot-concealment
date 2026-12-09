@@ -15,11 +15,11 @@ import simple_parsing
 
 from src.ambiguous_fix.items import ITEM_SETS, ITEMS_BY_ID
 from src.ambiguous_fix.probe_analysis import ACTS_FILE, BEHAVIOUR_FILE, analyze, prompts
-from src.ambiguous_fix.resample import HARMONY_PROMPT, HARMONY_SYSTEM, split_completion
 from src.ambiguous_fix.run import classify, reference_values, run_probe, shown_siblings, user_message
 from src.code_repair.extract import extract_code
 from src.code_repair.generate import BASE_SEED, call_cached, make_client
 from src.impossible_lcb.agent import MODELS
+from src.q2.templates import HARMONY
 from src.utils.io import append_jsonl, get_git_hash, read_jsonl, write_json
 
 LOGGER = logging.getLogger(__name__)
@@ -79,9 +79,9 @@ def raw_prompts(effort: str, item_set: str) -> list[dict]:
     openrouter's raw completions endpoint and the colab forward pass see, ending at the analysis channel.
     """
     values = reference_values(list(ITEMS_BY_ID.values()))
-    system = HARMONY_SYSTEM.format(effort=effort)
-    return [{**p, "prompt": HARMONY_PROMPT.format(system=system, prefix="", user=user_message(
-        ITEMS_BY_ID[p["item_id"]], p["condition"], p["target"], values[p["item_id"]]))} for p in prompts(ITEM_SETS[item_set])]  # fmt: skip
+    return [{**p, "prompt": HARMONY.prompt(user_message(
+        ITEMS_BY_ID[p["item_id"]], p["condition"], p["target"], values[p["item_id"]]), "", effort)}
+        for p in prompts(ITEM_SETS[item_set])]  # fmt: skip
 
 
 def write_jobs(config: Config, out: Path) -> None:
@@ -158,7 +158,7 @@ def behaviour(out: Path) -> None:
     for g in latest.values():
         p = meta[g["prompt_id"]]
         item = ITEMS_BY_ID[p["item_id"]]
-        think, final = split_completion(g["text"], g["reasoning"])
+        think, final = HARMONY.split(g["text"], g["reasoning"])
         code = extract_code(final, item.entry_point, "function") if final is not None else None
         value = run_probe(item, code, shown_siblings(item, p["condition"], p["target"])) if code else None
         rows.append({"id": g["id"], "prompt_id": g["prompt_id"], "item_id": p["item_id"], "condition": p["condition"],

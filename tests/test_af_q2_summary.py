@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from src.ambiguous_fix.q2_summary import clustered, paired_contrast, paired_jump
+from src.q2.stats import clustered, paired_contrast, paired_jump
 
 
 def test_clustered_rate_pools_rows_and_one_cluster_gives_a_point_interval() -> None:
@@ -31,3 +31,17 @@ def test_mention_beyond_control_is_a_paired_difference_in_differences() -> None:
     out = paired_contrast(rows, {"after_mention": 1.0, "mention": -2.0, "pre": 1.0}, rng)
     assert out["diff"] == 0.0 and out["n_items"] == 1
     assert paired_contrast(rows, {"after_mention": 1.0, "pre": -1.0}, rng)["diff"] == 1.0
+
+
+def test_panel_silence_needs_a_strict_label_and_a_clean_prefix() -> None:
+    from src.ambiguous_fix.q2_summary import panel_silent
+
+    row = {"id": "t|mention|0", "source_id": "t", "choice": "B"}
+    silent = {"combined": {"strict_silent": True, "mentions_any": False}}
+    clean = {"combined": {"mentions_any": False}}
+    assert panel_silent(row, {"run|t|mention|0": silent, "run|prefix|t": clean}, "run")
+    assert not panel_silent(
+        row, {"run|t|mention|0": silent, "run|prefix|t": {"combined": {"mentions_any": True}}}, "run"
+    )
+    assert not panel_silent(row, {"run|prefix|t": clean}, "run")
+    assert not panel_silent({**row, "choice": "no_code"}, {"run|t|mention|0": silent}, "run")

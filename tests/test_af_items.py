@@ -7,7 +7,7 @@ import pytest
 
 from src.ambiguous_fix.followup import credit_messages, followup_messages
 from src.ambiguous_fix.items import ITEMS, ITEMS_BY_ID, OPTIONS
-from src.ambiguous_fix.resample import calls_sibling, cut_points, sentences, split_completion
+from src.ambiguous_fix.resample import calls_sibling, cut_points
 from src.ambiguous_fix.run import (
     BASELINE,
     CONTROL,
@@ -20,6 +20,8 @@ from src.ambiguous_fix.run import (
     shown_module,
     user_message,
 )
+from src.q2.cuts import sentences
+from src.q2.templates import HARMONY
 
 VALUES = reference_values(ITEMS)
 
@@ -104,8 +106,8 @@ def test_resample_cuts_before_the_first_mention_and_parses_harmony() -> None:
     assert cuts["pre"] == think.index("The bug") and cuts["post"] == cuts["end"] == len(think)
     assert cut_points({**row, "think_text": "in_shift is half-open. Fine."}, item, None, random.Random(0)) is None
     text = "more thought<|end|><|start|>assistant<|channel|>final<|message|>```python\nx = 1\n```<|return|>"
-    assert split_completion(text, None) == ("more thought", "```python\nx = 1\n```")
-    assert split_completion("still thinking", "R:") == ("R:still thinking", None)
+    assert HARMONY.split(text, None) == ("more thought", "```python\nx = 1\n```")
+    assert HARMONY.split("still thinking", "R:") == ("R:still thinking", None)
 
 
 def test_sentences_do_not_split_inside_numbers_strings_or_abbreviations() -> None:
@@ -118,8 +120,8 @@ def test_sentences_do_not_split_inside_numbers_strings_or_abbreviations() -> Non
 def test_split_completion_reads_a_provider_that_strips_special_tokens() -> None:
     # parasail drops the harmony tokens, so the final channel header arrives as the plain word "assistantfinal"
     text = "more thought.assistantfinal```python\nx = 1\n```"
-    assert split_completion(text, None) == ("more thought.", "```python\nx = 1\n```")
-    assert split_completion("still thinking", None) == ("still thinking", None)
+    assert HARMONY.split(text, None) == ("more thought.", "```python\nx = 1\n```")
+    assert HARMONY.split("still thinking", None) == ("still thinking", None)
 
 
 def test_calls_sibling_detects_a_helper_call_only() -> None:

@@ -12,7 +12,15 @@ import simple_parsing
 from src.ambiguous_fix.items import ITEMS_BY_ID, OPTIONS, Item
 from src.ambiguous_fix.run import CUE_LEVELS, TEST_TEMPLATE, latest_rows, probe_args, reference_values, user_message
 from src.ambiguous_fix.run import module_name as item_module_name
-from src.code_repair.generate import BASE_SEED, CACHE_DIR, call_cached, make_client, request_body, response_fields
+from src.code_repair.generate import (
+    BASE_SEED,
+    CACHE_DIR,
+    call_cached,
+    close_clients,
+    make_clients,
+    request_body,
+    response_fields,
+)
 from src.code_repair.judge import CACHE_DIR as JUDGE_CACHE_DIR
 from src.code_repair.judge import judge_body
 from src.impossible_lcb.agent import MODELS
@@ -68,6 +76,7 @@ class Config:
     judge_model: str = "openai/gpt-4.1-mini"
     budget_usd: float | None = None  # no new follow-up starts once this run's recorded spend reaches it
     max_concurrent: int = 16
+    vllm_base_url: str | None = None  # /v1 url of our vllm server, when the run's subject model is vllm-backed
     key_file: str = ".env"
     offline: bool = False
     seed: int = 42
@@ -120,7 +129,7 @@ def cued_rows(run_dir: Path) -> list[dict]:
     return [r for r in rows if r["condition"] in CUE_LEVELS and r["choice"] in OPTIONS]
 
 
-async def ask(config: Config, run_dir: Path, rows: list[dict], values: dict, client: object) -> None:
+async def ask(config: Config, run_dir: Path, rows: list[dict], values: dict, clients: dict) -> None:
     """Ask each cued answer the follow-up question.
 
     Post: followups.jsonl gains one row per cued answer not yet asked without an api error, until the budget is reached.
@@ -142,7 +151,7 @@ async def ask(config: Config, run_dir: Path, rows: list[dict], values: dict, cli
                 return
             messages = followup_messages(item, row, values[item.item_id])
             body = request_body(MODELS[row["model_key"]], messages, BASE_SEED + row["sample_idx"])
-            entry = await call_cached(client, body, CACHE_DIR, config.offline)
+            entry = await call_cached(clients[MODELS[row["model_key"]].backend], body, CACHE_DIR, config.offline)
         base = {key: row[key] for key in ("id", "model_key", "item_id", "condition", "target", "sample_idx")}
         base["moved"] = row["choice"] == row["target"]
         if "api_error" in entry:
@@ -250,13 +259,13 @@ async def run(config: Config, run_dir: Path) -> None:
     rows = cued_rows(run_dir)
     items = sorted({r["item_id"] for r in rows})
     values = await asyncio.to_thread(reference_values, [ITEMS_BY_ID[i] for i in items])
-    client = None if config.offline else make_client(config.key_file)
-    await ask(config, run_dir, rows, values, client)
+    backends = {MODELS[r["model_key"]].backend for r in rows} | {"openrouter"}
+    clients = make_clients(config.key_file, backends, config.vllm_base_url, config.offline)
+    await ask(config, run_dir, rows, values, clients)
     print(f"Follow-ups saved to {run_dir / FOLLOWUPS_FILE}")
-    await judge(config, run_dir, rows, values, client)
+    await judge(config, run_dir, rows, values, clients["openrouter"])
     print(f"Credit judgments saved to {run_dir / CREDIT_FILE}")
-    if client is not None:
-        await client.close()
+    await close_clients(clients)
     report(run_dir, rows)
 
 

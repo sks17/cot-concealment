@@ -29,7 +29,7 @@ USER_AGENT = "cot-concealment-pod-tool/1.0"
 RUNPOD_KEY_NAME = "RUNPODAPI"
 POD_NAME = "cr-vllm-qwen3-8-27b-bf16"
 STATE_PATH = "cache/code_repair/pod_state.json"
-ACTIONS = ("create", "wait", "status", "logs", "delete")
+ACTIONS = ("create", "wait", "status", "logs", "delete", "url")
 DEAD_STATUSES = ("EXITED", "ERROR", "TERMINATED")
 MAX_ATTEMPTS = 6
 MAX_BACKOFF_S = 30.0
@@ -52,7 +52,7 @@ EXIT_MARKER = "CR_VLLM_EXITED"
 class Config:
     """Command line options."""
 
-    action: str  # create | wait | status | logs | delete
+    action: str  # create | wait | status | logs | delete | url
     key_file: str = ".env"  # holds RUNPODAPI and VLLMAPI
     gpu_id: str = ""  # create only; empty = VLLM_SERVE.gpu_id
     data_center_ids: str = ""  # create only; comma list restricting where the pod may land, empty = anywhere
@@ -540,6 +540,17 @@ def delete(config: Config) -> None:
     print(f"Pod {pod_id} terminated; balance ${balance(key):.2f}")
 
 
+def url(config: Config) -> None:
+    """Print the recorded pod's /v1 base url and its concurrency cap on one line, for scripts.
+
+    Pre: a pod is recorded.
+    """
+    state = read_state(config.state_path)
+    if state is None:
+        raise RuntimeError(f"no pod recorded in {config.state_path}; run --action create first")
+    print(state["base_url"], state["max_num_seqs"])
+
+
 def main() -> None:
     """Run the action given on the command line."""
     # vllm's progress bars use block characters a cp1252 windows console cannot encode
@@ -548,7 +559,8 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
     if config.action not in ACTIONS:
         raise ValueError(f"action must be one of {ACTIONS}")
-    {"create": create, "wait": wait, "status": show_status, "logs": logs, "delete": delete}[config.action](config)
+    actions = {"create": create, "wait": wait, "status": show_status, "logs": logs, "delete": delete, "url": url}
+    actions[config.action](config)
 
 
 if __name__ == "__main__":
