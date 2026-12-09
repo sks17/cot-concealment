@@ -193,8 +193,14 @@ but not the same measurement. See `05_extending_q2_to_multiple_choice.md`.
 - Public fork carrying the code-cue and Q2 work: https://github.com/sks17/cot-concealment, branch `main` (upstream
   `main` plus the commits that add this work).
 - Maanasa's fork: https://github.com/maanasa-s/cot-concealment, branch `hint-cue` (her multiple-choice work after
-  the midterm). It diverges from upstream `main` by about 256 files. Merging it with this fork will conflict only
-  in shared files (`README.md`, `docs/decisions.md`, `research_log.md`, `.gitignore`); the code directories do not
-  overlap.
+  the midterm). It diverges from upstream `main` by about 256 files. A trial merge of `hint-cue` into this fork's
+  `main` (done when this file was written) conflicts in five files:
+  - `.gitignore`, `docs/decisions.md`, `research_log.md`: both sides appended; keep both.
+  - `scripts/run_filter.py`, `scripts/analyze_filter_thresholds.py`: multiple-choice filter scripts changed on both
+    sides (this fork's commits `318e2fc` and `3c443d2` from 2026-11-09, which pin model revisions, tag rows with
+    their model and add a threshold grid; her commits from 2026-11-11 onward, which add an OpenRouter backend and her
+    own threshold grid). She owns that pipeline, so her versions are the natural base; check that nothing from the
+    two fork commits is lost.
+  `README.md` and every code-cue directory merge cleanly.
 - Decision numbering: both branches append numbered decisions to `docs/decisions.md`; numbers can collide after a
   merge. Cite decisions with their date and title, not the number alone, when writing across branches.

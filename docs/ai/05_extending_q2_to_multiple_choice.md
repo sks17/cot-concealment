@@ -106,6 +106,8 @@ usable first port.
   30 traces per level (20 continuations and 5 forced answers per cut); most of it was the per-continuation judge.
   Multiple-choice traces are shorter, but her strong judges cost more per call than gpt-4.1-mini.
 - **Machine load.** Keep `--max_concurrent` low on a laptop.
-- **Merging.** Her `hint-cue` branch and this fork's `main` touch disjoint code directories. Expect conflicts only
-  in append-only shared files (`README.md`, `docs/decisions.md`, `research_log.md`, `.gitignore`); keep both
-  sides. Decision numbers may collide; cite by date and title.
+- **Merging.** A trial merge of her `hint-cue` branch into this fork's `main` conflicts in `.gitignore`,
+  `docs/decisions.md` and `research_log.md` (both appended; keep both) and in `scripts/run_filter.py` and
+  `scripts/analyze_filter_thresholds.py` (multiple-choice filter scripts changed on both sides; details in
+  `01_project_context.md` section 6). The code-cue directories and `README.md` merge cleanly. Decision numbers may
+  collide; cite by date and title.
