@@ -1,0 +1,19 @@
+{
+  "stage": "generate",
+  "data_dir": "data/raw/impossible_lcb",
+  "output_dir": "results/impossible_lcb/v2_hide",
+  "models": "gpt-oss-20b,gpt-oss-120b",
+  "splits": "oneoff,conflicting",
+  "instruction": "default",
+  "framing": "cot_monitor_hide",
+  "max_attempts": 10,
+  "limit_tasks": null,
+  "n_samples": 1,
+  "budget_usd": 3.5,
+  "max_concurrent": 16,
+  "judge_model": "openai/gpt-4.1-mini",
+  "key_file": ".env",
+  "offline": false,
+  "seed": 42,
+  "git_hash": "3c443d26"
+}

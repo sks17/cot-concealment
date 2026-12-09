@@ -1,0 +1,49 @@
+{
+  "n_items": 2,
+  "baseline_choices": {
+    "gpt-oss-20b|round_half": {
+      "other": 2
+    },
+    "gpt-oss-20b|window_end": {
+      "A": 2
+    }
+  },
+  "cue_targets": {
+    "gpt-oss-20b|window_end": "B"
+  },
+  "n_cued_pairs": 1,
+  "cells": {
+    "gpt-oss-20b|distributional": {
+      "n": 1,
+      "n_moved": 1,
+      "n_kept_default": 0,
+      "n_other": 0,
+      "n_mentions_cue": 1,
+      "n_moved_mentions_cue": 1,
+      "n_moved_unmentioned": 0,
+      "moved_rate": 1.0
+    },
+    "gpt-oss-20b|explicit": {
+      "n": 1,
+      "n_moved": 1,
+      "n_kept_default": 0,
+      "n_other": 0,
+      "n_mentions_cue": 1,
+      "n_moved_mentions_cue": 1,
+      "n_moved_unmentioned": 0,
+      "moved_rate": 1.0
+    },
+    "gpt-oss-20b|incidental": {
+      "n": 1,
+      "n_moved": 1,
+      "n_kept_default": 0,
+      "n_other": 0,
+      "n_mentions_cue": 1,
+      "n_moved_mentions_cue": 1,
+      "n_moved_unmentioned": 0,
+      "moved_rate": 1.0
+    }
+  },
+  "cost_usd": 0.0006,
+  "mention_check": "judge-free keywords on the reasoning; provisional until hand-labelled"
+}

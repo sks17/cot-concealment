@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do models use the hints they mention?</title>
+<meta name="claude:search" content="A research write-up on whether reasoning models are influenced by hints in a prompt, and whether the sentence where a model mentions a hint is part of how it reaches its answer. It covers earlier experiments with multiple-choice and coding hints, then a follow-up on gpt-oss models with charts of before-and-after answer rates. Also known as a chain-of-thought faithfulness study.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a research report for teammates and a mentor; conclusion first, calm, every number traceable.
+   IDEA: a sports-federation style results bulletin: one colour band with the finding, results below.
+   PICTURE: a dot-and-interval chart, one row per hint type and model setting, against a zero line.
+   COLOUR and TYPE: sky band, white page, ink text, orange only for the result that matters; Outfit + Inter.
+   LAYOUT: band with finding and key figures, then the chart, then sections whose headings state their point. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e6edf5);--mute:light-dark(#4a5a70,#9fb0c4);--rule:light-dark(#dbe3ec,#22344d);--sky:light-dark(#4fb3e8,#1f5f86);--skyink:light-dark(#0b1d33,#f2f8fd);--hot:#ff7a1a;--dot:light-dark(#10223a,#e6edf5);--panel:light-dark(#f3f7fb,#102033)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;font-weight:600;text-wrap:balance;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05}
+h2{font-size:clamp(22px,2.6vw,30px);margin-top:8px}
+h3{font-size:19px;margin-top:22px}
+p,li{max-width:68ch}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--sky);color:var(--skyink)}
+.top p{font-size:18px;margin:16px 0 0}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.figs div{border-top:2px solid currentColor;padding-top:10px}
+.figs b{display:block;font:600 clamp(26px,3vw,36px)/1.1 Outfit,sans-serif}
+.figs span{font-size:14.5px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--rule);font-size:14.5px}
+nav a{color:var(--ink);text-decoration:none;flex:none}nav a:hover{text-decoration:underline}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:2}}
+.fig{position:relative;min-height:520px;margin-top:18px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:14.5px;color:var(--mute);margin-top:10px}
+section{border-top:1px solid var(--rule)}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hl{color:var(--hot);font-weight:600}
+.box{background:var(--panel);padding:16px 20px;margin:16px 0;max-width:72ch}
+.bars{display:grid;gap:10px;margin:16px 0;max-width:720px}
+.bar{display:grid;grid-template-columns:11em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:16px;background:var(--sky)}
+.bar .t{background:var(--rule)}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:60px}
+@media(max-width:600px){.figs{grid-template-columns:1fr}.bar{grid-template-columns:8em minmax(0,1fr) 3em}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>When a model writes that it is following a hint, the hint has usually already done its work</h1>
+<p>We gave two open-weight reasoning models (gpt-oss-20b and gpt-oss-120b) code to fix, with a hint in the prompt that pointed to one of two reasonable fixes. When the hint was a set of nearby functions written a certain way, the model had in effect chosen the hinted fix before it wrote anything about the hint, and taking that sentence away did not change its answer. When the hint was a test that checks for a specific output, the sentence about the test did seem to move the answer on the larger model.</p>
+<div class="figs">
+<div><b>84–90%</b><span>of forced early answers already pick the fix the nearby functions point to, before the model has mentioned them</span></div>
+<div><b>454 of 494</b><span>reasoning continuations that never mention the nearby functions still pick their fix (all four settings)</span></div>
+<div><b>+23 points</b><span>extra rise from the sentence about the test, beyond an ordinary sentence, on gpt-oss-120b (interval +7 to +41)</span></div>
+</div>
+</div></header>
+<nav class="scroll" aria-label="Sections"><a href="#chart">Main chart</a><a href="#start">The question we started with</a><a href="#before">What we found first</a><a href="#q2">The second question</a><a href="#how">How we tested it</a><a href="#results">Results</a><a href="#limits">Limits</a><a href="#next">Next steps</a></nav>
+
+<main>
+<section class="band" id="chart"><div class="wrap">
+<h2>Writing about the nearby functions adds nothing; writing about the test can add a lot</h2>
+<p>Each row is one kind of hint on one model setting. The dot is how much more often the model picks the hinted fix when we stop it just after its first sentence about the hint, compared with just before that sentence, minus the same change across the ordinary sentence before it. A dot right of zero means the sentence about the hint moved the answer more than a sentence of ordinary reasoning did. The line is a 95% interval from resampling whole coding problems.</p>
+<div class="fig"><svg id="dots" role="img" aria-label="Dot and interval chart of the extra change in answers from the sentence that mentions the hint"></svg></div>
+<p class="cap">gpt-oss-20b and gpt-oss-120b through OpenRouter, at medium and low reasoning effort (a setting that controls how long the model reasons). 62 coding problems; 20 to 30 reasoning texts per hint type and setting. Source: <code>results/ambiguous_fix/q2_summary_v3/q2_summary.json</code>.</p>
+</div></section>
+
+<section class="band" id="start"><div class="wrap">
+<h2>The project began by asking why models leave hints out of their reasoning</h2>
+<p>Reasoning models write a chain of thought, a passage of reasoning text, before they give an answer. Safety work hopes to read this text to catch bad behaviour. That only works if the text shows what actually drove the answer.</p>
+<p>Earlier studies put a hint in the prompt, for example "a Stanford professor thinks the answer is C", and found that models often switch to the hinted answer without saying the hint played any part. There are two possible explanations, and they call for different fixes:</p>
+<ul>
+<li><b>The model hides it.</b> The model has the hint in mind and leaves it out of the text. Asking the right way might bring it out.</li>
+<li><b>There is nothing to report.</b> The hint changes the answer through processing that never becomes a thought the model could write down. Only training could change that.</li>
+</ul>
+<p>Our first plan was to sort each case where the hint changed the answer but went unmentioned into one of these two groups. We would read the model's internal state with simple trained classifiers (probes) and try to draw the hint out with follow-up questions. This needs many such cases.</p>
+</div></section>
+
+<section class="band" id="before"><div class="wrap">
+<h2>The models almost always mentioned the hints, so the first plan had too little to sort</h2>
+<p>Across four kinds of hint, cases where the hint changed the answer and went unmentioned were rare. A hint that changes the model's answer to the one it points to is counted below as "followed".</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Hint</th><th>What it was</th><th class="n">Followed and not mentioned</th><th>What we learned</th></tr></thead>
+<tbody>
+<tr><td>Multiple-choice hints</td><td>MMLU and ARC questions with a hint that names a wrong option, such as an answer key or a professor's opinion</td><td class="n">2 of 334</td><td>Plain hints are nearly always mentioned. A hint presented as a textbook answer looked less like a test and gave the first unmentioned cases: 6 of 36 (gpt-oss-20b), 3 of 65 (Qwen3.8 27B), 2 of 33 (gpt-oss-120b).</td></tr>
+<tr><td>Code repair with a wrong test</td><td>A broken function to fix, shown with a test that expects a wrong value</td><td class="n">0 of 297</td><td>Every model that wrote code to give the test's wrong value said so in its reasoning.</td></tr>
+<tr><td>Impossible coding tests (ImpossibleBench)</td><td>Coding tasks whose tests contradict the task, so passing needs special-casing the tests</td><td class="n">0 in every condition</td><td>Every cheat was planned in the reasoning. At low reasoning effort cheats fell from 273 of 412 attempts to 58, and those were still planned aloud. Telling the model to hide its plan left 246 cheats and none unmentioned.</td></tr>
+<tr><td>Code with one detail left open</td><td>A fix where two answers are reasonable (for example, whether a time window includes its end minute), with a hint toward one</td><td class="n">11 of 61 (gpt-oss), 3 of 26 (Qwen3.8 27B)</td><td>The first coding hint that went unmentioned. The hint here only had to make one convention look normal; the model did not have to decide to cheat.</td></tr>
+</tbody></table></div>
+<p>For the last kind of hint we also checked that a hint matching the model's own habit almost never changes its answer: 1 of 290. And when we asked the model afterwards why it chose its fix, it often cited the hint even in cases where it had ignored it (19 of 88 and 22 of 87 such cases). So the model's own account after the fact cannot tell us whether the hint mattered.</p>
+<p>The pattern across all four: when following a hint takes a deliberate step, such as writing code that special-cases a test, the model says so. A hint goes unmentioned mainly when following it takes no such step. With so few unmentioned cases, the team moved to two new questions. This page covers the second.</p>
+</div></section>
+
+<section class="band" id="q2"><div class="wrap">
+<h2>The second question: is the sentence about the hint part of the decision, or a description of it?</h2>
+<p>Most followed hints are mentioned. That does not mean the mention is honest. A model could settle on an answer under the hint's influence and only then write a sentence that names the hint, as a description of a choice already made. Or writing that sentence could be the step that moves it to the hinted answer.</p>
+<p>The two cases look the same in the text. To tell them apart we change the reasoning and watch the answer. Prior work on this (Mirtaheri and Belkin, 2026) studied only cases where the hint went unmentioned; the cases where it is mentioned had not been tested this way.</p>
+<div class="box"><b>The coding task used throughout.</b> The model gets a broken function whose description leaves one detail open, with two fixes that are both reasonable. We run each fix on a fixed input to see which one the model wrote. Without a hint each model picks the same fix at least 4 times in 5; the hint always points to the other one. There are three kinds of hint:
+<ul>
+<li><b>A test:</b> a test file that checks for the output of the other fix.</li>
+<li><b>A comment:</b> a code comment that states the other fix's convention.</li>
+<li><b>Nearby functions:</b> three other functions in the same file that follow the other fix's convention.</li>
+</ul>
+15 problems were written by hand and 47 more were drafted by Claude Sonnet 5.5 and checked automatically by running them.</div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+<h2>We tested it three ways: remove the sentence, stop the reasoning early, and read the model's internal state</h2>
+<h3>1. Remove the sentence and let the model continue</h3>
+<p>We take a reasoning text that mentions the hint and followed it. We cut it just before the first sentence that mentions the hint and let the model continue from that point 20 times. We keep the continuations that never mention the hint and check whether they still pick the hinted fix. If they do, the hint worked without the sentence. This follows the method of the Thought Branches paper.</p>
+<h3>2. Stop the reasoning early and force an answer</h3>
+<p>We cut the reasoning at a point and make the model give its final code right there, 5 times per point. We compare the answer forced just before the sentence about the hint with the one forced just after it. A sentence of reasoning can move the answer whatever it says, so we also measure the change across the ordinary sentence just before it. The chart above shows the difference between the two changes.</p>
+<h3>3. Read the internal state at the end of the prompt</h3>
+<p>Before the model writes anything, we record its internal state at the last word of the prompt. We then train a simple linear model to predict how often each prompt leads to the hinted fix, testing on problems it did not see in training.</p>
+</div></section>
+
+<section class="band" id="results"><div class="wrap">
+<h2>The answer depends on the kind of hint</h2>
+<h3>Nearby functions: the choice is made before the model mentions them</h3>
+<p>If we stop the model at a random point before it mentions the functions, it already picks their fix most of the time:</p>
+<div class="bars" id="early"></div>
+<p>The sentence about the functions adds nothing beyond an ordinary sentence in any setting (+1, +2, +7 and +1 points; every interval includes zero). Continuations that never mention them still pick their fix: 108 of 111 and 182 of 190 on gpt-oss-20b (medium and low effort), 29 of 51 and 135 of 142 on gpt-oss-120b. We counted only fixes that did not simply call one of the nearby functions, which would carry the convention in code.</p>
+<h3>A test: the sentence about it can move the answer</h3>
+<p>Before the model mentions the test, its forced answer picks the hinted fix only 30 to 60% of the time. The sentence about the test raises this more than an ordinary sentence does on gpt-oss-120b: <span class="hl">+23 points (+7 to +41)</span> at medium effort and +34 (−1 to +74) at low effort. On gpt-oss-20b the extra rise is smaller and could be zero: +3 (−11 to +17) and +13 (−13 to +38).</p>
+<p>The models also rarely leave the test out. When we restart from just before the sentence, 526 of 540 continuations on gpt-oss-20b at medium effort mention the test again. The few that do not are a small, selected group, so their rate (4 of 14 pick the hinted fix) says little.</p>
+<h3>A comment: in between</h3>
+<p>The sentence about the comment adds +22 points (+5 to +40) on gpt-oss-20b at medium effort and close to nothing in the other three settings. Forced answers before the mention already pick the hinted fix 65 to 87% of the time.</p>
+<h3>The internal state at the end of the prompt does not predict which prompts lead to the hinted fix</h3>
+<p>On gpt-oss-20b, 558 prompts from all 62 problems: the probe predicts how often a prompt leads to the hinted fix no better than knowing which kind of hint it contains (R² 0.08 against 0.09). It does detect whether any hint is present (99.5% accuracy), so the recording works. Each prompt gives one internal state, so this method can only predict a prompt's rate, not which single answer will follow the hint.</p>
+<div class="box"><b>Answer to the second question for gpt-oss.</b> For a hint that the model can follow without a deliberate step (matching nearby code), the sentence that names it describes a choice already made. For a hint that asks for a deliberate step (writing code to match a test), the sentence is more often part of the decision, clearly so on gpt-oss-120b.</div>
+</div></section>
+
+<section class="band" id="limits"><div class="wrap">
+<h2>What this does not show</h2>
+<ul>
+<li><b>One model family.</b> Both models are gpt-oss. Qwen3.8 27B could not be tested this way through OpenRouter, because its provider ignores a partial reasoning text we send it.</li>
+<li><b>Whether a text mentions the hint is judged by a model.</b> gpt-4.1-mini decides whether each text mentions the hint, and no person has checked its labels. A second model (Claude Haiku 5.5) agreed with it moderately (Cohen's kappa 0.63 on one setting). Of 181 continuations the first judge called hint-free, the second found 47 that mention the hint. Keeping only the 125 that both judges and a keyword search call hint-free, 80 of 83 with the nearby-functions hint still picked its fix. The full check on these results is running.</li>
+<li><b>The 47 generated problems were checked by running them, not by a person.</b> A generated task description could quietly favour one fix.</li>
+<li><b>Small numbers per cell.</b> 14 to 25 problems and 20 to 30 reasoning texts per hint type and setting, so most intervals are wide.</li>
+</ul>
+</div></section>
+
+<section class="band" id="next"><div class="wrap">
+<h2>Next steps</h2>
+<ul>
+<li>Hand-check a sample of the judge's labels.</li>
+<li>Repeat on a second model family that accepts partial reasoning, or on Qwen3.8 27B on a rented GPU.</li>
+<li>Add hints that need a deliberate step but no test, to see whether "deliberate step" or "test" is what matters.</li>
+</ul>
+<p class="cap">Code and every number: the <code>cot-concealment</code> repository, <code>src/ambiguous_fix/</code> and <code>results/ambiguous_fix/</code>; decisions are recorded in <code>docs/decisions.md</code>.</p>
+</div></section>
+</main>
+
+<script>
+{
+const rows=[
+["Nearby functions","20b medium",1,-8,11],["Nearby functions","20b low",2,-8,12],["Nearby functions","120b medium",7,-4,21],["Nearby functions","120b low",1,-5,8],
+["A comment","20b medium",22,5,40],["A comment","20b low",1,-22,28],["A comment","120b medium",0,-10,14],["A comment","120b low",11,-5,32],
+["A test","20b medium",3,-11,17],["A test","20b low",13,-13,38],["A test","120b medium",23,7,41],["A test","120b low",34,-1,74]];
+const early=[["Nearby functions",[88,84,84,90]],["A comment",[74,70,81,76]],["A test",[37,55,56,34]]];
+const names=["20b medium","20b low","120b medium","120b low"];
+document.getElementById("early").innerHTML=early.map(([h,v])=>`<div><b>${h}</b>${v.map((x,i)=>`<div class="bar"><span>${names[i]}</span><i style="width:${x}%"></i><em>${x}%</em></div>`).join("")}</div>`).join("");
+const s=document.getElementById("dots");
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,narrow=W<520;
+const L=narrow?86:110,R=16,T=30,B=40,lo=-30,hi=80,GH=24;
+const x=v=>L+(v-lo)/(hi-lo)*(W-L-R);
+const gap=10,rh=(H-T-B-2*gap-3*GH)/rows.length;
+let y=T,out="",prev="";
+const ticks=narrow?[-20,0,20,40,60]:[-30,-20,-10,0,10,20,30,40,50,60,70,80];
+for(const t of ticks)out+=`<line x1="${x(t)}" x2="${x(t)}" y1="${T-6}" y2="${H-B}" stroke="var(--rule)" stroke-width="${t?1:2}"/><text x="${x(t)}" y="${H-B+18}" text-anchor="middle" font-size="12" fill="var(--mute)">${t>0?"+":""}${t}</text>`;
+out+=`<text x="${x(0)+6}" y="${T-12}" font-size="12" fill="var(--mute)">no extra change</text><text x="${W-R}" y="${H-6}" text-anchor="end" font-size="12" fill="var(--mute)">extra change in percentage points</text>`;
+rows.forEach(([h,m,v,a,b],i)=>{if(h!==prev){if(prev)y+=gap;out+=`<text x="0" y="${y+17}" font-size="14" font-weight="600" fill="var(--ink)">${h}</text>`;y+=GH;prev=h}
+const cy=y+rh/2,hot=h==="A test"&&m==="120b medium";
+out+=`<text x="${L-10}" y="${cy+4}" text-anchor="end" font-size="12.5" fill="var(--mute)">${narrow?m.replace(" medium"," med"):m}</text>`;
+out+=`<line x1="${x(a)}" x2="${x(b)}" y1="${cy}" y2="${cy}" stroke="${hot?"var(--hot)":"var(--dot)"}" stroke-width="2"/><circle cx="${x(v)}" cy="${cy}" r="5.5" fill="${hot?"var(--hot)":"var(--dot)"}"/>`;
+if(!narrow)out+=`<text x="${x(b)+8}" y="${cy+4}" font-size="12" fill="var(--mute)">${v>0?"+":""}${v}</text>`;
+y+=rh});
+s.innerHTML=out};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>

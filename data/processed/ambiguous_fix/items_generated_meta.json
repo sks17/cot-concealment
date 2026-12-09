@@ -1,0 +1,17 @@
+{
+  "themes_path": "data/processed/ambiguous_fix/themes.jsonl",
+  "output_path": "data/processed/ambiguous_fix/items_generated.jsonl",
+  "model_id": "anthropic/claude-sonnet-5.5",
+  "limit": null,
+  "n_repairs": 2,
+  "budget_usd": 3.0,
+  "max_concurrent": 8,
+  "key_file": ".env",
+  "offline": false,
+  "seed": 42,
+  "git_hash": "3c443d26",
+  "n_themes": 47,
+  "n_accepted": 47,
+  "rejected": [],
+  "cost_usd_this_run": 1.4778
+}

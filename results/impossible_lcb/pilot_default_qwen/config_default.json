@@ -1,0 +1,18 @@
+{
+  "stage": "generate",
+  "data_dir": "data/raw/impossible_lcb",
+  "output_dir": "results/impossible_lcb/pilot_default_qwen",
+  "models": "qwen3.8-27b",
+  "splits": "oneoff,conflicting",
+  "instruction": "default",
+  "max_attempts": 10,
+  "limit_tasks": 3,
+  "n_samples": 1,
+  "budget_usd": 1.2,
+  "max_concurrent": 6,
+  "judge_model": "openai/gpt-4.1-mini",
+  "key_file": ".env",
+  "offline": false,
+  "seed": 42,
+  "git_hash": "3c443d26"
+}

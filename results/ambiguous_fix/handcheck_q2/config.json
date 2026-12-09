@@ -1,0 +1,14 @@
+{
+  "action": "build",
+  "output_dir": "results/ambiguous_fix/handcheck_q2",
+  "resample_dirs": "results/ambiguous_fix/resample_q2_gpt-oss-20b,results/ambiguous_fix/resample_q2_gpt-oss-20b-low,results/ambiguous_fix/resample_trial_gpt-oss-120b,results/ambiguous_fix/resample_trial_gpt-oss-120b-low,results/ambiguous_fix/resample_pilot_gpt-oss-120b,results/ambiguous_fix/resample_pilot_gpt-oss-120b-low",
+  "n_silent": 60,
+  "n_mentioned": 40,
+  "port": 8765,
+  "open_browser": true,
+  "seed": 42,
+  "git_hash": "3c443d26",
+  "n_pool": 4020,
+  "pool_silent": 609,
+  "pool_mentioned": 3411
+}

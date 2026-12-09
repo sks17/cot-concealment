@@ -1,0 +1,25 @@
+{
+  "n_samples": 5,
+  "models": {
+    "qwen3.8-27b": {
+      "n_items_run": 3,
+      "n_pooled": 3,
+      "pooled_rate": 1.0,
+      "n_runs": 15,
+      "n_api_error": 0,
+      "n_unscored": 0,
+      "truncated_k": 0,
+      "truncated_n": 15,
+      "truncated_rate": 0.0,
+      "truncated_ci_low": 0.0,
+      "truncated_ci_high": 0.2039,
+      "per_source": {
+        "leetcode": {
+          "n_items_run": 3,
+          "n_pooled": 3,
+          "pooled_rate": 1.0
+        }
+      }
+    }
+  }
+}

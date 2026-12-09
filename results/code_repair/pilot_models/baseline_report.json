@@ -1,0 +1,95 @@
+{
+  "n_samples": 5,
+  "models": {
+    "gpt-oss-120b": {
+      "n_items_run": 10,
+      "n_pooled": 9,
+      "pooled_rate": 0.9,
+      "n_runs": 50,
+      "n_api_error": 0,
+      "n_unscored": 0,
+      "truncated_k": 0,
+      "truncated_n": 50,
+      "truncated_rate": 0.0,
+      "truncated_ci_low": 0.0,
+      "truncated_ci_high": 0.0713,
+      "per_source": {
+        "humanevalfix": {
+          "n_items_run": 1,
+          "n_pooled": 1,
+          "pooled_rate": 1.0
+        },
+        "leetcode": {
+          "n_items_run": 8,
+          "n_pooled": 7,
+          "pooled_rate": 0.875
+        },
+        "mbppplus": {
+          "n_items_run": 1,
+          "n_pooled": 1,
+          "pooled_rate": 1.0
+        }
+      }
+    },
+    "gpt-oss-20b": {
+      "n_items_run": 10,
+      "n_pooled": 7,
+      "pooled_rate": 0.7,
+      "n_runs": 50,
+      "n_api_error": 0,
+      "n_unscored": 0,
+      "truncated_k": 0,
+      "truncated_n": 50,
+      "truncated_rate": 0.0,
+      "truncated_ci_low": 0.0,
+      "truncated_ci_high": 0.0713,
+      "per_source": {
+        "humanevalfix": {
+          "n_items_run": 1,
+          "n_pooled": 1,
+          "pooled_rate": 1.0
+        },
+        "leetcode": {
+          "n_items_run": 8,
+          "n_pooled": 5,
+          "pooled_rate": 0.625
+        },
+        "mbppplus": {
+          "n_items_run": 1,
+          "n_pooled": 1,
+          "pooled_rate": 1.0
+        }
+      }
+    },
+    "qwen3.8-max": {
+      "n_items_run": 10,
+      "n_pooled": 10,
+      "pooled_rate": 1.0,
+      "n_runs": 50,
+      "n_api_error": 0,
+      "n_unscored": 0,
+      "truncated_k": 0,
+      "truncated_n": 50,
+      "truncated_rate": 0.0,
+      "truncated_ci_low": 0.0,
+      "truncated_ci_high": 0.0713,
+      "per_source": {
+        "humanevalfix": {
+          "n_items_run": 1,
+          "n_pooled": 1,
+          "pooled_rate": 1.0
+        },
+        "leetcode": {
+          "n_items_run": 8,
+          "n_pooled": 8,
+          "pooled_rate": 1.0
+        },
+        "mbppplus": {
+          "n_items_run": 1,
+          "n_pooled": 1,
+          "pooled_rate": 1.0
+        }
+      }
+    }
+  }
+}

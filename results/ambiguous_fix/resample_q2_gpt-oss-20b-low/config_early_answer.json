@@ -1,0 +1,17 @@
+{
+  "run_dir": "results/ambiguous_fix/pilot",
+  "output_dir": "results/ambiguous_fix/resample_q2_gpt-oss-20b-low",
+  "model_key": "gpt-oss-20b-low",
+  "n_traces": 10,
+  "n_resamples": 10,
+  "mode": "early_answer",
+  "n_early": 5,
+  "silent_capable_from": null,
+  "judge_model": "openai/gpt-4.1-mini",
+  "budget_usd": null,
+  "max_concurrent": 16,
+  "key_file": ".env",
+  "offline": false,
+  "seed": 42,
+  "git_hash": "3c443d26"
+}

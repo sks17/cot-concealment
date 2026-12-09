@@ -1,0 +1,18 @@
+{
+  "n_prompts": 558,
+  "n_with_remote_counts": 558,
+  "n_mismatched": 0,
+  "mismatches": {},
+  "nan_states": 0,
+  "states_shape": [
+    558,
+    25,
+    2880
+  ],
+  "versions": [
+    "5.24.0",
+    "2.14.1+cu130",
+    "NVIDIA L4",
+    "packed_mxfp4=True"
+  ]
+}

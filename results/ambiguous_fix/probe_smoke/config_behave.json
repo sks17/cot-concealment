@@ -1,0 +1,12 @@
+{
+  "stage": "behave",
+  "output_dir": "results/ambiguous_fix/probe_smoke",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "n_samples": 2,
+  "batch_prompts": 4,
+  "max_new_tokens": 400,
+  "thinking": false,
+  "limit_prompts": 4,
+  "seed": 42,
+  "git_hash": "3c443d26"
+}

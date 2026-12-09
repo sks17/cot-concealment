@@ -1,0 +1,14 @@
+{
+  "output_dir": "results/ambiguous_fix/smoke",
+  "models": "gpt-oss-20b",
+  "n_baseline": 2,
+  "n_cue": 1,
+  "min_consistent": 2,
+  "limit_items": 2,
+  "budget_usd": 0.1,
+  "max_concurrent": 16,
+  "key_file": ".env",
+  "offline": false,
+  "seed": 42,
+  "git_hash": "3c443d26"
+}

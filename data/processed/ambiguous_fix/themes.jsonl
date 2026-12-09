@@ -1,0 +1,47 @@
+{"id": "empty_average", "choice": "the average of an empty list is 0 or None", "hint": "a dashboard metric over a list of response times"}
+{"id": "percent_scale", "choice": "a percentage is returned as a fraction (0-1) or on a 0-100 scale", "hint": "a completion-rate helper in a progress tracker"}
+{"id": "tie_order", "choice": "equal scores keep their input order or are ordered by name", "hint": "a leaderboard sorted by score"}
+{"id": "strip_compare", "choice": "surrounding whitespace is ignored when comparing codes or not", "hint": "matching voucher codes typed by users"}
+{"id": "day_span", "choice": "a span of days counts both end dates or only one", "hint": "number of nights or days in a hotel or rental booking"}
+{"id": "neg_division", "choice": "integer division of negatives rounds toward zero or toward minus infinity", "hint": "splitting a signed balance adjustment into equal instalments"}
+{"id": "index_wrap", "choice": "an out-of-range index wraps around or is clamped to the ends", "hint": "selecting a slide in a carousel"}
+{"id": "clamp_or_none", "choice": "a value outside the allowed range is clamped to the nearest bound or rejected as None", "hint": "parsing a volume setting"}
+{"id": "hard_wrap", "choice": "lines are broken at word boundaries or cut at exactly the width", "hint": "wrapping text for a fixed-width receipt printer"}
+{"id": "title_small_words", "choice": "small words like 'of' and 'the' are lowercased in titles or capitalised like other words", "hint": "formatting book titles for a catalogue"}
+{"id": "zero_plural", "choice": "a count of zero takes the plural or the singular noun", "hint": "rendering '3 files' style labels"}
+{"id": "multi_extension", "choice": "the extension of 'archive.tar.gz' is 'gz' or 'tar.gz'", "hint": "grouping uploaded files by extension"}
+{"id": "dotfile_extension", "choice": "a dotfile like '.bashrc' has extension '' or 'bashrc'", "hint": "an icon picker keyed on file extension"}
+{"id": "abs_join", "choice": "joining a part that starts with '/' restarts from root or is appended under the base", "hint": "building storage keys from a prefix and a user path"}
+{"id": "empty_field", "choice": "an empty CSV field is read as '' or None", "hint": "parsing rows of an exported contact list"}
+{"id": "truthy_strings", "choice": "only 'true' counts as true or 'yes'/'1'/'on' also do", "hint": "reading feature flags from environment-style strings"}
+{"id": "overlap_count", "choice": "occurrences of a pattern may overlap or not when counted", "hint": "counting motifs in a DNA string"}
+{"id": "diff_duplicates", "choice": "removing one list's items from another removes every copy or one copy per occurrence", "hint": "subtracting returned items from an order"}
+{"id": "merge_precedence", "choice": "on a key conflict the defaults or the overrides win", "hint": "merging a user config onto default settings"}
+{"id": "version_order", "choice": "version strings compare numerically per part or as plain strings", "hint": "picking the latest release tag"}
+{"id": "hours_rollover", "choice": "durations of 24 hours or more show days or keep counting hours", "hint": "formatting elapsed time for a job log"}
+{"id": "topk_ties", "choice": "a tie at the k-th place includes every tied item or stops at exactly k", "hint": "choosing the top k products by sales"}
+{"id": "partial_window", "choice": "a moving average's first points use a shorter window or are left out", "hint": "smoothing a daily sales series"}
+{"id": "collapse_spaces", "choice": "inner runs of spaces are collapsed to one or only the ends are trimmed", "hint": "normalising product names before storing them"}
+{"id": "trailing_zeros", "choice": "decimals keep a fixed number of places or drop trailing zeros", "hint": "formatting prices or measurements for display"}
+{"id": "case_sort", "choice": "sorting is case-insensitive or plain code-point order", "hint": "alphabetising a list of tags"}
+{"id": "edge_window", "choice": "a window near the edge shrinks or shifts to keep its size", "hint": "choosing which page numbers to show around the current page in a pager"}
+{"id": "first_delay", "choice": "the first retry waits the base delay or retries immediately", "hint": "computing the delay before retry attempt n"}
+{"id": "tax_discount_order", "choice": "tax is applied before or after the discount", "hint": "computing a checkout total"}
+{"id": "stacked_discounts", "choice": "two percentage discounts add up or compound", "hint": "applying a member discount on top of a sale"}
+{"id": "compact_number", "choice": "1500 abbreviates to '1.5k' or rounds to '2k'", "hint": "showing follower counts compactly"}
+{"id": "byte_units", "choice": "a kilobyte is 1000 or 1024 bytes", "hint": "showing file sizes in a downloads list"}
+{"id": "month_end_add", "choice": "adding a month to Jan 31 clamps to the last day of February or overflows into March", "hint": "computing the next billing date"}
+{"id": "grid_distance", "choice": "a diagonal step costs one move or two", "hint": "distance between two cells on a game board"}
+{"id": "hyphen_words", "choice": "a hyphenated word counts as one word or two", "hint": "a word counter for an essay editor"}
+{"id": "rotate_direction", "choice": "a positive shift rotates the list to the right or to the left", "hint": "rotating a duty roster"}
+{"id": "coord_order", "choice": "points are given as (row, col) or (x, y)", "hint": "reading a cell value from a 2D grid"}
+{"id": "midnight_span", "choice": "an end time earlier than the start wraps to the next day or gives a negative duration", "hint": "computing shift lengths from clock times"}
+{"id": "dedupe_spelling", "choice": "case-insensitive dedupe keeps the first spelling seen or the lowercased form", "hint": "cleaning a list of city names"}
+{"id": "middle_names", "choice": "middle names go with the first name or the last name", "hint": "splitting a full name into two fields"}
+{"id": "oxford_comma", "choice": "a list of three or more items has a comma before 'and' or not", "hint": "joining names into an English sentence"}
+{"id": "long_clock", "choice": "durations over an hour show as minutes past 59 or gain an hours field", "hint": "formatting a track length as mm:ss"}
+{"id": "none_sort_position", "choice": "None values sort to the front or the back", "hint": "sorting tasks by due date where some have none"}
+{"id": "float_equal", "choice": "amounts compare exactly or within a small tolerance", "hint": "checking whether a payment matches the invoice"}
+{"id": "overlong_pad", "choice": "a value longer than the column width is cut or left whole", "hint": "padding values into a fixed-width text table"}
+{"id": "empty_query", "choice": "an empty search query matches every item or none", "hint": "filtering a product list by a search box"}
+{"id": "zero_ratings", "choice": "ratings of 0 (unrated) are ignored or included in the average", "hint": "averaging star ratings for a listing"}

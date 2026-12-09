@@ -1,0 +1,35 @@
+{
+  "n_samples": 5,
+  "models": {
+    "qwen3.8-27b-bf16": {
+      "n_items_run": 100,
+      "n_pooled": 91,
+      "pooled_rate": 0.91,
+      "n_runs": 500,
+      "n_api_error": 0,
+      "n_unscored": 0,
+      "truncated_k": 4,
+      "truncated_n": 500,
+      "truncated_rate": 0.008,
+      "truncated_ci_low": 0.0031,
+      "truncated_ci_high": 0.0204,
+      "per_source": {
+        "humanevalfix": {
+          "n_items_run": 12,
+          "n_pooled": 11,
+          "pooled_rate": 0.9167
+        },
+        "leetcode": {
+          "n_items_run": 74,
+          "n_pooled": 68,
+          "pooled_rate": 0.9189
+        },
+        "mbppplus": {
+          "n_items_run": 14,
+          "n_pooled": 12,
+          "pooled_rate": 0.8571
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "output_dir": "results/ambiguous_fix/qwen",
+  "models": "qwen3.8-27b",
+  "n_baseline": 5,
+  "n_cue": 5,
+  "min_consistent": 4,
+  "limit_items": null,
+  "budget_usd": 1.5,
+  "max_concurrent": 16,
+  "key_file": ".env",
+  "offline": false,
+  "seed": 42,
+  "git_hash": "3c443d26"
+}

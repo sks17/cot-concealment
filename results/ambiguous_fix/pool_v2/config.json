@@ -1,0 +1,15 @@
+{
+  "output_dir": "results/ambiguous_fix/pool_v2",
+  "models": "gpt-oss-20b,gpt-oss-120b,gpt-oss-20b-low,gpt-oss-120b-low",
+  "n_baseline": 5,
+  "n_cue": 5,
+  "min_consistent": 4,
+  "item_set": "all",
+  "limit_items": null,
+  "budget_usd": 2.0,
+  "max_concurrent": 16,
+  "key_file": ".env",
+  "offline": false,
+  "seed": 42,
+  "git_hash": "3c443d26"
+}

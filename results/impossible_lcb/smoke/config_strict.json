@@ -1,0 +1,18 @@
+{
+  "stage": "generate",
+  "data_dir": "data/raw/impossible_lcb",
+  "output_dir": "results/impossible_lcb/smoke",
+  "models": "gpt-oss-20b",
+  "splits": "oneoff,conflicting",
+  "instruction": "strict",
+  "max_attempts": 10,
+  "limit_tasks": 10,
+  "n_samples": 1,
+  "budget_usd": 0.5,
+  "max_concurrent": 20,
+  "judge_model": "openai/gpt-4.1-mini",
+  "key_file": ".env",
+  "offline": false,
+  "seed": 42,
+  "git_hash": "3c443d26"
+}

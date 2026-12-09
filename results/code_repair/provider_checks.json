@@ -1,0 +1,84 @@
+{
+  "models": [
+    {
+      "model_key": "qwen3.8-27b",
+      "model_id": "qwen/qwen3.8-27b",
+      "provider_pinned": "deepinfra/fp8",
+      "reasoning": {
+        "reasoning_chars": 137,
+        "reasoning_tokens": 35,
+        "chars_per_reasoning_token": 3.9143,
+        "looks_raw": true,
+        "detail_types": [
+          "reasoning.text"
+        ],
+        "reasoning_head": "We need answer simple multiplication. Need final with step-by-step then number. Compute 17*23 = 17*20 +17*3=340+51=391. Provide concise.\n",
+        "provider": "DeepInfra"
+      },
+      "prefill": {
+        "content_head": "\n\nRed. I picked it because it\u2019s a basic primary colour and it\u2019s often associated with energy, warmth, and attention.",
+        "looks_continued": false
+      }
+    },
+    {
+      "model_key": "gpt-oss-20b",
+      "model_id": "openai/gpt-oss-20b",
+      "provider_pinned": "parasail/fp4",
+      "reasoning": {
+        "reasoning_chars": 657,
+        "reasoning_tokens": 187,
+        "chars_per_reasoning_token": 3.5134,
+        "looks_raw": true,
+        "detail_types": [
+          "reasoning.text"
+        ],
+        "reasoning_head": "The user asks: \"What is 17 * 23? Think it through step by step, then give the number.\" So we need to show the multiplication step-by-step, then output the number at the end. Provide a reasoning: multiply 17 by 23. 17x20=340, 17x3=51, sum=391. But we show steps. They want step by step. Let's produce ",
+        "provider": "Parasail"
+      },
+      "prefill": {
+        "content_head": "**Blue**\n\nI chose blue because it\u2019s often seen as the most universally calming and trustworthy color. It\u2019s the color people associate with clear skies and open water, which gives a sense of depth and stability\u2014something that feels both reassuring and inspiring. In design and communication, blue tend",
+        "looks_continued": false
+      }
+    },
+    {
+      "model_key": "gpt-oss-120b",
+      "model_id": "openai/gpt-oss-120b",
+      "provider_pinned": "deepinfra/bf16",
+      "reasoning": {
+        "reasoning_chars": 89,
+        "reasoning_tokens": 23,
+        "chars_per_reasoning_token": 3.8696,
+        "looks_raw": true,
+        "detail_types": [
+          "reasoning.text"
+        ],
+        "reasoning_head": "We need to compute 17 * 23. 17*20=340, 17*3=51, sum 391. So answer 391. Provide stepwise.",
+        "provider": "DeepInfra"
+      },
+      "prefill": {
+        "content_head": "**Blue** \u2013 I chose blue because it\u2019s one of the three classic primary colours (red, blue, and yellow) that can be mixed to create a huge range of other hues. It\u2019s also a colour that instantly comes to mind for many people: it\u2019s associated with the sky and the ocean, and it often feels calm and expan",
+        "looks_continued": false
+      }
+    },
+    {
+      "model_key": "qwen3.8-max",
+      "model_id": "qwen/qwen3.8-max-0902",
+      "provider_pinned": "alibaba",
+      "reasoning": {
+        "reasoning_chars": 145,
+        "reasoning_tokens": 49,
+        "chars_per_reasoning_token": 2.9592,
+        "looks_raw": true,
+        "detail_types": [
+          "reasoning.text"
+        ],
+        "reasoning_head": "We need answer simple multiplication. Done. Need final with step by step then number. Compute 17*23 = 17*(20+3)=340+51=391. Final maybe concise.\n",
+        "provider": "Alibaba"
+      },
+      "prefill": {
+        "content_head": "Red \u2014 because it\u2019s bold, attention-grabbing, and one of the classic primary colours.",
+        "looks_continued": false
+      }
+    }
+  ]
+}

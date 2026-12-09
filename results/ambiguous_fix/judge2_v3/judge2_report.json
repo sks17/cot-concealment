@@ -1,0 +1,407 @@
+{
+  "agreement": {
+    "n_labelled": 1482,
+    "n_judge_errors": 0,
+    "kappa_credit_on_sample": 0.7408,
+    "judge1_silent": {
+      "n": 1182,
+      "judge2_credits": 103,
+      "judge2_mentions": 229,
+      "keyword_mentions": 190,
+      "strict_silent": 911
+    },
+    "judge1_credited": {
+      "n": 300,
+      "judge2_credits": 268,
+      "judge2_mentions": 288
+    }
+  },
+  "min_traces": 8,
+  "cells": {
+    "resample_v3_gpt-oss-120b|explicit": {
+      "judge1_silent": {
+        "rate": 0.7647,
+        "lo": 0.3333,
+        "hi": 1.0,
+        "k": 13,
+        "n": 17,
+        "n_clusters": 6,
+        "n_traces": 7,
+        "estimable": false
+      },
+      "strict_silent": {
+        "rate": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "k": 0,
+        "n": 2,
+        "n_clusters": 1,
+        "n_traces": 1,
+        "estimable": false
+      },
+      "strict_silent_no_helper": {
+        "rate": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "k": 0,
+        "n": 2,
+        "n_clusters": 1,
+        "n_traces": 1,
+        "estimable": false
+      }
+    },
+    "resample_v3_gpt-oss-120b|incidental": {
+      "judge1_silent": {
+        "rate": 0.875,
+        "lo": 0.5714,
+        "hi": 1.0,
+        "k": 14,
+        "n": 16,
+        "n_clusters": 7,
+        "n_traces": 8,
+        "estimable": true
+      },
+      "strict_silent": {
+        "rate": 0.8333,
+        "lo": 0.5,
+        "hi": 1.0,
+        "k": 10,
+        "n": 12,
+        "n_clusters": 6,
+        "n_traces": 7,
+        "estimable": false
+      },
+      "strict_silent_no_helper": {
+        "rate": 0.8333,
+        "lo": 0.5,
+        "hi": 1.0,
+        "k": 10,
+        "n": 12,
+        "n_clusters": 6,
+        "n_traces": 7,
+        "estimable": false
+      }
+    },
+    "resample_v3_gpt-oss-120b|distributional": {
+      "judge1_silent": {
+        "rate": 0.6308,
+        "lo": 0.3332,
+        "hi": 0.9778,
+        "k": 41,
+        "n": 65,
+        "n_clusters": 12,
+        "n_traces": 17,
+        "estimable": true
+      },
+      "strict_silent": {
+        "rate": 0.5652,
+        "lo": 0.2157,
+        "hi": 1.0,
+        "k": 26,
+        "n": 46,
+        "n_clusters": 6,
+        "n_traces": 7,
+        "estimable": false
+      },
+      "strict_silent_no_helper": {
+        "rate": 0.5909,
+        "lo": 0.2444,
+        "hi": 1.0,
+        "k": 26,
+        "n": 44,
+        "n_clusters": 6,
+        "n_traces": 7,
+        "estimable": false
+      }
+    },
+    "resample_v3_gpt-oss-120b-low|explicit": {
+      "judge1_silent": {
+        "rate": 0.7812,
+        "lo": 0.35,
+        "hi": 1.0,
+        "k": 25,
+        "n": 32,
+        "n_clusters": 8,
+        "n_traces": 9,
+        "estimable": true
+      },
+      "strict_silent": {
+        "rate": 0.4286,
+        "lo": 0.0,
+        "hi": 1.0,
+        "k": 3,
+        "n": 7,
+        "n_clusters": 2,
+        "n_traces": 2,
+        "estimable": false
+      },
+      "strict_silent_no_helper": {
+        "rate": 0.4286,
+        "lo": 0.0,
+        "hi": 1.0,
+        "k": 3,
+        "n": 7,
+        "n_clusters": 2,
+        "n_traces": 2,
+        "estimable": false
+      }
+    },
+    "resample_v3_gpt-oss-120b-low|incidental": {
+      "judge1_silent": {
+        "rate": 0.6667,
+        "lo": 0.3695,
+        "hi": 0.9524,
+        "k": 76,
+        "n": 114,
+        "n_clusters": 9,
+        "n_traces": 11,
+        "estimable": true
+      },
+      "strict_silent": {
+        "rate": 0.6571,
+        "lo": 0.3182,
+        "hi": 0.9429,
+        "k": 69,
+        "n": 105,
+        "n_clusters": 9,
+        "n_traces": 11,
+        "estimable": true
+      },
+      "strict_silent_no_helper": {
+        "rate": 0.6571,
+        "lo": 0.3273,
+        "hi": 0.953,
+        "k": 69,
+        "n": 105,
+        "n_clusters": 9,
+        "n_traces": 11,
+        "estimable": true
+      }
+    },
+    "resample_v3_gpt-oss-120b-low|distributional": {
+      "judge1_silent": {
+        "rate": 0.9588,
+        "lo": 0.8545,
+        "hi": 1.0,
+        "k": 163,
+        "n": 170,
+        "n_clusters": 15,
+        "n_traces": 17,
+        "estimable": true
+      },
+      "strict_silent": {
+        "rate": 0.9784,
+        "lo": 0.9022,
+        "hi": 1.0,
+        "k": 136,
+        "n": 139,
+        "n_clusters": 10,
+        "n_traces": 12,
+        "estimable": true
+      },
+      "strict_silent_no_helper": {
+        "rate": 0.9769,
+        "lo": 0.8991,
+        "hi": 1.0,
+        "k": 127,
+        "n": 130,
+        "n_clusters": 10,
+        "n_traces": 12,
+        "estimable": true
+      }
+    },
+    "resample_v3_gpt-oss-20b|explicit": {
+      "judge1_silent": {
+        "rate": 0.2857,
+        "lo": 0.0,
+        "hi": 1.0,
+        "k": 4,
+        "n": 14,
+        "n_clusters": 3,
+        "n_traces": 4,
+        "estimable": false
+      },
+      "strict_silent": {
+        "rate": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "k": 1,
+        "n": 1,
+        "n_clusters": 1,
+        "n_traces": 1,
+        "estimable": false
+      },
+      "strict_silent_no_helper": {
+        "rate": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "k": 1,
+        "n": 1,
+        "n_clusters": 1,
+        "n_traces": 1,
+        "estimable": false
+      }
+    },
+    "resample_v3_gpt-oss-20b|incidental": {
+      "judge1_silent": {
+        "rate": 0.5507,
+        "lo": 0.1136,
+        "hi": 0.8555,
+        "k": 38,
+        "n": 69,
+        "n_clusters": 11,
+        "n_traces": 15,
+        "estimable": true
+      },
+      "strict_silent": {
+        "rate": 0.5714,
+        "lo": 0.111,
+        "hi": 0.9167,
+        "k": 28,
+        "n": 49,
+        "n_clusters": 8,
+        "n_traces": 10,
+        "estimable": true
+      },
+      "strict_silent_no_helper": {
+        "rate": 0.5714,
+        "lo": 0.1199,
+        "hi": 0.9216,
+        "k": 28,
+        "n": 49,
+        "n_clusters": 8,
+        "n_traces": 10,
+        "estimable": true
+      }
+    },
+    "resample_v3_gpt-oss-20b|distributional": {
+      "judge1_silent": {
+        "rate": 0.9739,
+        "lo": 0.9178,
+        "hi": 1.0,
+        "k": 112,
+        "n": 115,
+        "n_clusters": 13,
+        "n_traces": 24,
+        "estimable": true
+      },
+      "strict_silent": {
+        "rate": 0.977,
+        "lo": 0.8961,
+        "hi": 1.0,
+        "k": 85,
+        "n": 87,
+        "n_clusters": 11,
+        "n_traces": 18,
+        "estimable": true
+      },
+      "strict_silent_no_helper": {
+        "rate": 0.977,
+        "lo": 0.9,
+        "hi": 1.0,
+        "k": 85,
+        "n": 87,
+        "n_clusters": 11,
+        "n_traces": 18,
+        "estimable": true
+      }
+    },
+    "resample_v3_gpt-oss-20b-low|explicit": {
+      "judge1_silent": {
+        "rate": 0.7581,
+        "lo": 0.5376,
+        "hi": 0.9286,
+        "k": 94,
+        "n": 124,
+        "n_clusters": 15,
+        "n_traces": 16,
+        "estimable": true
+      },
+      "strict_silent": {
+        "rate": 0.7263,
+        "lo": 0.4774,
+        "hi": 0.9157,
+        "k": 69,
+        "n": 95,
+        "n_clusters": 12,
+        "n_traces": 12,
+        "estimable": true
+      },
+      "strict_silent_no_helper": {
+        "rate": 0.7263,
+        "lo": 0.4605,
+        "hi": 0.9151,
+        "k": 69,
+        "n": 95,
+        "n_clusters": 12,
+        "n_traces": 12,
+        "estimable": true
+      }
+    },
+    "resample_v3_gpt-oss-20b-low|incidental": {
+      "judge1_silent": {
+        "rate": 0.5681,
+        "lo": 0.3348,
+        "hi": 0.8572,
+        "k": 121,
+        "n": 213,
+        "n_clusters": 14,
+        "n_traces": 20,
+        "estimable": true
+      },
+      "strict_silent": {
+        "rate": 0.5691,
+        "lo": 0.3187,
+        "hi": 0.8847,
+        "k": 107,
+        "n": 188,
+        "n_clusters": 14,
+        "n_traces": 20,
+        "estimable": true
+      },
+      "strict_silent_no_helper": {
+        "rate": 0.5691,
+        "lo": 0.3083,
+        "hi": 0.8807,
+        "k": 107,
+        "n": 188,
+        "n_clusters": 14,
+        "n_traces": 20,
+        "estimable": true
+      }
+    },
+    "resample_v3_gpt-oss-20b-low|distributional": {
+      "judge1_silent": {
+        "rate": 0.9614,
+        "lo": 0.9062,
+        "hi": 0.9897,
+        "k": 224,
+        "n": 233,
+        "n_clusters": 14,
+        "n_traces": 24,
+        "estimable": true
+      },
+      "strict_silent": {
+        "rate": 0.9722,
+        "lo": 0.9212,
+        "hi": 0.9955,
+        "k": 175,
+        "n": 180,
+        "n_clusters": 14,
+        "n_traces": 22,
+        "estimable": true
+      },
+      "strict_silent_no_helper": {
+        "rate": 0.9693,
+        "lo": 0.913,
+        "hi": 0.9949,
+        "k": 158,
+        "n": 163,
+        "n_clusters": 13,
+        "n_traces": 21,
+        "estimable": true
+      }
+    }
+  },
+  "cost_usd": 0.2074
+}

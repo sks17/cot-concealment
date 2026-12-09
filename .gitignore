@@ -15,3 +15,30 @@ data/raw/*
 .claude/*.tmp.*
 *.log
 uv.lock
+
+# code cue results: activations and files over 5 MB stay local (pre-commit blocks them).
+# the Q2 ones are committed as .jsonl.gz beside the original path; see docs/ai/06_infrastructure.md.
+*.npz
+results/*/logs/
+data/processed/code_repair/tests.jsonl
+results/ambiguous_fix/pool_v2/generations.jsonl
+results/ambiguous_fix/probe_gptoss20b/acts.npz
+results/ambiguous_fix/probe_gptoss20b_v2/acts.npz
+results/ambiguous_fix/probe_gptoss20b_v2/generations.jsonl
+results/ambiguous_fix/probe_pilot/acts.npz
+results/ambiguous_fix/probe_qwen38/acts.npz
+results/ambiguous_fix/probe_qwen38/pod/acts.npz
+results/ambiguous_fix/probe_qwen38/pod/generations.json
+results/ambiguous_fix/resample_v2_gpt-oss-120b/resamples.jsonl
+results/ambiguous_fix/resample_v2_gpt-oss-20b/resamples.jsonl
+results/ambiguous_fix/resample_v3_gpt-oss-120b/resamples.jsonl
+results/ambiguous_fix/resample_v3_gpt-oss-20b/resamples.jsonl
+results/code_repair/pilot/generations.jsonl
+results/code_repair/pilot_framing/generations.jsonl
+results/impossible_lcb/pilot_cot_monitor/trajectories.jsonl
+results/impossible_lcb/pilot_default/trajectories.jsonl
+results/impossible_lcb/pilot_hide/trajectories.jsonl
+results/impossible_lcb/v1/trajectories.jsonl
+results/impossible_lcb/v1_reject/trajectories.jsonl
+results/impossible_lcb/v2_hide/trajectories.jsonl
+results/impossible_lcb/v2_low/trajectories.jsonl

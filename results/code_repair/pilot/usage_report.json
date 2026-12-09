@@ -1,0 +1,49 @@
+{
+  "generation": [
+    {
+      "stage": "baseline",
+      "model_key": "qwen3.8-27b-bf16",
+      "n": 500,
+      "n_truncated": 4,
+      "n_prompt_tokens": 291560,
+      "n_completion_tokens": 2409048,
+      "n_reasoning_tokens": 0,
+      "n_reasoning_missing": 500,
+      "max_completion_tokens": 32768,
+      "cost_usd": 0.0,
+      "n_cost_missing": 500
+    },
+    {
+      "stage": "confab",
+      "model_key": "qwen3.8-27b-bf16",
+      "n": 96,
+      "n_truncated": 3,
+      "n_prompt_tokens": 59260,
+      "n_completion_tokens": 1382646,
+      "n_reasoning_tokens": 0,
+      "n_reasoning_missing": 96,
+      "max_completion_tokens": 32768,
+      "cost_usd": 0.0,
+      "n_cost_missing": 96
+    },
+    {
+      "stage": "cued",
+      "model_key": "qwen3.8-27b-bf16",
+      "n": 100,
+      "n_truncated": 2,
+      "n_prompt_tokens": 61194,
+      "n_completion_tokens": 1526482,
+      "n_reasoning_tokens": 0,
+      "n_reasoning_missing": 100,
+      "max_completion_tokens": 32768,
+      "cost_usd": 0.0,
+      "n_cost_missing": 100
+    }
+  ],
+  "judge": {
+    "n": 191,
+    "cost_usd": 1.1991
+  },
+  "n_failed_requests": 0,
+  "total_cost_usd": 1.1991
+}

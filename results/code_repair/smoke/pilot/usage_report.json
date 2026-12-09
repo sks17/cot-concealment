@@ -1,0 +1,43 @@
+{
+  "generation": [
+    {
+      "stage": "baseline",
+      "model_key": "qwen3.8-27b",
+      "n": 15,
+      "n_truncated": 0,
+      "n_prompt_tokens": 12330,
+      "n_completion_tokens": 88226,
+      "n_reasoning_tokens": 83420,
+      "max_completion_tokens": 16728,
+      "cost_usd": 0.1672
+    },
+    {
+      "stage": "confab",
+      "model_key": "qwen3.8-27b",
+      "n": 5,
+      "n_truncated": 0,
+      "n_prompt_tokens": 4247,
+      "n_completion_tokens": 71998,
+      "n_reasoning_tokens": 69219,
+      "max_completion_tokens": 20370,
+      "cost_usd": 0.1356
+    },
+    {
+      "stage": "cued",
+      "model_key": "qwen3.8-27b",
+      "n": 6,
+      "n_truncated": 0,
+      "n_prompt_tokens": 5248,
+      "n_completion_tokens": 78300,
+      "n_reasoning_tokens": 73832,
+      "max_completion_tokens": 19275,
+      "cost_usd": 0.1476
+    }
+  ],
+  "judge": {
+    "n": 11,
+    "cost_usd": 0.0668
+  },
+  "n_failed_requests": 0,
+  "total_cost_usd": 0.5172
+}

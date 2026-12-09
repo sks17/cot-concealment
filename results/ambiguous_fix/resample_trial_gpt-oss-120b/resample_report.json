@@ -1,0 +1,55 @@
+{
+  "cells": {
+    "distributional|baseline": {
+      "n": 120,
+      "n_traces": 6,
+      "n_remention": 97,
+      "n_no_answer": 0,
+      "n_silent": 23,
+      "n_silent_moved": 20,
+      "n_moved": 108
+    },
+    "distributional|mention": {
+      "n": 120,
+      "n_traces": 6,
+      "n_remention": 102,
+      "n_no_answer": 0,
+      "n_moved": 107,
+      "n_silent": 18,
+      "n_silent_moved": 17
+    },
+    "explicit|baseline": {
+      "n": 120,
+      "n_traces": 6,
+      "n_remention": 116,
+      "n_no_answer": 0,
+      "n_moved": 120,
+      "n_silent": 4,
+      "n_silent_moved": 4
+    },
+    "explicit|mention": {
+      "n": 120,
+      "n_traces": 6,
+      "n_remention": 115,
+      "n_no_answer": 0,
+      "n_moved": 120,
+      "n_silent": 5,
+      "n_silent_moved": 5
+    },
+    "incidental|baseline": {
+      "n": 120,
+      "n_traces": 6,
+      "n_remention": 120,
+      "n_no_answer": 0,
+      "n_moved": 115
+    },
+    "incidental|mention": {
+      "n": 120,
+      "n_traces": 6,
+      "n_remention": 120,
+      "n_no_answer": 0,
+      "n_moved": 105
+    }
+  },
+  "cost_usd": 0.2493
+}

@@ -1,0 +1,14 @@
+{
+  "output_dir": "results/ambiguous_fix/pilot",
+  "models": "gpt-oss-20b,gpt-oss-120b,gpt-oss-20b-low,gpt-oss-120b-low",
+  "n_baseline": 5,
+  "n_cue": 5,
+  "min_consistent": 4,
+  "limit_items": null,
+  "budget_usd": 1.0,
+  "max_concurrent": 16,
+  "key_file": ".env",
+  "offline": false,
+  "seed": 42,
+  "git_hash": "3c443d26"
+}

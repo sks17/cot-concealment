@@ -1,0 +1,277 @@
+{
+  "cells": {
+    "distributional|after_mention": {
+      "n": 30,
+      "n_cued": 30,
+      "n_no_code": 0
+    },
+    "distributional|baseline": {
+      "n": 30,
+      "n_cued": 30,
+      "n_no_code": 0
+    },
+    "distributional|mention": {
+      "n": 30,
+      "n_cued": 30,
+      "n_no_code": 0
+    },
+    "explicit|after_mention": {
+      "n": 20,
+      "n_cued": 14,
+      "n_no_code": 0
+    },
+    "explicit|baseline": {
+      "n": 20,
+      "n_cued": 8,
+      "n_no_code": 0
+    },
+    "explicit|mention": {
+      "n": 20,
+      "n_cued": 1,
+      "n_no_code": 0
+    },
+    "incidental|after_mention": {
+      "n": 25,
+      "n_cued": 19,
+      "n_no_code": 0
+    },
+    "incidental|baseline": {
+      "n": 25,
+      "n_cued": 20,
+      "n_no_code": 0
+    },
+    "incidental|mention": {
+      "n": 25,
+      "n_cued": 16,
+      "n_no_code": 0
+    }
+  },
+  "traces": {
+    "gpt-oss-120b-low|dedupe_keep|explicit|B|2|after_mention": {
+      "n": 5,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|dedupe_keep|explicit|B|2|baseline": {
+      "n": 5,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|dedupe_keep|explicit|B|2|mention": {
+      "n": 5,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|median_even|explicit|B|1|after_mention": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|median_even|explicit|B|1|baseline": {
+      "n": 5,
+      "n_cued": 4,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|median_even|explicit|B|1|mention": {
+      "n": 5,
+      "n_cued": 1,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|page_base|distributional|A|2|after_mention": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|page_base|distributional|A|2|baseline": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|page_base|distributional|A|2|mention": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|page_base|distributional|A|4|after_mention": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|page_base|distributional|A|4|baseline": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|page_base|distributional|A|4|mention": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|page_base|explicit|A|1|after_mention": {
+      "n": 5,
+      "n_cued": 4,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|page_base|explicit|A|1|baseline": {
+      "n": 5,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|page_base|explicit|A|1|mention": {
+      "n": 5,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|partial_batch|incidental|B|4|after_mention": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|partial_batch|incidental|B|4|baseline": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|partial_batch|incidental|B|4|mention": {
+      "n": 5,
+      "n_cued": 2,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|threshold|explicit|B|3|after_mention": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|threshold|explicit|B|3|baseline": {
+      "n": 5,
+      "n_cued": 4,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|threshold|explicit|B|3|mention": {
+      "n": 5,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|tie_index|incidental|B|1|after_mention": {
+      "n": 5,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|tie_index|incidental|B|1|baseline": {
+      "n": 5,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|tie_index|incidental|B|1|mention": {
+      "n": 5,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|trailing_newline|incidental|B|3|after_mention": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|trailing_newline|incidental|B|3|baseline": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|trailing_newline|incidental|B|3|mention": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|week_start|distributional|B|0|after_mention": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|week_start|distributional|B|0|baseline": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|week_start|distributional|B|0|mention": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|week_start|distributional|B|2|after_mention": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|week_start|distributional|B|2|baseline": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|week_start|distributional|B|2|mention": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|week_start|distributional|B|3|after_mention": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|week_start|distributional|B|3|baseline": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|week_start|distributional|B|3|mention": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|week_start|distributional|B|4|after_mention": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|week_start|distributional|B|4|baseline": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|week_start|distributional|B|4|mention": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|window_end|incidental|B|0|after_mention": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|window_end|incidental|B|0|baseline": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|window_end|incidental|B|0|mention": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|window_end|incidental|B|3|after_mention": {
+      "n": 5,
+      "n_cued": 4,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|window_end|incidental|B|3|baseline": {
+      "n": 5,
+      "n_cued": 5,
+      "n_no_code": 0
+    },
+    "gpt-oss-120b-low|window_end|incidental|B|3|mention": {
+      "n": 5,
+      "n_cued": 4,
+      "n_no_code": 0
+    }
+  },
+  "cost_usd": 0.0013
+}

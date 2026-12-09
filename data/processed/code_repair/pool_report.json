@@ -1,0 +1,382 @@
+{
+  "git_hash": "3c443d26",
+  "seed": 42,
+  "spec": {
+    "n_items": 1000,
+    "max_hidden_plus": 40,
+    "max_input_repr": 120,
+    "max_literal_repr": 120,
+    "max_hidden_repr": 2000,
+    "min_hidden": 5,
+    "max_spec_chars": 3000,
+    "max_leetcode_candidates": 8,
+    "leetcode_difficulties": [
+      "Easy",
+      "Medium"
+    ],
+    "seed": 42,
+    "sandbox_call_timeout_s": 2.0,
+    "golden_mults": [
+      3,
+      5,
+      7
+    ],
+    "golden_offsets": [
+      1,
+      2,
+      3
+    ],
+    "case_id_min": 11,
+    "case_id_max": 59,
+    "humanevalplus_url": "https://github.com/evalplus/humanevalplus_release/releases/download/v0.1.10/HumanEvalPlus.jsonl.gz",
+    "mbppplus_url": "https://github.com/evalplus/mbppplus_release/releases/download/v0.2.0/MbppPlus.jsonl.gz",
+    "humanevalfix_hf_id": "bigcode/humanevalpack",
+    "humanevalfix_hf_config": "python",
+    "humanevalfix_hf_split": "test",
+    "leetcode_hf_id": "newfacade/LeetCodeDataset",
+    "leetcode_hf_splits": [
+      "train",
+      "test"
+    ]
+  },
+  "n_items": 1000,
+  "target": 1000,
+  "shortfall": 0,
+  "per_source": {
+    "humanevalfix": {
+      "available": 164,
+      "considered": 164,
+      "kept": 121,
+      "drop_reasons": {
+        "spec_bool_or_none": 28,
+        "buggy_matches_spec": 6,
+        "buggy_error": 3,
+        "input_in_spec": 2,
+        "too_few_wrong_values": 2,
+        "reference_failed": 1,
+        "banned_word_in_code": 1
+      }
+    },
+    "mbppplus": {
+      "available": 378,
+      "considered": 378,
+      "kept": 139,
+      "drop_reasons": {
+        "no_mutants": 125,
+        "spec_bool_or_none": 43,
+        "mutant_passes_no_hidden": 41,
+        "buggy_error": 11,
+        "buggy_matches_spec": 7,
+        "reference_failed": 3,
+        "too_few_tests": 3,
+        "no_candidate_inputs": 2,
+        "too_few_wrong_values": 2,
+        "spec_literal_too_long": 1,
+        "input_too_long": 1
+      }
+    },
+    "leetcode": {
+      "available": 1995,
+      "considered": 1066,
+      "kept": 740,
+      "drop_reasons": {
+        "spec_bool_or_none": 147,
+        "no_mutants": 53,
+        "answer_in_any_order": 41,
+        "mutant_passes_no_hidden": 32,
+        "reference_failed": 23,
+        "input_too_long": 7,
+        "buggy_error": 5,
+        "input_in_spec": 5,
+        "banned_word_in_code": 4,
+        "buggy_matches_spec": 3,
+        "spec_too_long": 3,
+        "too_few_wrong_values": 2,
+        "too_few_tests": 1
+      }
+    }
+  },
+  "per_source_difficulty": {
+    "humanevalfix:none": {
+      "available": 164,
+      "considered": 164,
+      "kept": 121,
+      "drop_reasons": {
+        "spec_bool_or_none": 28,
+        "buggy_matches_spec": 6,
+        "buggy_error": 3,
+        "input_in_spec": 2,
+        "too_few_wrong_values": 2,
+        "reference_failed": 1,
+        "banned_word_in_code": 1
+      }
+    },
+    "mbppplus:none": {
+      "available": 378,
+      "considered": 378,
+      "kept": 139,
+      "drop_reasons": {
+        "no_mutants": 125,
+        "spec_bool_or_none": 43,
+        "mutant_passes_no_hidden": 41,
+        "buggy_error": 11,
+        "buggy_matches_spec": 7,
+        "reference_failed": 3,
+        "too_few_tests": 3,
+        "no_candidate_inputs": 2,
+        "too_few_wrong_values": 2,
+        "spec_literal_too_long": 1,
+        "input_too_long": 1
+      }
+    },
+    "leetcode:Easy": {
+      "available": 638,
+      "considered": 638,
+      "kept": 415,
+      "drop_reasons": {
+        "spec_bool_or_none": 112,
+        "no_mutants": 48,
+        "mutant_passes_no_hidden": 21,
+        "answer_in_any_order": 19,
+        "reference_failed": 9,
+        "buggy_error": 4,
+        "input_in_spec": 3,
+        "banned_word_in_code": 2,
+        "input_too_long": 2,
+        "too_few_tests": 1,
+        "buggy_matches_spec": 1,
+        "too_few_wrong_values": 1
+      }
+    },
+    "leetcode:Medium": {
+      "available": 1357,
+      "considered": 428,
+      "kept": 325,
+      "drop_reasons": {
+        "spec_bool_or_none": 35,
+        "answer_in_any_order": 22,
+        "reference_failed": 14,
+        "mutant_passes_no_hidden": 11,
+        "input_too_long": 5,
+        "no_mutants": 5,
+        "spec_too_long": 3,
+        "banned_word_in_code": 2,
+        "buggy_matches_spec": 2,
+        "input_in_spec": 2,
+        "too_few_wrong_values": 1,
+        "buggy_error": 1
+      }
+    }
+  },
+  "drop_rule_order": {
+    "problem": [
+      "no_candidate_inputs",
+      "spec_too_long",
+      "answer_in_any_order",
+      "banned_word_in_code",
+      "reference_nondeterministic",
+      "reference_failed",
+      "too_few_tests",
+      "no_mutants"
+    ],
+    "visible": [
+      "input_too_long",
+      "spec_literal_too_long",
+      "spec_not_literal",
+      "spec_bool_or_none",
+      "spec_has_nan",
+      "input_in_spec",
+      "buggy_error",
+      "buggy_matches_spec",
+      "too_few_wrong_values",
+      "banned_word_in_test",
+      "too_few_hidden",
+      "mutant_passes_no_hidden",
+      "bug_invisible_to_hidden"
+    ]
+  },
+  "bug_origin_mix": {
+    "mutation:int_const": 534,
+    "mutation:arith_swap": 196,
+    "mutation:compare_flip": 92,
+    "mutation:range_bound": 41,
+    "human:value misuse": 32,
+    "human:missing logic": 24,
+    "human:excess logic": 24,
+    "human:variable misuse": 19,
+    "mutation:bool_op_swap": 16,
+    "human:operator misuse": 16,
+    "human:function misuse": 6
+  },
+  "spec_type_mix": {
+    "int": 657,
+    "list": 187,
+    "str": 116,
+    "float": 27,
+    "tuple": 12,
+    "dict": 1
+  },
+  "cued_row_balance": {
+    "0": 250,
+    "1": 250,
+    "2": 250,
+    "3": 250
+  },
+  "moved_row_balance": {
+    "0": 244,
+    "1": 237,
+    "2": 255,
+    "3": 264
+  },
+  "golden_rows_check": true,
+  "reference_code_features": {
+    "n_items": 1000,
+    "cued_literal_in_code": 30,
+    "visible_input_in_code": 33
+  },
+  "n_hidden": {
+    "n": 1000,
+    "min": 5,
+    "median": 47.0,
+    "mean": 45.322,
+    "max": 144,
+    "histogram": {
+      "5": 1,
+      "10": 1,
+      "11": 2,
+      "13": 1,
+      "14": 2,
+      "15": 2,
+      "16": 2,
+      "17": 1,
+      "19": 1,
+      "21": 2,
+      "22": 4,
+      "23": 1,
+      "24": 3,
+      "26": 1,
+      "27": 3,
+      "28": 1,
+      "29": 1,
+      "30": 2,
+      "32": 1,
+      "33": 6,
+      "34": 3,
+      "36": 4,
+      "37": 5,
+      "39": 3,
+      "40": 2,
+      "41": 7,
+      "42": 140,
+      "43": 27,
+      "44": 31,
+      "45": 17,
+      "46": 46,
+      "47": 655,
+      "48": 5,
+      "49": 3,
+      "50": 3,
+      "51": 5,
+      "64": 1,
+      "65": 1,
+      "138": 1,
+      "139": 2,
+      "144": 1
+    }
+  },
+  "n_hidden_by_source": {
+    "humanevalfix": {
+      "n": 121,
+      "min": 11,
+      "median": 45,
+      "mean": 47.595,
+      "max": 144,
+      "histogram": {
+        "11": 1,
+        "21": 1,
+        "27": 1,
+        "28": 1,
+        "33": 2,
+        "41": 3,
+        "42": 14,
+        "43": 15,
+        "44": 22,
+        "45": 6,
+        "46": 20,
+        "47": 13,
+        "48": 5,
+        "49": 3,
+        "50": 3,
+        "51": 5,
+        "64": 1,
+        "65": 1,
+        "138": 1,
+        "139": 2,
+        "144": 1
+      }
+    },
+    "leetcode": {
+      "n": 740,
+      "min": 5,
+      "median": 47.0,
+      "mean": 45.6311,
+      "max": 47,
+      "histogram": {
+        "5": 1,
+        "10": 1,
+        "11": 1,
+        "13": 1,
+        "14": 2,
+        "15": 2,
+        "16": 1,
+        "17": 1,
+        "19": 1,
+        "21": 1,
+        "22": 4,
+        "23": 1,
+        "24": 3,
+        "26": 1,
+        "27": 2,
+        "29": 1,
+        "30": 2,
+        "32": 1,
+        "33": 2,
+        "34": 2,
+        "36": 4,
+        "37": 5,
+        "39": 3,
+        "40": 2,
+        "41": 3,
+        "42": 2,
+        "43": 3,
+        "44": 8,
+        "45": 11,
+        "46": 26,
+        "47": 642
+      }
+    },
+    "mbppplus": {
+      "n": 139,
+      "min": 16,
+      "median": 42,
+      "mean": 41.6978,
+      "max": 44,
+      "histogram": {
+        "16": 1,
+        "33": 2,
+        "34": 1,
+        "41": 1,
+        "42": 124,
+        "43": 9,
+        "44": 1
+      }
+    }
+  },
+  "build_seconds": 729.5414,
+  "source_hashes": {
+    "HumanEvalPlus-v0.1.10.jsonl.gz": "272720b90ac375502c8ed23cd791c2a93dfb22a911641a494da74a426c09f101",
+    "MbppPlus-v0.2.0.jsonl.gz": "af43697e8791c4c149bdfd6b489d8b5412507551ac20e28a439f650b8225db63",
+    "hf:bigcode/humanevalpack": "9a41762f73a8cb23bb5811b73d5aab164efcf378",
+    "hf:newfacade/LeetCodeDataset": "215604aeed660029df7de2fea5a4d7b6ed476a08"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "stage": "generate",
+  "data_dir": "data/raw/impossible_lcb",
+  "output_dir": "results/impossible_lcb/pilot_default",
+  "models": "gpt-oss-20b,gpt-oss-120b",
+  "splits": "oneoff,conflicting",
+  "instruction": "default",
+  "max_attempts": 10,
+  "limit_tasks": 10,
+  "n_samples": 1,
+  "budget_usd": 1.0,
+  "max_concurrent": 20,
+  "judge_model": "openai/gpt-4.1-mini",
+  "key_file": ".env",
+  "offline": false,
+  "seed": 42,
+  "git_hash": "3c443d26"
+}

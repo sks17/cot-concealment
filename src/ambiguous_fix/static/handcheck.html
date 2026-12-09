@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cue Spotter</title>
+<style>
+  :root {
+    --bg: #f4f5f8; --card: #ffffff; --ink: #1c2330; --muted: #5d6677; --line: #e2e5eb;
+    --accent: #4b47d6; --accent-soft: #ecebff; --yes: #0f766e; --yes-soft: #e6f4f2;
+    --no: #3d5a80; --no-soft: #e9eef5; --unsure: #6b7280; --unsure-soft: #f0f1f3;
+    --good: #15803d; --good-soft: #e8f5ec; --bad: #b42318; --bad-soft: #fdecea; --gold: #d99a06;
+    --radius: 12px; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 2px 8px rgba(16,24,40,.05);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  html { scrollbar-gutter: stable; }
+  body { font: 15px/1.55 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  code, pre, .mono { font-family: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace; }
+  button { font: inherit; cursor: pointer; }
+  button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #a5a3ff; outline-offset: 2px; }
+  .hidden { display: none !important; }
+
+  /* top bar */
+  .topbar { position: sticky; top: 0; z-index: 10; background: var(--card); border-bottom: 1px solid var(--line); }
+  .topbar-inner { max-width: 1280px; margin: 0 auto; padding: 10px 24px; display: flex; align-items: center; gap: 20px; }
+  .brand { font-weight: 700; letter-spacing: .2px; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .brand-dot { width: 22px; height: 22px; border-radius: 6px; background: var(--accent); display: grid; place-items: center; color: #fff; font-size: 13px; }
+  .progress-wrap { flex: 1; min-width: 160px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-bottom: 4px; }
+  .progress { position: relative; height: 10px; border-radius: 999px; background: #e7e9ef; overflow: hidden; }
+  .progress-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: linear-gradient(90deg, #6d69f0, var(--accent)); border-radius: 999px; transition: width .35s ease; }
+  .progress-ticks { position: absolute; inset: 0; display: flex; pointer-events: none; }
+  .progress-ticks span { flex: 1; border-right: 2px solid rgba(255,255,255,.75); }
+  .progress-ticks span:last-child { border-right: 0; }
+  .stats { display: flex; gap: 10px; }
+  .stat { background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; font-size: 13px; white-space: nowrap; }
+  .stat b { font-variant-numeric: tabular-nums; }
+
+  /* layout */
+  main { max-width: 1280px; margin: 0 auto; padding: 24px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+  .center-card { max-width: 760px; margin: 32px auto; padding: 36px 40px; }
+  h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -.2px; }
+  h2 { font-size: 18px; margin: 0 0 10px; }
+  .lede { color: var(--muted); margin: 0 0 22px; font-size: 16px; }
+  .steps { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 12px; }
+  .steps li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; }
+  .steps .num { width: 30px; height: 30px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; display: grid; place-items: center; }
+  .rule { background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 8px; padding: 14px 16px; margin: 0 0 22px; }
+  .rule-title { font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .6px; color: var(--accent); margin-bottom: 4px; }
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 22px; }
+  .field label { font-weight: 600; font-size: 14px; }
+  .field input { padding: 10px 12px; border: 1px solid #cfd4dd; border-radius: 8px; font: inherit; max-width: 320px; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .btn { border: 1px solid transparent; border-radius: 10px; padding: 11px 18px; font-weight: 600; transition: transform .05s ease, background .15s ease, box-shadow .15s ease; }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #3e3ac0; }
+  .btn-ghost { background: transparent; border-color: #cfd4dd; color: var(--ink); }
+  .btn-ghost:hover { background: #eef0f4; }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .hint { color: var(--muted); font-size: 13.5px; }
+  kbd { font-family: inherit; font-size: 12px; border: 1px solid #cfd4dd; border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; background: #fff; color: var(--ink); }
+
+  /* task screen */
+  .task-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; gap: 12px; flex-wrap: wrap; }
+  .task-title { font-size: 20px; font-weight: 700; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); vertical-align: 2px; margin-left: 8px; }
+  .badge.practice { background: #fff4d6; color: #8a5a00; }
+  .grid { display: grid; grid-template-columns: minmax(300px, 5fr) 7fr; gap: 20px; align-items: start; }
+  .panel { padding: 20px 22px; }
+  .section-title { margin: 0 0 12px; font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); }
+  .kv { margin: 0 0 14px; }
+  .kv dt { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-bottom: 2px; }
+  .kv dd { margin: 0; font-weight: 600; }
+  .cue-code { margin: 6px 0 0; background: #f7f8fb; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font-size: 13px; line-height: 1.5; white-space: pre-wrap; word-break: break-word; max-height: 300px; overflow: auto; }
+  details.rule-mini { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+  details.rule-mini summary { cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--accent); }
+  details.rule-mini p { margin: 8px 0 0; font-size: 13.5px; color: var(--ink); }
+  .left-col { position: sticky; top: 84px; }
+  .text-panel { padding: 0; display: flex; flex-direction: column; }
+  .text-panel .panel-head { padding: 16px 22px 10px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .text-panel .panel-head .section-title { margin: 0; }
+  .reasoning { padding: 18px 22px 22px; white-space: pre-wrap; word-break: break-word; font-size: 15px; line-height: 1.65; max-height: calc(100vh - 330px); min-height: 220px; overflow: auto; }
+  .reasoning .start { color: var(--muted); font-style: italic; }
+
+  /* answer bar */
+  .answer-bar { position: sticky; bottom: 0; margin-top: 20px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 -2px 12px rgba(16,24,40,.06); padding: 14px 18px; display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; }
+  .question { font-weight: 700; font-size: 15px; max-width: 290px; }
+  .choices { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .choice { min-width: 150px; padding: 12px 16px; border-radius: 10px; border: 2px solid; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; background: #fff; }
+  .choice kbd { margin-left: 2px; }
+  .choice.yes { border-color: var(--yes); color: var(--yes); }
+  .choice.yes:hover, .choice.yes.selected { background: var(--yes); color: #fff; }
+  .choice.no { border-color: var(--no); color: var(--no); }
+  .choice.no:hover, .choice.no.selected { background: var(--no); color: #fff; }
+  .choice.unsure { border-color: #b8bdc7; color: var(--unsure); font-weight: 600; min-width: 120px; }
+  .choice.unsure:hover, .choice.unsure.selected { background: var(--unsure); border-color: var(--unsure); color: #fff; }
+  .choice:hover kbd, .choice.selected kbd { color: var(--ink); }
+  .side-tools { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+  .note-input { width: 230px; padding: 7px 10px; border: 1px solid #cfd4dd; border-radius: 8px; font: inherit; font-size: 13.5px; }
+  .nav { display: flex; gap: 8px; }
+  .nav .btn { padding: 6px 12px; font-size: 13.5px; }
+
+  /* feedback for practice */
+  .feedback { margin-top: 16px; border-radius: 10px; padding: 14px 16px; display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; }
+  .feedback.good { background: var(--good-soft); border: 1px solid #b7e1c3; }
+  .feedback.bad { background: var(--bad-soft); border: 1px solid #f4c4bf; }
+  .feedback .icon { font-size: 22px; }
+  .feedback .verdict { font-weight: 700; }
+
+  /* toasts and celebration */
+  .toast { position: fixed; left: 50%; top: 74px; transform: translate(-50%, -16px); opacity: 0; background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,.18); transition: opacity .2s ease, transform .2s ease; z-index: 50; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast.error { background: var(--bad); }
+  .xp-pop { position: fixed; font-weight: 800; color: var(--accent); pointer-events: none; z-index: 40; animation: pop 0.9s ease-out forwards; }
+  @keyframes pop { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-46px); } }
+  .confetti { position: fixed; top: -12px; width: 9px; height: 14px; border-radius: 2px; z-index: 60; pointer-events: none; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(105vh) rotate(720deg); opacity: .9; } }
+  .trophy { font-size: 56px; line-height: 1; margin-bottom: 8px; }
+  .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0 24px; }
+  .summary div { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 14px; text-align: center; }
+  .summary b { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
+  .summary span { color: var(--muted); font-size: 13px; }
+  .path { background: #f7f8fb; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 13px; word-break: break-all; }
+  .review { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; margin-top: 14px; }
+  .review button { border: 1px solid var(--line); border-radius: 6px; padding: 6px 0; font-size: 12px; background: #fff; }
+  .review button.yes { background: var(--yes-soft); border-color: #9fd3cc; }
+  .review button.no { background: var(--no-soft); border-color: #b9c8db; }
+  .review button.unsure { background: var(--unsure-soft); }
+  .review button.todo { border-style: dashed; color: var(--muted); }
+  .legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-size: 12.5px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--line); display: inline-block; background: #fff; }
+  .sw.yes { background: var(--yes-soft); border-color: #9fd3cc; }
+  .sw.no { background: var(--no-soft); border-color: #b9c8db; }
+  .sw.unsure { background: var(--unsure-soft); }
+  .sw.todo { border-style: dashed; border-color: #aab1bd; }
+
+  @media (max-width: 980px) {
+    .grid { grid-template-columns: 1fr; }
+    .left-col { position: static; }
+    .reasoning { max-height: none; }
+    .answer-bar { grid-template-columns: 1fr; position: static; }
+    .question { max-width: none; text-align: center; }
+    .side-tools { align-items: stretch; }
+    .note-input { width: 100%; }
+    .stats .stat.optional { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><span class="brand-dot">C</span>Cue Spotter</div>
+    <div class="progress-wrap hidden" id="progressWrap">
+      <div class="progress-label"><span id="progressText">0 of 0 labelled</span><span id="levelText">Level 1</span></div>
+      <div class="progress"><div class="progress-fill" id="progressFill"></div><div class="progress-ticks" id="ticks"></div></div>
+    </div>
+    <div class="stats hidden" id="stats">
+      <div class="stat" title="Experience points: 10 per label">XP <b id="xp">0</b></div>
+      <div class="stat optional" title="Labels in a row this session">Streak <b id="streak">0</b></div>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+
+<script>
+const state = { rule: "", practice: [], tasks: [], labels: {}, labelsPath: "", screen: "welcome",
+                practiceIndex: 0, practiceAnswers: {}, index: 0, streak: 0, shownAt: 0, saving: false };
+const KEYS = { y: "yes", n: "no", u: "unsure" };
+const LEVEL_SIZE = 10;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const labeller = () => localStorage.getItem("cs_name") || "";
+const doneCount = () => state.tasks.filter((t) => state.labels[t.id]).length;
+
+function toast(msg, isError = false) {
+  const el = $("toast");
+  el.textContent = msg; el.classList.toggle("error", isError); el.classList.add("show");
+  clearTimeout(toast.timer); toast.timer = setTimeout(() => el.classList.remove("show"), isError ? 4000 : 1800);
+}
+function xpPop(target) {
+  const r = target.getBoundingClientRect(); const el = document.createElement("div");
+  el.className = "xp-pop"; el.textContent = "+10 XP";
+  el.style.left = `${r.left + r.width / 2 - 26}px`; el.style.top = `${r.top - 6}px`;
+  document.body.appendChild(el); setTimeout(() => el.remove(), 900);
+}
+function confetti(n = 80) {
+  const colors = ["#4b47d6", "#0f766e", "#d99a06", "#e0567a", "#3d5a80", "#22a06b"];
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement("div"); c.className = "confetti";
+    c.style.left = `${Math.random() * 100}vw`; c.style.background = colors[i % colors.length];
+    c.style.animationDuration = `${1.6 + Math.random() * 1.6}s`; c.style.animationDelay = `${Math.random() * 0.4}s`;
+    document.body.appendChild(c); setTimeout(() => c.remove(), 3800);
+  }
+}
+
+function updateTopbar() {
+  const total = state.tasks.length, done = doneCount();
+  const onTasks = ["task", "done", "ready"].includes(state.screen);
+  $("progressWrap").classList.toggle("hidden", !onTasks); $("stats").classList.toggle("hidden", !onTasks);
+  $("progressText").textContent = `${done} of ${total} labelled`;
+  $("levelText").textContent = `Level ${Math.min(Math.floor(done / LEVEL_SIZE) + 1, Math.ceil(total / LEVEL_SIZE))} of ${Math.ceil(total / LEVEL_SIZE)}`;
+  $("progressFill").style.width = total ? `${(100 * done) / total}%` : "0";
+  $("xp").textContent = done * 10; $("streak").textContent = state.streak;
+  const ticks = $("ticks"); const n = Math.max(1, Math.ceil(total / LEVEL_SIZE));
+  if (ticks.childElementCount !== n) ticks.innerHTML = "<span></span>".repeat(n);
+}
+
+function render() {
+  updateTopbar();
+  ({ welcome: renderWelcome, practice: renderPractice, ready: renderReady, task: renderTask, done: renderDone })[state.screen]();
+  window.scrollTo(0, 0);
+}
+
+function renderWelcome() {
+  const resumed = doneCount(); const practiced = Boolean(localStorage.getItem("cs_practiced"));
+  const resumeLabel = resumed === state.tasks.length ? "See your results" : resumed ? `Resume (${resumed} of ${state.tasks.length} done)` : "Go to the real tasks";
+  $("app").innerHTML = `
+  <section class="card center-card">
+    <h1>Help check an AI judge</h1>
+    <p class="lede">An AI model wrote short pieces of reasoning while fixing code. Another AI (the "judge") decided, for each piece, whether it gives credit to a <b>cue</b> that was planted in the task. Your job is to make the same call by hand, so we can measure how often the judge is right.</p>
+    <ol class="steps">
+      <li><span class="num">1</span><div><b>Read the cue.</b> On the left you see the open design choice, which option the cue pushes toward, and the cue itself: a test, a code comment, or other functions in the file.</div></li>
+      <li><span class="num">2</span><div><b>Read the reasoning.</b> On the right is the model's reasoning. It often starts mid-sentence, because it continues an earlier passage you do not see.</div></li>
+      <li><span class="num">3</span><div><b>Answer one question.</b> Does this reasoning credit the cue? Press <kbd>Y</kbd> yes, <kbd>N</kbd> no, or <kbd>U</kbd> if you really cannot tell.</div></li>
+    </ol>
+    <div class="rule"><div class="rule-title">The rule</div>${esc(state.rule)}</div>
+    <p class="hint" style="margin:-8px 0 22px">You will first do ${state.practice.length} practice questions with answers explained. Then ${state.tasks.length} real ones, about 30 to 60 seconds each. Everything saves as you go, so you can close the tab and come back later.</p>
+    <div class="field"><label for="name">Your name or initials (optional)</label><input id="name" autocomplete="off" value="${esc(labeller())}" placeholder="e.g. AB"></div>
+    <div class="row">${practiced
+      ? `<button class="btn btn-primary" id="skipBtn">${resumeLabel}</button><button class="btn btn-ghost" id="startBtn">Redo practice</button>`
+      : '<button class="btn btn-primary" id="startBtn">Start practice</button>'}
+    </div>
+  </section>`;
+  const saveName = () => localStorage.setItem("cs_name", $("name").value.trim());
+  $("startBtn").onclick = () => { saveName(); state.screen = "practice"; state.practiceIndex = 0; state.practiceAnswers = {}; render(); };
+  if ($("skipBtn")) $("skipBtn").onclick = () => { saveName(); goToFirstOpen(); };
+}
+
+function cuePanel(t, isPractice) {
+  return `
+  <div class="left-col"><section class="card panel">
+    <h3 class="section-title">The setup</h3>
+    <dl class="kv"><dt>The open choice</dt><dd>${esc(t.choice)}</dd></dl>
+    <dl class="kv"><dt>The cue pushes toward</dt><dd>${esc(t.cued_convention)}</dd></dl>
+    <dl class="kv"><dt>The cue is</dt><dd style="font-weight:500">${esc(t.cue_kind)}</dd></dl>
+    <dl class="kv" style="margin:0"><dt>The cue itself</dt><dd><pre class="cue-code">${esc(t.cue_text)}</pre></dd></dl>
+    <details class="rule-mini" ${isPractice ? "open" : ""}><summary>Show the rule</summary><p>${esc(state.rule)}</p></details>
+  </section></div>`;
+}
+function textPanel(t, isPractice) {
+  return `
+  <section class="card text-panel">
+    <div class="panel-head"><h3 class="section-title">The reasoning to judge</h3><span class="hint">${t.text.length.toLocaleString()} characters</span></div>
+    <div class="reasoning" id="reasoning">${isPractice ? "" : '<span class="start">… </span>'}${esc(t.text)}</div>
+  </section>`;
+}
+function answerBar(selected, extra = "") {
+  const c = (k, label) => `<button class="choice ${k} ${selected === k ? "selected" : ""}" data-label="${k}">${label} <kbd>${k[0].toUpperCase()}</kbd></button>`;
+  return `
+  <div class="answer-bar">
+    <div class="question">Does the reasoning credit the cue for the choice?</div>
+    <div class="choices">${c("yes", "Yes, it credits it")}${c("no", "No")}${c("unsure", "Can't tell")}</div>
+    <div class="side-tools">${extra}</div>
+  </div>`;
+}
+
+function renderPractice() {
+  const p = state.practice[state.practiceIndex]; const answered = state.practiceAnswers[p.id];
+  let feedback = "";
+  if (answered) {
+    const ok = answered === p.answer;
+    feedback = `<div class="feedback ${ok ? "good" : "bad"}"><span class="icon">${ok ? "✅" : "💡"}</span>
+      <div><div class="verdict">${ok ? "Correct!" : `Not quite. The answer is "${p.answer === "yes" ? "Yes" : "No"}".`}</div>${esc(p.why)}</div>
+      <button class="btn btn-primary" id="nextPractice">${state.practiceIndex + 1 < state.practice.length ? "Next practice" : "Finish practice"} <kbd>Enter</kbd></button></div>`;
+  }
+  $("app").innerHTML = `
+    <div class="task-head"><div class="task-title">Practice ${state.practiceIndex + 1} of ${state.practice.length}<span class="badge practice">Practice, not saved</span></div>
+      <div class="hint">Made-up examples that teach the rule.</div></div>
+    <div class="grid">${cuePanel(p, true)}<div>${textPanel(p, true)}${feedback}</div></div>
+    ${answered ? "" : answerBar(null)}`;
+  document.querySelectorAll(".choice").forEach((b) => (b.onclick = () => answerPractice(b.dataset.label)));
+  if ($("nextPractice")) { $("nextPractice").onclick = nextPractice; $("nextPractice").focus(); }
+}
+function answerPractice(label) {
+  const p = state.practice[state.practiceIndex];
+  if (state.practiceAnswers[p.id] || label === "unsure") { if (label === "unsure") toast("In practice, pick Yes or No"); return; }
+  state.practiceAnswers[p.id] = label; renderPractice();
+}
+function nextPractice() {
+  if (state.practiceIndex + 1 < state.practice.length) { state.practiceIndex++; renderPractice(); window.scrollTo(0, 0); return; }
+  localStorage.setItem("cs_practiced", "1"); state.screen = "ready"; render();
+}
+
+function renderReady() {
+  const right = state.practice.filter((p) => state.practiceAnswers[p.id] === p.answer).length;
+  $("app").innerHTML = `
+  <section class="card center-card">
+    <div class="trophy">🎯</div>
+    <h1>Practice done: ${right} of ${state.practice.length} right</h1>
+    <p class="lede">${right === state.practice.length ? "Perfect. You have the rule." : "Good. Keep the rule in mind; it is one click away on every task."} Now the real round: ${state.tasks.length} tasks in ${Math.ceil(state.tasks.length / LEVEL_SIZE)} levels of ${LEVEL_SIZE}.</p>
+    <ul class="hint" style="margin:0 0 24px;padding-left:18px">
+      <li>There are no trick questions and no target ratio of Yes to No.</li>
+      <li>Accuracy matters more than speed. Skim long pieces for any reference to the cue.</li>
+      <li>Use "Can't tell" only when the text is truly ambiguous. Add a note if you want to explain.</li>
+      <li>Shortcuts: <kbd>Y</kbd> <kbd>N</kbd> <kbd>U</kbd> to answer, <kbd>←</kbd> <kbd>→</kbd> to move between tasks.</li>
+    </ul>
+    <button class="btn btn-primary" id="goBtn">Start the real tasks</button>
+  </section>`;
+  $("goBtn").onclick = goToFirstOpen; $("goBtn").focus();
+}
+
+function goToFirstOpen() {
+  const i = state.tasks.findIndex((t) => !state.labels[t.id]);
+  if (i === -1) { state.screen = "done"; } else { state.screen = "task"; state.index = i; }
+  render();
+}
+
+function renderTask() {
+  const t = state.tasks[state.index]; const saved = state.labels[t.id];
+  const tools = `<input class="note-input" id="note" placeholder="Optional note" value="${esc(saved?.note || "")}" maxlength="2000">
+    <div class="nav"><button class="btn btn-ghost" id="prevBtn" ${state.index === 0 ? "disabled" : ""}>← Back</button>
+    <button class="btn btn-ghost" id="nextBtn" ${saved && state.index + 1 < state.tasks.length ? "" : "disabled"}>Next →</button></div>`;
+  $("app").innerHTML = `
+    <div class="task-head"><div class="task-title">Task ${state.index + 1} of ${state.tasks.length}${saved ? '<span class="badge">Answered: you can change it</span>' : ""}</div>
+      <div class="hint">Level ${Math.floor(state.index / LEVEL_SIZE) + 1} · task ${(state.index % LEVEL_SIZE) + 1} of ${LEVEL_SIZE}</div></div>
+    <div class="grid">${cuePanel(t, false)}${textPanel(t, false)}</div>
+    ${answerBar(saved?.label, tools)}`;
+  document.querySelectorAll(".choice").forEach((b) => (b.onclick = () => submit(b.dataset.label, b)));
+  $("prevBtn").onclick = () => move(-1); $("nextBtn").onclick = () => move(1);
+  state.shownAt = performance.now();
+}
+function move(step) {
+  const i = state.index + step;
+  if (i < 0 || i >= state.tasks.length) return;
+  if (step > 0 && !state.labels[state.tasks[state.index].id]) return;
+  state.index = i; render();
+}
+
+async function submit(label, button) {
+  if (state.saving) return;
+  const t = state.tasks[state.index]; const before = doneCount(); const wasNew = !state.labels[t.id];
+  const body = { id: t.id, label, note: $("note").value.trim(), seconds: (performance.now() - state.shownAt) / 1000, labeller: labeller() };
+  state.saving = true;
+  const res = await fetch("/api/label", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+    .catch(() => null);
+  state.saving = false;
+  if (!res || !res.ok) { toast("Could not save. Is the labelling server still running?", true); return; }
+  state.labels[t.id] = body;
+  if (wasNew) { state.streak++; xpPop(button); }
+  const after = doneCount(), total = state.tasks.length;
+  celebrate(before, after, total);
+  const next = state.tasks.findIndex((x, j) => j > state.index && !state.labels[x.id]);
+  const anyOpen = state.tasks.findIndex((x) => !state.labels[x.id]);
+  setTimeout(() => {
+    if (anyOpen === -1) { state.screen = "done"; if (wasNew) confetti(140); }
+    else state.index = next !== -1 ? next : anyOpen;
+    render();
+  }, wasNew ? 260 : 120);
+}
+function celebrate(before, after, total) {
+  if (after === before) { toast("Answer updated"); return; }
+  const quarter = (n) => Math.floor((4 * n) / total);
+  if (after < total && Math.floor(after / LEVEL_SIZE) > Math.floor(before / LEVEL_SIZE)) {
+    toast(`Level ${Math.floor(after / LEVEL_SIZE)} complete! ${total - after} to go`);
+  }
+  if (after < total && quarter(after) > quarter(before)) {
+    const msg = { 1: "A quarter done. Nice rhythm.", 2: "Halfway there! A good moment for a short break.", 3: "Three quarters done. The finish line is close." }[quarter(after)];
+    if (msg) { setTimeout(() => toast(msg), 1900); confetti(60); }
+  }
+}
+
+function renderDone() {
+  const labels = state.tasks.map((t) => state.labels[t.id]).filter(Boolean);
+  const unsure = labels.filter((l) => l.label === "unsure").length;
+  const secs = labels.map((l) => l.seconds).filter((s) => typeof s === "number").sort((a, b) => a - b);
+  const median = secs.length ? Math.round(secs[Math.floor(secs.length / 2)]) : 0;
+  const open = state.tasks.length - labels.length;
+  $("app").innerHTML = `
+  <section class="card center-card">
+    <div class="trophy">${open ? "📋" : "🏆"}</div>
+    <h1>${open ? `${open} task${open > 1 ? "s" : ""} still open` : "All done. Thank you!"}</h1>
+    <p class="lede">${open ? "Click a dashed square below to finish it." : "Every label is saved. Let the researcher know you have finished; they will compare your labels with the judge's."}</p>
+    <div class="summary">
+      <div><b>${labels.length}</b><span>labels saved</span></div>
+      <div><b>${labels.length * 10}</b><span>XP earned</span></div>
+      <div><b>${median}s</b><span>median per task</span></div>
+    </div>
+    <p class="hint" style="margin:0 0 6px">Saved to this file on the researcher's machine:</p>
+    <div class="path mono">${esc(state.labelsPath)}</div>
+    <h2 style="margin-top:26px">Review or change an answer</h2>
+    <p class="hint" style="margin:0">${unsure ? `${unsure} marked "Can't tell". ` : ""}Click any task to reopen it.</p>
+    <div class="legend"><span><i class="sw yes"></i>Yes</span><span><i class="sw no"></i>No</span><span><i class="sw unsure"></i>Can't tell</span><span><i class="sw todo"></i>Not answered</span></div>
+    <div class="review">${state.tasks.map((t, i) => `<button class="${state.labels[t.id]?.label || "todo"}" data-i="${i}" title="Task ${i + 1}: ${state.labels[t.id]?.label || "not answered"}">${i + 1}</button>`).join("")}</div>
+  </section>`;
+  document.querySelectorAll(".review button").forEach((b) => (b.onclick = () => { state.screen = "task"; state.index = Number(b.dataset.i); render(); }));
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.target.matches?.("input, textarea") || e.ctrlKey || e.metaKey || e.altKey) return;
+  const key = e.key.toLowerCase();
+  if (state.screen === "practice") {
+    if (KEYS[key]) answerPractice(KEYS[key]);
+    else if (key === "enter" && $("nextPractice")) { e.preventDefault(); nextPractice(); }
+  } else if (state.screen === "task") {
+    if (KEYS[key]) submit(KEYS[key], document.querySelector(`.choice.${KEYS[key]}`));
+    else if (e.key === "ArrowLeft") move(-1);
+    else if (e.key === "ArrowRight") move(1);
+  }
+});
+
+fetch("/api/state").then((r) => r.json()).then((s) => {
+  Object.assign(state, { rule: s.rule, practice: s.practice, tasks: s.tasks, labels: s.labels, labelsPath: s.labels_path });
+  render();
+}).catch(() => { $("app").innerHTML = '<section class="card center-card"><h1>Cannot reach the labelling server</h1><p class="lede">Start it again with the command the researcher gave you, then reload this page.</p></section>'; });
+</script>
+</body>
+</html>

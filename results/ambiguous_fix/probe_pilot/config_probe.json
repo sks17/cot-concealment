@@ -1,0 +1,12 @@
+{
+  "stage": "probe",
+  "output_dir": "results/ambiguous_fix/probe_pilot",
+  "model_id": "Qwen/Qwen3-0.6B",
+  "n_samples": 4,
+  "batch_prompts": 8,
+  "max_new_tokens": 3000,
+  "thinking": false,
+  "limit_prompts": null,
+  "seed": 42,
+  "git_hash": "3c443d26"
+}

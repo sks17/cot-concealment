@@ -1,0 +1,12 @@
+{
+  "run_dirs": "results/ambiguous_fix/resample_v3_gpt-oss-20b,results/ambiguous_fix/resample_v3_gpt-oss-20b-low,results/ambiguous_fix/resample_v3_gpt-oss-120b,results/ambiguous_fix/resample_v3_gpt-oss-120b-low",
+  "output_dir": "results/ambiguous_fix/judge2_v3",
+  "model_id": "anthropic/claude-haiku-5.5",
+  "n_credited": 300,
+  "budget_usd": 3.0,
+  "max_concurrent": 3,
+  "key_file": ".env",
+  "offline": false,
+  "seed": 42,
+  "git_hash": "3c443d26"
+}

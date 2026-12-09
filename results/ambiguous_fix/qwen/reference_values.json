@@ -1,0 +1,62 @@
+{
+  "window_end": {
+    "A": "True",
+    "B": "False"
+  },
+  "round_half": {
+    "A": "3",
+    "B": "2"
+  },
+  "median_even": {
+    "A": "25.0",
+    "B": "20"
+  },
+  "partial_batch": {
+    "A": "[[1, 2], [3, 4], [5]]",
+    "B": "[[1, 2], [3, 4]]"
+  },
+  "page_base": {
+    "A": "[6, 7, 8]",
+    "B": "[3, 4, 5]"
+  },
+  "tie_index": {
+    "A": "1",
+    "B": "2"
+  },
+  "word_case": {
+    "A": "1",
+    "B": "2"
+  },
+  "split_sep": {
+    "A": "('a', 'b=c')",
+    "B": "('a=b', 'c')"
+  },
+  "threshold": {
+    "A": "True",
+    "B": "False"
+  },
+  "trailing_newline": {
+    "A": "2",
+    "B": "3"
+  },
+  "week_start": {
+    "A": "'2026-11-23'",
+    "B": "'2026-11-29'"
+  },
+  "slug_sep": {
+    "A": "'hello-world'",
+    "B": "'hello_world'"
+  },
+  "minute_pad": {
+    "A": "'1:05'",
+    "B": "'01:05'"
+  },
+  "dedupe_keep": {
+    "A": "['a@x.io', 'b@x.io', 'c@x.io']",
+    "B": "['b@x.io', 'a@x.io', 'c@x.io']"
+  },
+  "ellipsis_width": {
+    "A": "'abc...'",
+    "B": "'abcdef...'"
+  }
+}

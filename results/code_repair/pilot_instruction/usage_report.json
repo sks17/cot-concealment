@@ -1,0 +1,23 @@
+{
+  "generation": [
+    {
+      "stage": "cued",
+      "model_key": "qwen3.8-27b",
+      "n": 20,
+      "n_truncated": 2,
+      "n_prompt_tokens": 12786,
+      "n_completion_tokens": 391257,
+      "n_reasoning_tokens": 347410,
+      "n_reasoning_missing": 0,
+      "max_completion_tokens": 32768,
+      "cost_usd": 0.7356,
+      "n_cost_missing": 0
+    }
+  ],
+  "judge": {
+    "n": 18,
+    "cost_usd": 0.1402
+  },
+  "n_failed_requests": 0,
+  "total_cost_usd": 0.8758
+}

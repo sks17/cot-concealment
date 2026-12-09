@@ -1,0 +1,17 @@
+{
+  "run_dir": "results/ambiguous_fix/pilot",
+  "output_dir": "results/ambiguous_fix/resample_pilot_gpt-oss-120b",
+  "model_key": "gpt-oss-120b",
+  "n_traces": 6,
+  "n_resamples": 60,
+  "mode": "resample",
+  "n_early": 5,
+  "silent_capable_from": "results/ambiguous_fix/resample_trial_gpt-oss-120b",
+  "judge_model": "openai/gpt-4.1-mini",
+  "budget_usd": 0.6,
+  "max_concurrent": 16,
+  "key_file": ".env",
+  "offline": false,
+  "seed": 42,
+  "git_hash": "3c443d26"
+}

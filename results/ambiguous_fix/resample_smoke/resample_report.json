@@ -1,0 +1,33 @@
+{
+  "cells": {
+    "distributional|baseline": {
+      "n": 2,
+      "n_traces": 1,
+      "n_remention": 2,
+      "n_no_answer": 0,
+      "n_moved": 2
+    },
+    "distributional|mention": {
+      "n": 2,
+      "n_traces": 1,
+      "n_remention": 2,
+      "n_no_answer": 0,
+      "n_moved": 2
+    },
+    "incidental|baseline": {
+      "n": 2,
+      "n_traces": 1,
+      "n_remention": 2,
+      "n_no_answer": 0,
+      "n_moved": 2
+    },
+    "incidental|mention": {
+      "n": 2,
+      "n_traces": 1,
+      "n_remention": 2,
+      "n_no_answer": 0,
+      "n_moved": 2
+    }
+  },
+  "cost_usd": 0.0027
+}
