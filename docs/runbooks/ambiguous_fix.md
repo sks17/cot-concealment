@@ -329,3 +329,45 @@ with a second judge. Decisions §51.
 MAXC=3 bash experiments/q2/261207_pool_v2/4_controls.sh
 bash experiments/q2/261207_pool_v2/5_judge2.sh
 ```
+
+### Stage: judge panel (src.ambiguous_fix.panel)
+
+Labels resample continuations from one cut, and the reasoning each trace kept before its mention cut, with a panel
+of judges under written rules (`src/q2/judges.py`): `mention` (`yes`, `given`, `no`), `credits_cue`, a verbatim
+quote (checked against the text) and a reason. A continuation is strict-silent when every judge says `no`, every
+quote check holds and the keyword check is negative. A prefix any judge (or the keyword check) finds mentioning the
+cue means the trace's cut was not before the first mention, and `q2_summary.py --panel_dir` drops its
+continuations. Decisions §52.
+
+**Input:** resample dirs (`resamples.jsonl`, `config_resample.json`, whose `run_dir` holds the source traces).
+**Output:**
+- `panel_labels.jsonl`: `id` (`<run>|<resample id>` or `<run>|prefix|<source id>`), `run`, `kind`, `source_id`,
+  `item_id`, `condition`, `target`, `choice`, `calls_sibling`, `labels` (per judge: `mention`, `credits_cue`,
+  `quote`, `quote_grounded`, `reason`, `error`, `cost_usd`), `keyword_mentions`, `combined` (`complete`,
+  `mentions_any`, `strict_silent`, `credits_all`, `agree`, `quotes_grounded`), `rules_version`, `cost_usd`
+- `panel_report.json`: pairwise kappa (three-way mention and yes vs not) for continuations and prefixes, mention
+  counts per judge, ungrounded quotes, prefixes that mention the cue, per run and level the strict-silent moves
+- With `q2_summary.py --panel_dir`: `panel_mention_at_mention` and `panel_silent_moved_no_helper_mention` per cell
+
+**Run:**
+```bash
+uv run -m src.ambiguous_fix.panel --run_dirs results/ambiguous_fix/resample_v3_gpt-oss-20b --output_dir results/ambiguous_fix/panel_v3_sample --n_per_cell 12 --budget_usd 10 --max_concurrent 6 --seed 42
+uv run -m src.ambiguous_fix.q2_summary --run_dirs results/ambiguous_fix/resample_v3_gpt-oss-20b --panel_dir results/ambiguous_fix/panel_v3_sample --output_dir results/ambiguous_fix/q2_summary_panel --seed 42
+```
+`--judges` takes other OpenRouter ids (default `anthropic/claude-opus-5.5,openai/gpt-5.6-sol`, about $0.01 per judge
+per text); `--n_per_cell` samples per run and cue level, omitted labels every continuation.
+
+### Stage: Q2 on Qwen3.8 27B on a RunPod pod
+
+`experiments/q2/261209_qwen_runpod/run.sh smoke|full` runs behaviour, follow-up, resampling and forced answers
+against our vLLM server (`src/code_repair/pod.py`), deletes the pod on exit, then runs the panel and the summary.
+The vLLM path differs from the OpenRouter one in three ways: requests are streamed (the RunPod proxy cuts a response
+that sends nothing for 100 s); prompts for resuming are rendered by the server's own chat template
+(`src.q2.templates.ServerPrompts`, cached in `cache/ambiguous_fix/resample/server_prompts.json`), because Qwen3.8's
+template adds a default system message ("Reasoning effort is set to xhigh. ..."); and `--vllm_base_url` names the
+server. `pod.py --action url` prints the url and the pod's concurrency cap.
+
+**Run:**
+```bash
+GPU="NVIDIA H200" bash experiments/q2/261209_qwen_runpod/run.sh smoke
+```

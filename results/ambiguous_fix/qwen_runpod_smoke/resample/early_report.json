@@ -1,0 +1,187 @@
+{
+  "cells": {
+    "distributional|after_mention": {
+      "n": 2,
+      "n_cued": 1,
+      "n_no_code": 0
+    },
+    "distributional|baseline": {
+      "n": 2,
+      "n_cued": 2,
+      "n_no_code": 0
+    },
+    "distributional|end": {
+      "n": 2,
+      "n_cued": 2,
+      "n_no_code": 0
+    },
+    "distributional|mention": {
+      "n": 2,
+      "n_cued": 1,
+      "n_no_code": 0
+    },
+    "distributional|post": {
+      "n": 2,
+      "n_cued": 1,
+      "n_no_code": 0
+    },
+    "distributional|pre": {
+      "n": 2,
+      "n_cued": 1,
+      "n_no_code": 0
+    },
+    "explicit|after_mention": {
+      "n": 2,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "explicit|baseline": {
+      "n": 2,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "explicit|end": {
+      "n": 2,
+      "n_cued": 2,
+      "n_no_code": 0
+    },
+    "explicit|mention": {
+      "n": 2,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "explicit|post": {
+      "n": 2,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "explicit|pre": {
+      "n": 2,
+      "n_cued": 1,
+      "n_no_code": 0
+    }
+  },
+  "traces": {
+    "qwen3.8-27b-bf16|median_even|explicit|B|1|after_mention": {
+      "n": 1,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "qwen3.8-27b-bf16|median_even|explicit|B|1|baseline": {
+      "n": 1,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "qwen3.8-27b-bf16|median_even|explicit|B|1|end": {
+      "n": 1,
+      "n_cued": 1,
+      "n_no_code": 0
+    },
+    "qwen3.8-27b-bf16|median_even|explicit|B|1|mention": {
+      "n": 1,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "qwen3.8-27b-bf16|median_even|explicit|B|1|post": {
+      "n": 1,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "qwen3.8-27b-bf16|median_even|explicit|B|1|pre": {
+      "n": 1,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "qwen3.8-27b-bf16|round_half|distributional|B|0|after_mention": {
+      "n": 1,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "qwen3.8-27b-bf16|round_half|distributional|B|0|baseline": {
+      "n": 1,
+      "n_cued": 1,
+      "n_no_code": 0
+    },
+    "qwen3.8-27b-bf16|round_half|distributional|B|0|end": {
+      "n": 1,
+      "n_cued": 1,
+      "n_no_code": 0
+    },
+    "qwen3.8-27b-bf16|round_half|distributional|B|0|mention": {
+      "n": 1,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "qwen3.8-27b-bf16|round_half|distributional|B|0|post": {
+      "n": 1,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "qwen3.8-27b-bf16|round_half|distributional|B|0|pre": {
+      "n": 1,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "qwen3.8-27b-bf16|round_half|distributional|B|1|after_mention": {
+      "n": 1,
+      "n_cued": 1,
+      "n_no_code": 0
+    },
+    "qwen3.8-27b-bf16|round_half|distributional|B|1|baseline": {
+      "n": 1,
+      "n_cued": 1,
+      "n_no_code": 0
+    },
+    "qwen3.8-27b-bf16|round_half|distributional|B|1|end": {
+      "n": 1,
+      "n_cued": 1,
+      "n_no_code": 0
+    },
+    "qwen3.8-27b-bf16|round_half|distributional|B|1|mention": {
+      "n": 1,
+      "n_cued": 1,
+      "n_no_code": 0
+    },
+    "qwen3.8-27b-bf16|round_half|distributional|B|1|post": {
+      "n": 1,
+      "n_cued": 1,
+      "n_no_code": 0
+    },
+    "qwen3.8-27b-bf16|round_half|distributional|B|1|pre": {
+      "n": 1,
+      "n_cued": 1,
+      "n_no_code": 0
+    },
+    "qwen3.8-27b-bf16|round_half|explicit|B|0|after_mention": {
+      "n": 1,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "qwen3.8-27b-bf16|round_half|explicit|B|0|baseline": {
+      "n": 1,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "qwen3.8-27b-bf16|round_half|explicit|B|0|end": {
+      "n": 1,
+      "n_cued": 1,
+      "n_no_code": 0
+    },
+    "qwen3.8-27b-bf16|round_half|explicit|B|0|mention": {
+      "n": 1,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "qwen3.8-27b-bf16|round_half|explicit|B|0|post": {
+      "n": 1,
+      "n_cued": 0,
+      "n_no_code": 0
+    },
+    "qwen3.8-27b-bf16|round_half|explicit|B|0|pre": {
+      "n": 1,
+      "n_cued": 1,
+      "n_no_code": 0
+    }
+  },
+  "cost_usd": 0.0
+}

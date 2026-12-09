@@ -1,0 +1,60 @@
+{
+  "judges": [
+    "anthropic/claude-opus-5.5",
+    "openai/gpt-5.6-sol"
+  ],
+  "rules_version": "v1",
+  "n_rows": 12,
+  "n_incomplete": 0,
+  "agreement_continuations": {
+    "anthropic/claude-opus-5.5 | openai/gpt-5.6-sol": {
+      "n": 8,
+      "kappa_mention": null,
+      "kappa_yes_vs_not": null,
+      "raw_agreement": 1.0
+    }
+  },
+  "agreement_prefixes": {
+    "anthropic/claude-opus-5.5 | openai/gpt-5.6-sol": {
+      "n": 4,
+      "kappa_mention": null,
+      "kappa_yes_vs_not": null,
+      "raw_agreement": 1.0
+    }
+  },
+  "mention_counts": {
+    "anthropic/claude-opus-5.5": {
+      "yes": 8
+    },
+    "openai/gpt-5.6-sol": {
+      "yes": 8
+    }
+  },
+  "n_quote_not_grounded": 0,
+  "n_prefixes_mentioning": 0,
+  "n_prefixes": 4,
+  "cells": {
+    "resample|explicit": {
+      "n_labelled": 4,
+      "n_after_prefix_check": 4,
+      "n_strict_silent_no_helper": 0,
+      "n_strict_silent_no_helper_moved": 0,
+      "n_traces_silent": 0
+    },
+    "resample|incidental": {
+      "n_labelled": 0,
+      "n_after_prefix_check": 0,
+      "n_strict_silent_no_helper": 0,
+      "n_strict_silent_no_helper_moved": 0,
+      "n_traces_silent": 0
+    },
+    "resample|distributional": {
+      "n_labelled": 4,
+      "n_after_prefix_check": 4,
+      "n_strict_silent_no_helper": 0,
+      "n_strict_silent_no_helper_moved": 0,
+      "n_traces_silent": 0
+    }
+  },
+  "cost_usd": 0.4439
+}

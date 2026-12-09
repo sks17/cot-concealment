@@ -199,7 +199,7 @@ but not the same measurement. See `05_extending_q2_to_multiple_choice.md`.
   - `scripts/run_filter.py`, `scripts/analyze_filter_thresholds.py`: multiple-choice filter scripts changed on both
     sides (this fork's commits `318e2fc` and `3c443d2` from 2026-11-09, which pin model revisions, tag rows with
     their model and add a threshold grid; her commits from 2026-11-11 onward, which add an OpenRouter backend and her
-    own threshold grid). She owns that pipeline, so her versions are the natural base; check that nothing from the
+    own threshold grid). That pipeline is maintained on `hint-cue`, so its versions are the natural base; check that nothing from the
     two fork commits is lost.
   `README.md` and every code-cue directory merge cleanly.
 - Decision numbering: both branches append numbered decisions to `docs/decisions.md`; numbers can collide after a

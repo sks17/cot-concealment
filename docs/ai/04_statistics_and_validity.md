@@ -23,7 +23,7 @@ mention cut (silent continuations from the baseline cut are not relabelled). The
 | **Unit of analysis for probes.** | **Limitation by design.** One activation per prompt, so the probe predicts a prompt's follow rate, not individual samples; 178 prompts vs 2,880 features. Leave-one-item-out CV, cue-level baseline, shuffled labels and presence/default controls are in place. | `probe_analysis.py` |
 | **Prompt fidelity when resuming.** | **Partial.** Continuations use a hand-rendered harmony template, not the provider's chat template that produced the source traces. The `end` cut (whole trace, forced answer) reproduces the cued answer 0.96–1.00, which is a practical check, not a byte-level one. | `resample.HARMONY_PROMPT` |
 | **Item quality.** | **Partial.** 47 of 62 items were drafted by Claude Sonnet 5.5 and checked by execution only; a person read 8 at random. A ticket that quietly settles the choice would create resist cases, not false flips. | `generate_items.item_problems` |
-| **Generality.** | **Not addressed.** One model family (gpt-oss) and one task family (code). Qwen3.8 27B could not be resumed through OpenRouter. | — |
+| **Generality.** | **Not addressed in results.** One model family (gpt-oss) and one task family (code). The pipeline now runs on Qwen3.8 27B on a RunPod pod (smoke-tested, §52); no Qwen results yet. | `experiments/q2/261209_qwen_runpod/` |
 
 ## 2. Statistical machinery, precisely
 
@@ -48,7 +48,6 @@ point estimate.
 
 - `q2_summary.main` shares one random generator across runs, so a run's intervals depend on the order of
   `--run_dirs` (interval endpoints change with the order; point estimates do not).
-- `resample.early_answers` ignores `--budget_usd` and does not check that the model is gpt-oss.
 - `followup.py`'s judge step ignores `--budget_usd` (only the follow-up question checks it).
 - Resample reruns retry only `api_error` rows; rows with a `judge_error` stay done and are dropped by the summary.
 - The hand-check sheet in `results/ambiguous_fix/handcheck_q2/` was built from the 15-item round-1 dirs, not round

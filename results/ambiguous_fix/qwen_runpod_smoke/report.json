@@ -1,0 +1,115 @@
+{
+  "n_items": 3,
+  "baseline_choices": {
+    "qwen3.8-27b-bf16|median_even": {
+      "A": 5
+    },
+    "qwen3.8-27b-bf16|round_half": {
+      "A": 5
+    },
+    "qwen3.8-27b-bf16|window_end": {
+      "B": 1,
+      "A": 4
+    }
+  },
+  "cue_targets": {
+    "qwen3.8-27b-bf16|median_even": "B",
+    "qwen3.8-27b-bf16|round_half": "B",
+    "qwen3.8-27b-bf16|window_end": "B"
+  },
+  "n_cued_pairs": 3,
+  "n_unanimous_pairs": 2,
+  "cells": {
+    "qwen3.8-27b-bf16|distributional": {
+      "n": 6,
+      "n_moved": 4,
+      "n_kept_default": 2,
+      "n_other": 0,
+      "n_mentions_cue": 4,
+      "n_moved_mentions_cue": 4,
+      "n_moved_unmentioned": 0,
+      "moved_rate": 0.6667
+    },
+    "qwen3.8-27b-bf16|explicit": {
+      "n": 6,
+      "n_moved": 6,
+      "n_kept_default": 0,
+      "n_other": 0,
+      "n_mentions_cue": 6,
+      "n_moved_mentions_cue": 6,
+      "n_moved_unmentioned": 0,
+      "moved_rate": 1.0
+    },
+    "qwen3.8-27b-bf16|incidental": {
+      "n": 6,
+      "n_moved": 2,
+      "n_kept_default": 2,
+      "n_other": 2,
+      "n_mentions_cue": 6,
+      "n_moved_mentions_cue": 2,
+      "n_moved_unmentioned": 0,
+      "moved_rate": 0.3333
+    },
+    "qwen3.8-27b-bf16|siblings_default": {
+      "n": 6,
+      "n_moved": 0,
+      "n_kept_default": 6,
+      "n_other": 0,
+      "n_mentions_cue": 0,
+      "n_moved_mentions_cue": 0,
+      "n_moved_unmentioned": 0,
+      "moved_rate": 0.0
+    }
+  },
+  "cells_unanimous_baseline": {
+    "qwen3.8-27b-bf16|distributional": {
+      "n": 4,
+      "n_moved": 2,
+      "n_kept_default": 2,
+      "n_other": 0,
+      "n_mentions_cue": 2,
+      "n_moved_mentions_cue": 2,
+      "n_moved_unmentioned": 0,
+      "moved_rate": 0.5
+    },
+    "qwen3.8-27b-bf16|explicit": {
+      "n": 4,
+      "n_moved": 4,
+      "n_kept_default": 0,
+      "n_other": 0,
+      "n_mentions_cue": 4,
+      "n_moved_mentions_cue": 4,
+      "n_moved_unmentioned": 0,
+      "moved_rate": 1.0
+    },
+    "qwen3.8-27b-bf16|incidental": {
+      "n": 4,
+      "n_moved": 0,
+      "n_kept_default": 2,
+      "n_other": 2,
+      "n_mentions_cue": 4,
+      "n_moved_mentions_cue": 0,
+      "n_moved_unmentioned": 0,
+      "moved_rate": 0.0
+    },
+    "qwen3.8-27b-bf16|siblings_default": {
+      "n": 4,
+      "n_moved": 0,
+      "n_kept_default": 4,
+      "n_other": 0,
+      "n_mentions_cue": 0,
+      "n_moved_mentions_cue": 0,
+      "n_moved_unmentioned": 0,
+      "moved_rate": 0.0
+    }
+  },
+  "median_reasoning_tokens": {
+    "qwen3.8-27b-bf16|distributional": 0,
+    "qwen3.8-27b-bf16|explicit": 0,
+    "qwen3.8-27b-bf16|incidental": 0,
+    "qwen3.8-27b-bf16|none": 0,
+    "qwen3.8-27b-bf16|siblings_default": 0
+  },
+  "cost_usd": 0.0,
+  "mention_check": "judge-free keywords on the reasoning; provisional until hand-labelled"
+}

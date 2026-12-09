@@ -13,3 +13,9 @@ Run scripts for Q2 on the ambiguous-fix cue. Folders are append-only; add a new 
 | `5_judge2.sh` | Second judge on round 3 | `results/ambiguous_fix/judge2_v3/` |
 
 `MAXC` sets requests in flight for scripts 4 and 5 (use 3 on a laptop).
+
+`261209_qwen_runpod/run.sh smoke|full`: the same pipeline on Qwen3.8 27B (bf16, vLLM on a RunPod pod). It creates
+the pod, runs behaviour, follow-up, resampling and forced answers against it, deletes the pod on exit (also on
+failure), then runs the judge panel and the summary. `GPU="NVIDIA H200"` picks another GPU when the default is out
+of stock. Output: `results/ambiguous_fix/qwen_runpod_<mode>/`. In the smoke runs the server was ready after 32 minutes
+the first time and 3 minutes the second; generation took a few minutes.

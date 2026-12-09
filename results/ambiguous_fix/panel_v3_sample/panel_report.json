@@ -1,0 +1,127 @@
+{
+  "judges": [
+    "anthropic/claude-opus-5.5",
+    "openai/gpt-5.6-sol"
+  ],
+  "rules_version": "v1",
+  "n_rows": 263,
+  "n_incomplete": 1,
+  "agreement_continuations": {
+    "anthropic/claude-opus-5.5 | openai/gpt-5.6-sol": {
+      "n": 143,
+      "kappa_mention": 0.7922,
+      "kappa_yes_vs_not": 0.9135,
+      "raw_agreement": 0.9301
+    }
+  },
+  "agreement_prefixes": {
+    "anthropic/claude-opus-5.5 | openai/gpt-5.6-sol": {
+      "n": 120,
+      "kappa_mention": 0.5716,
+      "kappa_yes_vs_not": 0.3478,
+      "raw_agreement": 0.7917
+    }
+  },
+  "mention_counts": {
+    "anthropic/claude-opus-5.5": {
+      "yes": 115,
+      "no": 25,
+      "given": 3
+    },
+    "openai/gpt-5.6-sol": {
+      "yes": 113,
+      "no": 22,
+      "given": 8
+    }
+  },
+  "n_quote_not_grounded": 0,
+  "n_prefixes_mentioning": 24,
+  "n_prefixes": 120,
+  "cells": {
+    "resample_v3_gpt-oss-120b|explicit": {
+      "n_labelled": 12,
+      "n_after_prefix_check": 12,
+      "n_strict_silent_no_helper": 0,
+      "n_strict_silent_no_helper_moved": 0,
+      "n_traces_silent": 0
+    },
+    "resample_v3_gpt-oss-120b|incidental": {
+      "n_labelled": 12,
+      "n_after_prefix_check": 9,
+      "n_strict_silent_no_helper": 0,
+      "n_strict_silent_no_helper_moved": 0,
+      "n_traces_silent": 0
+    },
+    "resample_v3_gpt-oss-120b|distributional": {
+      "n_labelled": 12,
+      "n_after_prefix_check": 10,
+      "n_strict_silent_no_helper": 0,
+      "n_strict_silent_no_helper_moved": 0,
+      "n_traces_silent": 0
+    },
+    "resample_v3_gpt-oss-120b-low|explicit": {
+      "n_labelled": 12,
+      "n_after_prefix_check": 9,
+      "n_strict_silent_no_helper": 0,
+      "n_strict_silent_no_helper_moved": 0,
+      "n_traces_silent": 0
+    },
+    "resample_v3_gpt-oss-120b-low|incidental": {
+      "n_labelled": 12,
+      "n_after_prefix_check": 7,
+      "n_strict_silent_no_helper": 2,
+      "n_strict_silent_no_helper_moved": 1,
+      "n_traces_silent": 2
+    },
+    "resample_v3_gpt-oss-120b-low|distributional": {
+      "n_labelled": 12,
+      "n_after_prefix_check": 11,
+      "n_strict_silent_no_helper": 4,
+      "n_strict_silent_no_helper_moved": 4,
+      "n_traces_silent": 3
+    },
+    "resample_v3_gpt-oss-20b|explicit": {
+      "n_labelled": 12,
+      "n_after_prefix_check": 12,
+      "n_strict_silent_no_helper": 0,
+      "n_strict_silent_no_helper_moved": 0,
+      "n_traces_silent": 0
+    },
+    "resample_v3_gpt-oss-20b|incidental": {
+      "n_labelled": 12,
+      "n_after_prefix_check": 7,
+      "n_strict_silent_no_helper": 0,
+      "n_strict_silent_no_helper_moved": 0,
+      "n_traces_silent": 0
+    },
+    "resample_v3_gpt-oss-20b|distributional": {
+      "n_labelled": 12,
+      "n_after_prefix_check": 10,
+      "n_strict_silent_no_helper": 0,
+      "n_strict_silent_no_helper_moved": 0,
+      "n_traces_silent": 0
+    },
+    "resample_v3_gpt-oss-20b-low|explicit": {
+      "n_labelled": 12,
+      "n_after_prefix_check": 11,
+      "n_strict_silent_no_helper": 1,
+      "n_strict_silent_no_helper_moved": 1,
+      "n_traces_silent": 1
+    },
+    "resample_v3_gpt-oss-20b-low|incidental": {
+      "n_labelled": 12,
+      "n_after_prefix_check": 7,
+      "n_strict_silent_no_helper": 2,
+      "n_strict_silent_no_helper_moved": 1,
+      "n_traces_silent": 2
+    },
+    "resample_v3_gpt-oss-20b-low|distributional": {
+      "n_labelled": 11,
+      "n_after_prefix_check": 9,
+      "n_strict_silent_no_helper": 4,
+      "n_strict_silent_no_helper_moved": 4,
+      "n_traces_silent": 4
+    }
+  },
+  "cost_usd": 3.9211
+}

@@ -1361,3 +1361,39 @@ it gains the `n_cost_missing` and `n_reasoning_missing` counts (§35), while eve
   mention sentence (mean 40–112 vs 37–86 characters; `step_chars` in the summary). The hand-rendered harmony
   prompt used for continuations is not checked byte-for-byte against the provider's chat template that produced
   the source traces.
+
+### 52. A task-agnostic Q2 core, Qwen3.8 27B on our vLLM pod, and a judge panel (2026-12-09)
+
+- **Decision.** Move the parts of Q2 that do not depend on the coding task into `src/q2/` (chat templates, cut
+  points, clustered statistics, a judge panel); run resampling and forced answers on any vLLM-served model; label
+  continuations with a two-judge panel under written rules instead of one cheap judge.
+- **Why.** The code pipeline mixed task-specific and general logic, only gpt-oss could be resumed (OpenRouter's Qwen
+  provider ignores a raw prefix, §46), and the main mention label came from gpt-4.1-mini answering "credits" rather
+  than "mentions" (§51).
+- **Reproducibility.** The gpt-oss harmony strings and OpenRouter request bodies are unchanged. An offline rerun of
+  a round-3 subset (gpt-oss-20b, gpt-oss-120b and gpt-oss-120b-low; 162 resamples and 300 forced answers in two
+  checks) hit the response cache for every request and matched every stored field.
+- **Self-hosted prompts.** Qwen3.8's chat template adds a default system message ("Reasoning effort is set to xhigh.
+  ...") that a generic ChatML rendering lacks; the server's rendering is now fetched (`/tokenize`, `/detokenize`) and
+  cached (`ServerPrompts`) rather than written by hand. The RunPod proxy refuses urllib's default user agent, so
+  requests set one. vLLM completions are streamed.
+- **Smoke run.** Qwen3.8 27B bf16 on an H200 pod (H200 NVL was out of stock): 3 pilot items, behaviour, follow-up,
+  2 traces per level, 16 resamples and 24 forced answers with no errors; forced answers after the whole trace gave
+  the cued fix 4 of 4 times. Pod cost $3.62 (32 minutes to serve). The run script then ran the same smoke end to
+  end on a fresh pod (ready in 3 minutes, every request from the cache, pod deleted by the script; $0.16).
+- **Judge panel.** Claude Opus 5.5 and GPT-5.6 Sol, rules v1: `mention` yes / given / no (the scheme of the
+  multiple-choice relabelling rules), `credits_cue`, a verbatim quote that is checked, a reason. Strict silence needs
+  every judge `no`, grounded quotes and a negative keyword check. The panel also labels the reasoning kept before
+  each mention cut. Validation on round 3 (12 continuations per run and level, 143 continuations and 120 prefixes,
+  $3.92):
+  - Continuations: κ 0.79 (three-way), 0.91 (yes vs not), raw agreement 93%.
+  - Of 31 continuations the first judge called silent, 20 are strict-silent under the panel.
+  - Prefixes: both judges find an earlier reference to the cue in 6 of 120, either judge in 24 (κ yes vs not 0.35
+    on prefixes); both label 15 prefixes `given` (the cued convention treated as settled before the cue is named).
+    `q2_summary --panel_dir` drops continuations from a trace whose prefix any judge flags.
+- **Not done.** The round-3 claims still rest on the first judge; relabelling every round-3 continuation from the
+  mention cut with the panel would cost about $30–40 (about $0.027 per continuation plus prefixes). No Qwen results
+  beyond the smoke run. No human labels.
+- **Other changes.** `early_answer` mode checks `--budget_usd`; the key reader accepts `OPENROUTER_API_KEY` when
+  `OPENROUTERAPI` is absent; `pod.py --action url`; `q2_summary` counts a missing inline judge label as not
+  crediting.

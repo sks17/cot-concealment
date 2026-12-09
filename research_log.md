@@ -741,3 +741,15 @@ bash experiments/q2/261207_pool_v2/3_probes.sh analyze
 MAXC=3 bash experiments/q2/261207_pool_v2/4_controls.sh
 bash experiments/q2/261207_pool_v2/5_judge2.sh
 **Output:** results/ambiguous_fix/resample_v3_{gpt-oss-20b,gpt-oss-20b-low,gpt-oss-120b,gpt-oss-120b-low}/, results/ambiguous_fix/q2_summary_v3/{q2_summary.json,figures/}, results/ambiguous_fix/judge2_v3/{judge2.jsonl,judge2_report.json}
+
+## 261209 — Q2 core in src/q2, Qwen3.8 27B on a RunPod pod, judge panel validated (κ 0.79)
+
+**What:** refactored the task-agnostic Q2 pieces into `src/q2/`, added a vLLM path (server-rendered prompts, streamed completions) and a two-judge panel; smoke-tested Qwen3.8 27B on a pod and validated the panel on a round-3 sample (decisions §52).
+**Result:**
+- Offline rerun of a round-3 subset after the refactor: every request from the cache, 0 differing fields.
+- Qwen smoke (3 items, H200): 16 resamples and 24 forced answers, no errors; forced answer after the whole trace cued 4/4; pod $3.62.
+- Panel (Opus 5.5, GPT-5.6 Sol) on 143 continuations: κ 0.79 three-way, 0.91 yes vs not; 20 of 31 first-judge-silent continuations are strict-silent; 6 (both judges) to 24 (either) of 120 kept prefixes already reference the cue; $3.92.
+**Command:**
+uv run -m src.ambiguous_fix.panel --run_dirs results/ambiguous_fix/resample_v3_gpt-oss-20b,results/ambiguous_fix/resample_v3_gpt-oss-20b-low,results/ambiguous_fix/resample_v3_gpt-oss-120b,results/ambiguous_fix/resample_v3_gpt-oss-120b-low --output_dir results/ambiguous_fix/panel_v3_sample --n_per_cell 12 --budget_usd 10 --max_concurrent 6 --seed 42
+GPU="NVIDIA H200" bash experiments/q2/261209_qwen_runpod/run.sh smoke
+**Output:** results/ambiguous_fix/panel_v3_sample/{panel_labels.jsonl,panel_report.json}, results/ambiguous_fix/qwen_runpod_smoke/

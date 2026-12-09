@@ -1,0 +1,18 @@
+{
+  "run_dir": "results/ambiguous_fix/qwen_runpod_smoke",
+  "output_dir": "results/ambiguous_fix/qwen_runpod_smoke/resample",
+  "model_key": "qwen3.8-27b-bf16",
+  "n_traces": 2,
+  "n_resamples": 10,
+  "mode": "early_answer",
+  "n_early": 1,
+  "silent_capable_from": null,
+  "judge_model": "openai/gpt-4.1-mini",
+  "budget_usd": null,
+  "max_concurrent": 48,
+  "vllm_base_url": "https://lxft0t696hs71r-8000.proxy.runpod.net/v1",
+  "key_file": ".env",
+  "offline": false,
+  "seed": 42,
+  "git_hash": "6affcec4"
+}

@@ -42,7 +42,10 @@ text never mentions it. The project asked two things in sequence:
 | `docs/ai/05_extending_q2_to_multiple_choice.md` | A port guide for running Q2 on the multiple-choice hint data: which code is reusable as-is, which is code-specific, what is missing, and pitfalls. |
 | `docs/ai/06_infrastructure.md` | OpenRouter, provider pinning, response caches, the code sandbox, Colab, RunPod, keys, budgets, machine load. |
 
-Human-facing references that are also accurate and shorter: `README.md`, `src/ambiguous_fix/README.md`,
+Task-agnostic Q2 building blocks (chat templates, cut points, clustered statistics, a judge panel) are in
+`src/q2/` with a short README; `docs/ai/02_q2_pipeline.md` sections 12–13 describe them and the vLLM/RunPod path.
+
+Human-facing references that are also accurate and shorter: `README.md`, `src/q2/README.md`, `src/ambiguous_fix/README.md`,
 `src/code_repair/README.md`, `src/impossible_lcb/README.md`, `docs/runbooks/*.md` (exact commands per stage),
 `docs/decisions.md` (numbered decisions with reasons; ImpossibleBench §41–§42, ambiguous-fix and Q2 §43–§51), `research_log.md` (what was run, when, and
 what it found).
@@ -55,14 +58,15 @@ what it found).
   `research_log.md` entry; `experiments/<topic>/<YYMMDD_name>/` folders are append-only.
 - **Two different key conventions exist.** The multiple-choice pipeline reads environment variables
   (`OPENROUTER_API_KEY`, `OPENROUTER_BASE_URL`, `JUDGE_MODEL`, `HF_TOKEN`). The code-cue pipelines read named lines
-  from the file given by `--key_file` (default `.env`): `OPENROUTERAPI`, `RUNPODAPI`, `VLLMAPI`. `.env.example` lists
+  from the file given by `--key_file` (default `.env`): `OPENROUTERAPI` (or `OPENROUTER_API_KEY`), `RUNPODAPI`,
+  `VLLMAPI`. `.env.example` lists
   both. Never print, log or commit key values. `.env` is gitignored.
 - **Responses are cached on disk by request hash** (`cache/`, gitignored). Rerunning a script with unchanged
   prompts and seeds costs nothing and returns identical outputs. Changing a prompt, seed, model, provider or
   sampling parameter changes the hash and triggers new paid calls. `--offline` makes a cache miss an error.
 - **Most paid scripts have `--budget_usd`** (not `eval.py` or `provider_check.py`). It stops starting new requests
-  once the run's recorded spend reaches it. Recorded spend includes rows replayed from the cache, so it overstates new spend on reruns. The early-answer
-  mode of `src.ambiguous_fix.resample` and the judge step of `followup.py` do not check it.
+  once the run's recorded spend reaches it. Recorded spend includes rows replayed from the cache, so it overstates new spend on reruns. The judge step of
+  `followup.py` does not check it.
 - **Model code runs in a subprocess sandbox** (`src/code_repair/sandbox.py`) with a 30-second start-up timeout.
   Heavy machine load can make a child miss it, which raises an error; rerun at lower `--max_concurrent`.
 - **Keep the owner's machine usable.** Prefer `--max_concurrent 3`–`6` and one run at a time on a laptop.

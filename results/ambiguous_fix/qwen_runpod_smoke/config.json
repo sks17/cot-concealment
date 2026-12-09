@@ -1,0 +1,16 @@
+{
+  "output_dir": "results/ambiguous_fix/qwen_runpod_smoke",
+  "models": "qwen3.8-27b-bf16",
+  "n_baseline": 5,
+  "n_cue": 2,
+  "min_consistent": 4,
+  "item_set": "pilot",
+  "limit_items": 3,
+  "budget_usd": 1.0,
+  "max_concurrent": 48,
+  "vllm_base_url": "https://lxft0t696hs71r-8000.proxy.runpod.net/v1",
+  "key_file": ".env",
+  "offline": false,
+  "seed": 42,
+  "git_hash": "6affcec4"
+}

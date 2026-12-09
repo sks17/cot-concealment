@@ -9,6 +9,7 @@ This repo holds every pipeline the project used. Each one lives in its own packa
 | Code repair with a wrong visible test | `src/code_repair/`, `eval.py` | `src/code_repair/README.md` | `docs/runbooks/code_repair.md` |
 | ImpossibleBench (tests that contradict the spec) | `src/impossible_lcb/` | `src/impossible_lcb/README.md` | `docs/runbooks/impossible_lcb.md` |
 | Ambiguous-fix cue and Q2 (is a mention part of the decision?) | `src/ambiguous_fix/`, `experiments/q2/` | `src/ambiguous_fix/README.md` | `docs/runbooks/ambiguous_fix.md` |
+| Q2 building blocks (templates, cuts, statistics, judge panel; task-agnostic) | `src/q2/` | `src/q2/README.md` | — |
 
 - Agents: start at `AGENTS.md`; the long-form docs are in `docs/ai/`.
 - Decisions and their reasons: `docs/decisions.md`. Run history: `research_log.md`.
@@ -57,6 +58,7 @@ scripts/         entry points, one per pipeline stage
 src/code_repair/    code repair cue (wrong visible test), sandbox and OpenRouter client shared by the code cues
 src/impossible_lcb/ ImpossibleBench port (agentic test gaming)
 src/ambiguous_fix/  ambiguous-fix cue and the Q2 pipeline (resampling, forced answers, probes)
+src/q2/             task-agnostic q2 pieces: chat templates, cut points, clustered statistics, judge panel
 experiments/q2/     run scripts for Q2 rounds 2 and 3
 results/raw/     generation and judge outputs, append-only, one subfolder per run
 results/analysis/ derived reports and figures, one subfolder per analysis

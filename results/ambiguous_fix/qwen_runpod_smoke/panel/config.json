@@ -1,0 +1,14 @@
+{
+  "run_dirs": "results/ambiguous_fix/qwen_runpod_smoke/resample",
+  "output_dir": "results/ambiguous_fix/qwen_runpod_smoke/panel",
+  "judges": "anthropic/claude-opus-5.5,openai/gpt-5.6-sol",
+  "cut": "mention",
+  "n_per_cell": null,
+  "include_prefix": true,
+  "budget_usd": 1.0,
+  "max_concurrent": 6,
+  "key_file": ".env",
+  "offline": false,
+  "seed": 42,
+  "git_hash": "6affcec4"
+}

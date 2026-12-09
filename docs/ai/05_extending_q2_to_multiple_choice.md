@@ -1,6 +1,6 @@
 # 05. Extending Q2 to the multiple-choice hint experiments: a port guide
 
-Audience: an AI agent helping Maanasa run Q2 on her multiple-choice hint data. Everything under "existing" is
+Audience: an AI agent running Q2 on the multiple-choice hint data (`hint-cue` branch). Everything under "existing" is
 code that exists today (in this repository or on her `hint-cue` branch, as marked). Everything under "to build"
 or "suggested" does not exist yet and is a proposal, not a description.
 
@@ -35,15 +35,14 @@ add the model-based measurements on the same flips.
 
 | Need | Reuse | Notes |
 |---|---|---|
-| Split reasoning into sentences | `src.ambiguous_fix.resample.sentences` | Generic text; fixed splitter (keeps `0.5`, emails, `e.g.` intact). |
-| gpt-oss raw prompt with a reasoning prefix | `HARMONY_SYSTEM`, `HARMONY_PROMPT` in `resample.py` | Format a different `user` message; the template itself is model-specific (gpt-oss only). |
-| Force the final answer at a cut | `FORCE_FINAL` in `resample.py` | Appended after the prefix. |
-| Parse a raw completion with or without special tokens | `resample.split_completion` | Handles Parasail's stripped `assistantfinal`. |
-| Cached, retried OpenRouter calls | `src.code_repair.generate.call_cached`, `make_client` | Reads `OPENROUTERAPI` from `--key_file`, not the `OPENROUTER_API_KEY` env var her code uses. Cache key = request hash. |
-| Pinned providers and sampling for gpt-oss | `src.impossible_lcb.agent.MODELS` (keys `gpt-oss-20b`, `gpt-oss-120b`, `-low` variants) | gpt-oss-20b `parasail/fp4`, gpt-oss-120b `deepinfra/bf16`, temperature 1.0, top_p 1.0. |
-| Clustered rates and paired contrasts | `src.ambiguous_fix.q2_summary.clustered`, `both`, `paired_contrast`, `paired_jump`, `step_chars` | Generic over rows with `item_id`, `source_id`, `cut`, `choice`, `target`. `summarize_run` itself loops over the code cue levels and needs a multiple-choice version. |
-| Second-judge pattern and strict silence | `src.ambiguous_fix.judge2` (structure only) | The prompt is code-specific; her two-judge rules are stronger and should replace it. |
-| Kappa | `src.metrics.agreement.cohens_kappa` | Already on `main`. |
+| Split reasoning into sentences and place every cut | `src.q2.cuts.sentences`, `cut_offsets(text, is_mention, rng)`, `quote_matcher(quote)` | Task-agnostic; `is_mention` is any per-sentence test (a keyword regex, a judge quote, or both). |
+| Prompt that resumes a gpt-oss trace | `src.q2.templates.HARMONY.prompt(user, prefix, effort)` | Hand-rendered harmony; OpenRouter `/completions` honours it. |
+| Prompt that resumes any vLLM-served model | `src.q2.templates.ServerPrompts(...).get(user) + prefix` | The server renders its own chat template (cached on disk). Works for Qwen3.8 27B on our pod. |
+| Force the answer at a cut; split reasoning from answer | `template.force`, `template.split`, `template.answer` | `template_for(model_id)` picks HARMONY or QWEN. |
+| Request bodies and clients | `src.code_repair.generate.completion_body`, `make_clients`, `call_cached` | OpenRouter with a pinned provider, or a streamed vLLM call; the key file may hold `OPENROUTERAPI` or `OPENROUTER_API_KEY`. |
+| Pinned providers and sampling | `src.impossible_lcb.agent.MODELS` | gpt-oss-20b `parasail/fp4`, gpt-oss-120b `deepinfra/bf16`, `qwen3.8-27b-bf16` on the pod. |
+| Clustered rates and paired contrasts | `src.q2.stats.clustered`, `both`, `paired_contrast`, `paired_jump`, `step_chars` | Generic over rows with `item_id`, `source_id`, `cut`, `choice`, `target`. |
+| Judge panel with written rules | `src.q2.judges.Subject`, `label`, `combine`, `agreement` | Any cue: pass its kind, text, the answer it points to and optional task context. The `yes`/`given`/`no` scheme follows the multiple-choice relabelling rules. |
 
 ## 4. What is code-specific and must be replaced
 
@@ -65,8 +64,9 @@ add the model-based measurements on the same flips.
    strings, not the full prompt, so it detects a changed template but does not prove a rebuilt prompt is identical.
    Use the `end` cut as the check: forcing the final answer after the full original trace should reproduce the
    hinted letter in nearly all flips (it is 0.96–1.00 on code).
-2. **Render a raw prompt per model.** gpt-oss: reuse the harmony template. Other models need their own chat
-   template rendered by hand, and a provider that honours a raw prefix (section 6).
+2. **Render a raw prompt per model.** gpt-oss on OpenRouter: `HARMONY.prompt`. Any model on a vLLM server:
+   `ServerPrompts(...).get(user) + prefix` (section 6). Other hosted providers need a template in
+   `src/q2/templates.py` and a check that they honour a raw prefix.
 3. **Cut points.** Same six as code: `baseline` (random earlier sentence), `pre` (the sentence before the mention,
    the control), `mention`, `after_mention`, `post`, `end`. Skip flips whose mention is the first sentence; her
    timing data says the median mention is 7% into the trace, so expect a large share of flips with no or a very
@@ -90,7 +90,8 @@ add the model-based measurements on the same flips.
 | Model | Status | Evidence |
 |---|---|---|
 | gpt-oss-20b, gpt-oss-120b via OpenRouter `/completions` | **Works.** Raw harmony prompt with a prefix is continued. | Q2 rounds 1–3 here (decisions §46, §49). |
-| Qwen3.8 27B via OpenRouter (DeepInfra) | **Does not work.** The provider ignored the raw reasoning prefix. | Decisions §46. Needs self-hosting (vLLM on a Colab A100 80GB or RunPod; `src/code_repair/pod.py` has a pod launcher used for Qwen3.8 27B bf16). |
+| Qwen3.8 27B via OpenRouter (DeepInfra) | **Does not work.** The provider ignored the raw reasoning prefix. | Decisions §46. |
+| Qwen3.8 27B on our vLLM pod | **Works** (smoke-tested, §52). | `experiments/q2/261209_qwen_runpod/run.sh`; prompts from `ServerPrompts`. |
 | DeepSeek V4 Pro | **Untested.** | Check with one cheap call before planning around it. |
 | OLMo 3 checkpoints | Local/self-hosted only (as on her branch). | vLLM accepts raw prompts, so prefixes work there. |
 
@@ -100,8 +101,8 @@ usable first port.
 
 ## 7. Practical notes
 
-- **Keys.** This repo's code-cue modules read `OPENROUTERAPI` from `.env`; her hosted code reads
-  `OPENROUTER_API_KEY` from the environment. Put both in `.env` (see `.env.example`).
+- **Keys.** The code-cue modules read `OPENROUTERAPI` or, failing that, `OPENROUTER_API_KEY` from `.env`; the
+  multiple-choice code reads `OPENROUTER_API_KEY` from the environment. One `.env` line serves both.
 - **Cost reference (code Q2, gpt-oss).** Round 2: $4.13 for resampling plus early answering over four settings with
   30 traces per level (20 continuations and 5 forced answers per cut); most of it was the per-continuation judge.
   Multiple-choice traces are shorter, but her strong judges cost more per call than gpt-4.1-mini.

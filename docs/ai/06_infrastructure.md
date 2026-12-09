@@ -6,7 +6,8 @@ Audience: an AI agent that has to run or rerun anything in the code-cue pipeline
 
 - `.env` (gitignored) holds keys. `.env.example` lists every name.
 - Code-cue modules (`src/code_repair`, `src/impossible_lcb`, `src/ambiguous_fix`, `eval.py`) read named lines from
-  the file passed as `--key_file` (default `.env`) via `src.code_repair.keys.read_key`: `OPENROUTERAPI` (all
+  the file passed as `--key_file` (default `.env`) via `src.code_repair.keys.read_key`: `OPENROUTERAPI` or, when that
+  line is absent, `OPENROUTER_API_KEY` (all
   OpenRouter calls), `RUNPODAPI` (pod launchers), `VLLMAPI` (a self-hosted vLLM server's key).
 - The multiple-choice pipeline on `main` reads environment variables: `OPENROUTER_API_KEY`, `OPENROUTER_BASE_URL`,
   `JUDGE_MODEL`, `HF_TOKEN`.
@@ -41,7 +42,7 @@ Audience: an AI agent that has to run or rerun anything in the code-cue pipeline
 
 - `--budget_usd`: no new request starts once the run's recorded spend reaches it (`run.py`, `followup.py`'s
   follow-up question, `resample.py` resample mode, `judge2.py`, `generate_items.py`, `probe_colab.py gen`).
-  `resample.py` early_answer mode and `followup.py`'s judge step do not check it; `eval.py` and
+  `followup.py`'s judge step does not check it; `eval.py` and
   `provider_check.py` have no budget flag.
 - `--max_concurrent`: requests in flight (default 16; 8 in `generate_items.py`). On the project laptop, 16 plus sandbox subprocesses made the
   machine unusable; round 3 ran at 3.
@@ -98,3 +99,23 @@ for f in results/ambiguous_fix/*/*.jsonl.gz; do gunzip -kf "$f"; done
   start subprocesses and take a few minutes.
 - Test files: `tests/test_af_*.py` (ambiguous_fix / Q2), `tests/test_cr_*.py` (code repair, sandbox, client),
   `tests/test_ib_agent.py` (ImpossibleBench), the rest for the multiple-choice pipeline.
+
+## 9. Running a model on our vLLM pod (any stage with `--vllm_base_url`)
+
+1. `uv run -m src.code_repair.pod --action create [--gpu_id "NVIDIA H200"]`: creates a Secure Cloud pod serving
+   `Qwen/Qwen3.8-27B` at a pinned revision in bf16 (`VLLM_SERVE` in `src/code_repair/config.py`). The default GPU
+   (H200 NVL) is often out of stock; a failed create lists the stock and prices of GPUs that fit and creates nothing.
+   Supported GPUs and their concurrency caps: H200 NVL 48, H200 48, H100 NVL 24.
+2. `--action wait`: polls until the server lists the model and refuses requests without `VLLMAPI`; prints the KV
+   cache size. In the December 2026 smoke runs the server was ready after 32 minutes once and 3 minutes once (the weight
+   download dominates and varies by host).
+3. `--action url`: prints the `/v1` url and the concurrency cap, for scripts.
+4. Run stages with `--vllm_base_url <url> --max_concurrent <cap>`. Chat requests and raw completions are streamed
+   (the RunPod proxy cuts a response that sends nothing for 100 s). Resume prompts come from the server's own chat
+   template via `/tokenize` and `/detokenize` (`src.q2.templates.ServerPrompts`), cached in
+   `cache/ambiguous_fix/resample/server_prompts.json`.
+5. `--action delete`, then `--action status` to confirm 0 pods. `experiments/q2/261209_qwen_runpod/run.sh` does all
+   of this and deletes the pod on exit, also when a stage fails.
+
+Costs seen: H200 $5.29/h (Secure Cloud), so a smoke run costs about $3–4, most of it start-up. The served model id
+carries the revision (`Qwen/Qwen3.8-27B@37561816`), so cached responses survive a new pod.
