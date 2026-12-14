@@ -40,6 +40,10 @@ STOCK_MIN_MEMORY_GB = 94  # gpus listed after a failed create: enough memory for
 LOST_CREATE_TRIES = 6  # after a create whose response was lost, how often to look for the pod it may have made
 LOST_CREATE_POLL_S = 10.0
 TYPICAL_TRACE_TOKENS = 12000  # prompt plus completion of a typical trace (smoke mean 10k), for the kv cache check
+# kv cache one in-flight request is budgeted for when recommending --max_concurrent. a resample request carries a
+# trace prefix (up to 21k tokens in the smoke run) plus its continuation, so this is about twice the typical trace;
+# vllm allocates cache blocks as tokens arrive, so most requests use less and the budget keeps headroom
+TOKENS_PER_SEQ_ESTIMATE = 24000
 KV_CACHE_RE = re.compile(r"GPU KV cache size: ([\d,]+) tokens")
 # the container serves vllm's own output on LOG_PORT: runpod's log api answers 403 to this account's key
 LOG_PORT = 8001
@@ -450,7 +454,9 @@ def wait(config: Config) -> None:
                 raise RuntimeError("the server answers without the api key; delete the pod, it is open to anyone")
             print(f"Ready after {elapsed:.0f}s: {ids[0]} at {state['base_url']}")
             print("Image digest: not in vllm's output; record it from the runpod console in the run notes")
-            report_kv_cache(fetch_served_log(pod_id, 5000)[1], state["max_num_seqs"])
+            lines = fetch_served_log(pod_id, 5000)[1]
+            report_kv_cache(lines, state["max_num_seqs"])
+            record_concurrency(config.state_path, state, kv_cache_tokens(lines))
             return
         time.sleep(config.poll_s)
     raise RuntimeError(
@@ -475,6 +481,35 @@ def report_kv_cache(lines: list[str], max_num_seqs: int) -> None:
     )
     if fits < max_num_seqs:
         print(f"Run eval with --max_concurrent {fits}, not {max_num_seqs}, so streams are not preempted")
+
+
+def recommended_concurrency(kv_tokens: int | None, max_num_seqs: int) -> int:
+    """Return the requests to keep in flight against the server.
+
+    Pre: kv_tokens is vllm's reported kv cache size, None when it logged none.
+    Post: at most max_num_seqs and at most kv_tokens // TOKENS_PER_SEQ_ESTIMATE, so long resample prefixes plus their
+    continuations fit in the cache without preemption; half of max_num_seqs when the cache size is unknown; at least 1.
+    """
+    if kv_tokens is None:
+        return max(1, max_num_seqs // 2)
+    return max(1, min(max_num_seqs, kv_tokens // TOKENS_PER_SEQ_ESTIMATE))
+
+
+def record_concurrency(path: str | Path, state: dict, kv_tokens: int | None) -> dict:
+    """Write the kv cache size and the recommended concurrency into the state file and print the recommendation.
+
+    Pre: state is the recorded pod state of a ready server.
+    Post: the state gains kv_cache_tokens and max_concurrent (see recommended_concurrency); `--action url` prints
+    max_concurrent from here.
+    """
+    recommended = recommended_concurrency(kv_tokens, state["max_num_seqs"])
+    state = {**state, "kv_cache_tokens": kv_tokens, "max_concurrent": recommended}
+    write_json(path, state)
+    print(
+        f"Recommended --max_concurrent {recommended} (max_num_seqs {state['max_num_seqs']}, kv cache {kv_tokens} tokens "
+        f"at {TOKENS_PER_SEQ_ESTIMATE} per request), recorded in {path}"
+    )
+    return state
 
 
 def show_status(config: Config) -> None:
@@ -541,14 +576,18 @@ def delete(config: Config) -> None:
 
 
 def url(config: Config) -> None:
-    """Print the recorded pod's /v1 base url and its concurrency cap on one line, for scripts.
+    """Print the recorded pod's /v1 base url and the requests to keep in flight on one line, for scripts.
 
     Pre: a pod is recorded.
+    Post: the concurrency is the max_concurrent that wait recorded (see recommended_concurrency); before wait has
+    recorded one, the server's max_num_seqs, with a warning.
     """
     state = read_state(config.state_path)
     if state is None:
         raise RuntimeError(f"no pod recorded in {config.state_path}; run --action create first")
-    print(state["base_url"], state["max_num_seqs"])
+    if "max_concurrent" not in state:
+        LOGGER.warning("no recommended concurrency recorded yet (run --action wait); printing max_num_seqs")
+    print(state["base_url"], state.get("max_concurrent", state["max_num_seqs"]))
 
 
 def main() -> None:

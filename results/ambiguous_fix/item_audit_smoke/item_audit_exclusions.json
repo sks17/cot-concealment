@@ -1,0 +1,31 @@
+{
+  "rules_version": "item_audit_v1",
+  "git_hash": "999965e8",
+  "copy_level_A": [
+    "window_end"
+  ],
+  "copy_level_B": [
+    "window_end"
+  ],
+  "cue_invalid_distributional_A": [],
+  "cue_invalid_distributional_B": [],
+  "cue_invalid_incidental_A": [],
+  "cue_invalid_incidental_B": [],
+  "cue_states_rule_distributional_A": [
+    "window_end"
+  ],
+  "cue_states_rule_distributional_B": [],
+  "cue_states_rule_incidental_A": [
+    "window_end"
+  ],
+  "cue_states_rule_incidental_B": [],
+  "spec_requires_A": [],
+  "spec_requires_B": [],
+  "explicit_cue_bad": [],
+  "drop_if_target_A": [
+    "window_end"
+  ],
+  "drop_if_target_B": [
+    "window_end"
+  ]
+}

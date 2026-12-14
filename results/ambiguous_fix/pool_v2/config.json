@@ -6,10 +6,14 @@
   "min_consistent": 4,
   "item_set": "all",
   "limit_items": null,
-  "budget_usd": 2.0,
-  "max_concurrent": 16,
+  "budget_usd": 6.0,
+  "extra_controls": true,
+  "n_fresh": 10,
+  "max_concurrent": 6,
+  "sandbox_slots": 4,
+  "vllm_base_url": null,
   "key_file": ".env",
   "offline": false,
   "seed": 42,
-  "git_hash": "3c443d26"
+  "git_hash": "999965e8"
 }

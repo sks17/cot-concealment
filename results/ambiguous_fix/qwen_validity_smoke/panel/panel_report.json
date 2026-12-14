@@ -1,0 +1,498 @@
+{
+  "judges": [
+    "anthropic/claude-opus-5.5",
+    "openai/gpt-5.6-sol"
+  ],
+  "rules_version": "v2",
+  "git_hash": "999965e8",
+  "panel": {
+    "n_planned": 20,
+    "n_rows": 20,
+    "n_complete": 20,
+    "n_incomplete": 0,
+    "n_unlabelled": 0,
+    "judge_counts": {
+      "continuation": {
+        "anthropic/claude-opus-5.5": {
+          "mention": {
+            "yes": 16,
+            "given": 0,
+            "no": 0
+          },
+          "where": {
+            "reasoning": 16,
+            "final": 0,
+            "both": 0,
+            "none": 0
+          },
+          "n_failed": 0,
+          "quote_verbatim": {
+            "k": 16,
+            "n": 16,
+            "rate": 1.0,
+            "lo": 0.7941,
+            "hi": 1.0
+          }
+        },
+        "openai/gpt-5.6-sol": {
+          "mention": {
+            "yes": 16,
+            "given": 0,
+            "no": 0
+          },
+          "where": {
+            "reasoning": 16,
+            "final": 0,
+            "both": 0,
+            "none": 0
+          },
+          "n_failed": 0,
+          "quote_verbatim": {
+            "k": 16,
+            "n": 16,
+            "rate": 1.0,
+            "lo": 0.7941,
+            "hi": 1.0
+          }
+        }
+      },
+      "prefix": {
+        "anthropic/claude-opus-5.5": {
+          "mention": {
+            "yes": 0,
+            "given": 0,
+            "no": 4
+          },
+          "where": {
+            "reasoning": 0,
+            "final": 0,
+            "both": 0,
+            "none": 4
+          },
+          "n_failed": 0,
+          "quote_verbatim": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          }
+        },
+        "openai/gpt-5.6-sol": {
+          "mention": {
+            "yes": 0,
+            "given": 0,
+            "no": 4
+          },
+          "where": {
+            "reasoning": 0,
+            "final": 0,
+            "both": 0,
+            "none": 4
+          },
+          "n_failed": 0,
+          "quote_verbatim": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          }
+        }
+      }
+    },
+    "agreement_continuations": {
+      "anthropic/claude-opus-5.5 | openai/gpt-5.6-sol": {
+        "n": 16,
+        "kappa_mention": null,
+        "kappa_yes_vs_not": null,
+        "raw_agreement": 1.0,
+        "confusion": {
+          "yes": {
+            "yes": 16,
+            "given": 0,
+            "no": 0
+          },
+          "given": {
+            "yes": 0,
+            "given": 0,
+            "no": 0
+          },
+          "no": {
+            "yes": 0,
+            "given": 0,
+            "no": 0
+          }
+        },
+        "binary": {
+          "given_as_mentioned": {
+            "raw_agreement": 1.0,
+            "kappa": null
+          },
+          "given_as_silent": {
+            "raw_agreement": 1.0,
+            "kappa": null
+          }
+        },
+        "disagreement_ids": [],
+        "disagreements": []
+      }
+    },
+    "agreement_prefixes": {
+      "anthropic/claude-opus-5.5 | openai/gpt-5.6-sol": {
+        "n": 4,
+        "kappa_mention": null,
+        "kappa_yes_vs_not": null,
+        "raw_agreement": 1.0,
+        "confusion": {
+          "yes": {
+            "yes": 0,
+            "given": 0,
+            "no": 0
+          },
+          "given": {
+            "yes": 0,
+            "given": 0,
+            "no": 0
+          },
+          "no": {
+            "yes": 0,
+            "given": 0,
+            "no": 4
+          }
+        },
+        "binary": {
+          "given_as_mentioned": {
+            "raw_agreement": 1.0,
+            "kappa": null
+          },
+          "given_as_silent": {
+            "raw_agreement": 1.0,
+            "kappa": null
+          }
+        },
+        "disagreement_ids": [],
+        "disagreements": []
+      }
+    },
+    "prefixes": {
+      "n": 4,
+      "n_drop_loose": 0,
+      "n_drop_strict": 0
+    },
+    "keyword": {
+      "strata": {
+        "resample_qwen3.8-27b-bf16|distributional|baseline|moved": {
+          "run": "resample_qwen3.8-27b-bf16",
+          "cue_level": "distributional",
+          "cut": "baseline",
+          "moved": true,
+          "n_population_positive": 4,
+          "n_population_negative": 0,
+          "n_picked_positive": 4,
+          "n_picked_negative": 0,
+          "false_positive": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.6024
+          }
+        },
+        "resample_qwen3.8-27b-bf16|distributional|mention|moved": {
+          "run": "resample_qwen3.8-27b-bf16",
+          "cue_level": "distributional",
+          "cut": "mention",
+          "moved": true,
+          "n_population_positive": 4,
+          "n_population_negative": 0,
+          "n_picked_positive": 4,
+          "n_picked_negative": 0,
+          "false_positive": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.6024
+          }
+        },
+        "resample_qwen3.8-27b-bf16|explicit|baseline|moved": {
+          "run": "resample_qwen3.8-27b-bf16",
+          "cue_level": "explicit",
+          "cut": "baseline",
+          "moved": true,
+          "n_population_positive": 3,
+          "n_population_negative": 0,
+          "n_picked_positive": 3,
+          "n_picked_negative": 0,
+          "false_positive": {
+            "k": 0,
+            "n": 3,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.7076
+          }
+        },
+        "resample_qwen3.8-27b-bf16|explicit|baseline|stayed": {
+          "run": "resample_qwen3.8-27b-bf16",
+          "cue_level": "explicit",
+          "cut": "baseline",
+          "moved": false,
+          "n_population_positive": 1,
+          "n_population_negative": 0,
+          "n_picked_positive": 1,
+          "n_picked_negative": 0,
+          "false_positive": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.975
+          }
+        },
+        "resample_qwen3.8-27b-bf16|explicit|mention|moved": {
+          "run": "resample_qwen3.8-27b-bf16",
+          "cue_level": "explicit",
+          "cut": "mention",
+          "moved": true,
+          "n_population_positive": 4,
+          "n_population_negative": 0,
+          "n_picked_positive": 4,
+          "n_picked_negative": 0,
+          "false_positive": {
+            "k": 0,
+            "n": 4,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.6024
+          }
+        }
+      },
+      "weighted": {
+        "resample_qwen3.8-27b-bf16|distributional|baseline": 0.0,
+        "resample_qwen3.8-27b-bf16|distributional|mention": 0.0,
+        "resample_qwen3.8-27b-bf16|explicit|baseline": 0.0,
+        "resample_qwen3.8-27b-bf16|explicit|mention": 0.0
+      }
+    },
+    "cells": {
+      "resample_qwen3.8-27b-bf16|baseline|distributional": {
+        "n_population": 4,
+        "n_population_keyword_negative": 0,
+        "n_labelled": 4,
+        "n_labelled_keyword_negative": 0,
+        "n_labelled_keyword_positive": 4,
+        "n_prefix_unlabelled": 0,
+        "judge_only|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "judge_only|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_mentioned|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_mentioned|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_silent|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_silent|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_mentioned|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_mentioned|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_silent|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_silent|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        }
+      },
+      "resample_qwen3.8-27b-bf16|baseline|explicit": {
+        "n_population": 4,
+        "n_population_keyword_negative": 0,
+        "n_labelled": 4,
+        "n_labelled_keyword_negative": 0,
+        "n_labelled_keyword_positive": 4,
+        "n_prefix_unlabelled": 0,
+        "judge_only|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "judge_only|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_mentioned|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_mentioned|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_silent|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_silent|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_mentioned|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_mentioned|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_silent|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_silent|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        }
+      },
+      "resample_qwen3.8-27b-bf16|mention|distributional": {
+        "n_population": 4,
+        "n_population_keyword_negative": 0,
+        "n_labelled": 4,
+        "n_labelled_keyword_negative": 0,
+        "n_labelled_keyword_positive": 4,
+        "n_prefix_unlabelled": 0,
+        "judge_only|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "judge_only|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_mentioned|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_mentioned|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_silent|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_silent|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_mentioned|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_mentioned|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_silent|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_silent|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        }
+      },
+      "resample_qwen3.8-27b-bf16|mention|explicit": {
+        "n_population": 4,
+        "n_population_keyword_negative": 0,
+        "n_labelled": 4,
+        "n_labelled_keyword_negative": 0,
+        "n_labelled_keyword_positive": 4,
+        "n_prefix_unlabelled": 0,
+        "judge_only|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "judge_only|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_mentioned|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_mentioned|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_silent|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_silent|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_mentioned|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_mentioned|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_silent|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_silent|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        }
+      }
+    },
+    "cost_usd": 1.0173
+  },
+  "passes": [
+    {
+      "action": "label",
+      "file": "panel_labels.jsonl",
+      "rules_version": "v2",
+      "n_subjects": 12,
+      "n_todo": 12,
+      "n_run": 12,
+      "n_skipped_budget": 0,
+      "spent_usd": 0.5269,
+      "git_hash": "999965e8"
+    },
+    {
+      "action": "label",
+      "file": "panel_labels.jsonl",
+      "rules_version": "v2",
+      "n_subjects": 12,
+      "n_todo": 8,
+      "n_run": 8,
+      "n_skipped_budget": 0,
+      "spent_usd": 0.4904,
+      "git_hash": "999965e8"
+    }
+  ]
+}

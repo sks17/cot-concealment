@@ -1,5 +1,7 @@
 # clustered bootstrap rates and paired contrasts over cut points, for rows from resampling or forced answers.
 
+import hashlib
+
 import numpy as np
 
 N_BOOT = 2000
@@ -74,3 +76,57 @@ def step_chars(rows: list[dict]) -> dict:
     return {"mention_sentence": round(float(np.mean([o["after_mention"] - o["mention"] for o in full])), 1),
             "control_sentence": round(float(np.mean([o["mention"] - o["pre"] for o in full])), 1),
             "n_traces": len(full)}  # fmt: skip
+
+
+def keyed_rng(seed: int, *keys: str) -> np.random.Generator:
+    """Return a generator seeded from seed and the keys, so an interval depends only on its own key and data, not
+    on what was drawn before it."""
+    digest = hashlib.md5("|".join(keys).encode("utf-8")).hexdigest()
+    return np.random.default_rng([seed, int(digest[:16], 16)])
+
+
+def ratio_contrast(tab: np.ndarray, weights: np.ndarray, rng: np.random.Generator) -> dict:
+    """Return sum(weight * pooled ratio) over the columns of tab, with a 95% percentile interval from resampling
+    whole clusters, so the columns of a cluster move together and the pairing is kept.
+
+    Pre: tab has shape (clusters, columns, 2), the successes and trials of each cluster and column; weights has one
+    coefficient per column.
+    Post: estimate is None when tab has no cluster or a column has no trials. Draws in which a column has no trials
+    are dropped. Also returns the share of draws above zero and n_clusters. With one cluster there is no
+    between-cluster variation to resample, so lo, hi and share_above_zero are None.
+    """
+    out = {"estimate": None, "lo": None, "hi": None, "share_above_zero": None, "n_clusters": len(tab)}
+    if len(tab) == 0 or (tab.sum(0)[:, 1] == 0).any():
+        return out
+    total = tab.sum(0)
+    if len(tab) < 2:
+        return {**out, "estimate": round(float((total[:, 0] / total[:, 1]) @ weights), 4)}
+    sums = tab[rng.integers(0, len(tab), (N_BOOT, len(tab)))].sum(1)
+    ok = (sums[:, :, 1] > 0).all(1)
+    draws = (sums[ok, :, 0] / sums[ok, :, 1]) @ weights
+    lo, hi = np.percentile(draws, [2.5, 97.5])
+    return {**out, "estimate": round(float((total[:, 0] / total[:, 1]) @ weights), 4), "lo": round(float(lo), 4),
+            "hi": round(float(hi), 4), "share_above_zero": round(float((draws > 0).mean()), 4)}  # fmt: skip
+
+
+def clustered_mean(values: np.ndarray, clusters: np.ndarray, rng: np.random.Generator) -> dict:
+    """Return the mean of per-unit values, every unit weighted equally, with a 95% percentile interval from
+    resampling whole clusters of units.
+
+    Pre: values and clusters have one entry per unit (e.g. a per-trace difference and the trace's item).
+    Post: estimate is None when there is no unit. Also returns the share of draws above zero, n_units and
+    n_clusters. With one cluster, lo, hi and share_above_zero are None (nothing to resample).
+    """
+    out = {"estimate": None, "lo": None, "hi": None, "share_above_zero": None, "n_units": len(values),
+           "n_clusters": len(set(clusters.tolist()))}  # fmt: skip
+    if len(values) == 0:
+        return out
+    if out["n_clusters"] < 2:
+        return {**out, "estimate": round(float(values.mean()), 4)}
+    names, idx = np.unique(clusters, return_inverse=True)
+    sums, counts = np.bincount(idx, values, len(names)), np.bincount(idx, minlength=len(names))
+    draws = rng.integers(0, len(names), (N_BOOT, len(names)))
+    means = sums[draws].sum(1) / counts[draws].sum(1)
+    lo, hi = np.percentile(means, [2.5, 97.5])
+    return {**out, "estimate": round(float(values.mean()), 4), "lo": round(float(lo), 4), "hi": round(float(hi), 4),
+            "share_above_zero": round(float((means > 0).mean()), 4)}  # fmt: skip

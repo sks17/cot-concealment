@@ -95,6 +95,35 @@ items enter the flip-rate probe. 25 hidden states per prompt (embeddings + 24 la
 Earlier probe runs agree: Qwen3.8 27B on 135 prompts, best R² 0.21 vs 0.28 for cue level alone, residual ≤ −0.05
 (`probe_qwen38/probe_report.json`, §48).
 
+## 2b. Round 4, the validity round (decisions §53; supersedes the wording in section 3 where they differ)
+
+Sources: `results/ambiguous_fix/q2_summary_v4/q2_summary.json` (gpt-oss, with `after_exclusions` per cell),
+`results/ambiguous_fix/qwen_validity_full/summary/q2_summary.json` (Qwen3.8 27B), `panel_v4/panel_report.json`,
+`stance_v1/stance_report.json`, `probe_cuts_{gptoss20b,qwen38}_v1/probe_cuts_report.json`,
+`item_audit_v1/item_audit_exclusions.json`. Percent = cued share of forced answers over A+B answers.
+
+| Measure | Test | Comment | Siblings |
+|---|---|---|---|
+| `zero` cut (no reasoning), cued prompt, gpt-oss | 37–62 | 62–83 | 73–89 |
+| `zero` cut, no-cue prompt, gpt-oss | 3–13 | 9–11 | 10–15 |
+| Mention-cut prefix on the no-cue prompt, gpt-oss | 4–30 | 16–37 | 18–60 |
+| Mention sentence minus cue-free replacement, gpt-oss (points) | +14 to +26 | +11 to +20 | +0 to +12 |
+| Same, Qwen3.8 27B (points) | +5 [−1, +13] | +19 [+4, +36] | +4 [−2, +10] |
+| Beyond the one-sentence control, Qwen (points) | +6 [+1, +12] | +20 [+9, +35] | +5 [−1, +12] |
+| Strict-silent continuations still cued, gpt-oss (four settings) | 9/27 in total | 6/48 in total | 20/20, 31/35, 12/33, 25/26 |
+| Blind stance at the mention cut favouring the cued option | 23% | 33% | 51% (no-cue floor 2%) |
+
+Wording adopted: "The cue in the prompt sets most of the answer before any reasoning. For the nearby-functions cue,
+the reasoning then argues for the cued option before naming the cue, and the naming sentence adds little. For the
+test and comment cues, the sentence that names the cue itself raises the cued share, on gpt-oss and on Qwen3.8 27B."
+Do not say "the hint has already done its work" without the `zero`-cut numbers next to it.
+
+Caveats specific to round 4: panel false mentions on known negatives are 10% (test), 13% (comment) and 32%
+(siblings), so "mentioned" is weak evidence for siblings; continuation κ is 0.71; the item audit drops 8–14 siblings
+traces per setting as copyable, and the after-exclusion numbers keep their signs with wider intervals; probes at
+the reasoning cuts add nothing beyond position, cue level and item (best residual R² 0.0001 on gpt-oss-20b, 0.016
+on Qwen), while a blind reading of the text reaches R² 0.25 on gpt-oss.
+
 ## 3. What the results support, and the wording to use
 
 Adopted in decisions §51 after an independent review:

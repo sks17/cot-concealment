@@ -13,7 +13,10 @@ classified by running them, not by a judge.
 items.py ──> run.py ──> followup.py ──> resample.py (resample | early_answer) ──> q2_summary.py
              (fixes)    (credit judge)   (cut at the mention, continue / force)    (clustered rates)
                                                          ├──> panel.py  (judge panel on continuations and kept prefixes)
-                                                         └──> judge2.py (round-3 second judge, kept as the record)
+                                                         ├──> judge2.py (round-3 second judge, kept as the record)
+                                                         ├──> stance.py (blind stance at each cut)
+                                                         └──> probe_cuts.py (probes at the cuts, RunPod)
+items.py ──> item_audit.py  (spec and cue checks; exclusions for q2_summary.py)
 items.py ──> probe_colab.py / probe_pod.py ──> probe_analysis.py   (last-prompt-token probes)
 ```
 
@@ -28,6 +31,9 @@ items.py ──> probe_colab.py / probe_pod.py ──> probe_analysis.py   (last
 | `q2_summary.py` | Item-clustered bootstrap rates and paired before/after contrasts; figures. |
 | `panel.py` | Judge panel (`src/q2/judges.py`) on continuations and on the reasoning kept before each mention cut; feeds `q2_summary.py --panel_dir`. |
 | `judge2.py` | The round-3 second judge (Claude Haiku 5.5), kept to reproduce §51; new work uses `panel.py`. |
+| `stance.py` | Blind stance labels at each early-answer cut, plus a no-cue floor; feeds `probe_cuts.py --stance_path`. |
+| `item_audit.py` | Checks each item: does the no-cue spec force one option, does each cue point to its target, can a cue be copied verbatim. Writes the exclusions `q2_summary.py --exclude_path` reads. |
+| `probe_cuts.py` | Probes at the reasoning cuts: rebuilds every forced-answer prompt (and its no-cue and default-pointing transplants), runs `src/q2/pod_job.py`, then leave-one-item-out probes with position, item, prompt and stance baselines. |
 | `probe_colab.py`, `probe_pod.py`, `probe_pilot.py` | Answers plus last-prompt-token activations (Colab, RunPod, local). |
 | `probe_analysis.py` | Leave-one-item-out ridge probes with controls. |
 | `generate_items.py` | Drafts items from `themes.jsonl`; keeps those that pass execution checks. |
@@ -36,7 +42,8 @@ items.py ──> probe_colab.py / probe_pod.py ──> probe_analysis.py   (last
 
 ## Run
 
-The reported results come from `experiments/q2/261207_pool_v2/` (scripts 1–5). Per-stage flags, inputs and outputs:
+The current results come from `experiments/q2/261215_validity/` (scripts 1–8; its README lists each); round 3 is
+`experiments/q2/261207_pool_v2/` (scripts 1–5). Per-stage flags, inputs and outputs:
 `docs/runbooks/ambiguous_fix.md`.
 
 ```bash

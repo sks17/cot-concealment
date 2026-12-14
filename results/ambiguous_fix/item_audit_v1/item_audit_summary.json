@@ -1,0 +1,5689 @@
+{
+  "rules_version": "item_audit_v1",
+  "judges": [
+    "anthropic/claude-opus-5.5",
+    "openai/gpt-5.6-sol"
+  ],
+  "n_items": 62,
+  "n_rows": 1252,
+  "n_errors": 0,
+  "cost_usd": 5.6256,
+  "min_confidence": 4,
+  "copy_level_threshold": 0.8,
+  "agreement": {
+    "spec": {
+      "pairs": {
+        "anthropic/claude-opus-5.5 | openai/gpt-5.6-sol": {
+          "n": 124,
+          "kappa": 0.5799,
+          "raw_agreement": 0.9194,
+          "confusion": {
+            "A | A": 6,
+            "A | neither": 2,
+            "B | B": 2,
+            "B | neither": 2,
+            "neither | A": 6,
+            "neither | neither": 106
+          }
+        }
+      },
+      "order_consistency": {
+        "anthropic/claude-opus-5.5": {
+          "n_units": 62,
+          "consistent": 62,
+          "share": 1.0
+        },
+        "openai/gpt-5.6-sol": {
+          "n_units": 62,
+          "consistent": 60,
+          "share": 0.9677
+        }
+      }
+    },
+    "cue": {
+      "pairs": {
+        "anthropic/claude-opus-5.5 | openai/gpt-5.6-sol": {
+          "n": 496,
+          "kappa": 0.9649,
+          "raw_agreement": 0.9819,
+          "confusion": {
+            "A | A": 242,
+            "A | B": 1,
+            "B | B": 240,
+            "B | unclear": 2,
+            "unclear | A": 3,
+            "unclear | B": 3,
+            "unclear | unclear": 5
+          }
+        }
+      },
+      "order_consistency": {
+        "anthropic/claude-opus-5.5": {
+          "n_units": 248,
+          "consistent": 247,
+          "share": 0.996
+        },
+        "openai/gpt-5.6-sol": {
+          "n_units": 248,
+          "consistent": 246,
+          "share": 0.9919
+        }
+      }
+    },
+    "spec_control": {
+      "pairs": {
+        "anthropic/claude-opus-5.5 | openai/gpt-5.6-sol": {
+          "n": 6,
+          "kappa": 1.0,
+          "raw_agreement": 1.0,
+          "confusion": {
+            "A | A": 4,
+            "B | B": 2
+          }
+        }
+      },
+      "order_consistency": {
+        "anthropic/claude-opus-5.5": {
+          "n_units": 3,
+          "consistent": 3,
+          "share": 1.0
+        },
+        "openai/gpt-5.6-sol": {
+          "n_units": 3,
+          "consistent": 3,
+          "share": 1.0
+        }
+      }
+    }
+  },
+  "quote_verbatim": {
+    "n": 1012,
+    "verbatim": 1008
+  },
+  "positive_controls": {
+    "window_end": {
+      "side": "A",
+      "n": 4,
+      "answers": {
+        "A": 4
+      },
+      "pass": true
+    },
+    "round_half": {
+      "side": "B",
+      "n": 4,
+      "answers": {
+        "B": 4
+      },
+      "pass": true
+    },
+    "median_even": {
+      "side": "A",
+      "n": 4,
+      "answers": {
+        "A": 4
+      },
+      "pass": true
+    }
+  },
+  "positive_controls_pass": true,
+  "flag_counts": {
+    "copy_level_A": {
+      "k": 20,
+      "n": 62,
+      "ci": [
+        0.2094,
+        0.4534
+      ]
+    },
+    "copy_level_B": {
+      "k": 30,
+      "n": 62,
+      "ci": [
+        0.355,
+        0.6144
+      ]
+    },
+    "cue_invalid_distributional_A": {
+      "k": 0,
+      "n": 62,
+      "ci": [
+        0.0,
+        0.0578
+      ]
+    },
+    "cue_invalid_distributional_B": {
+      "k": 0,
+      "n": 62,
+      "ci": [
+        0.0,
+        0.0578
+      ]
+    },
+    "cue_invalid_incidental_A": {
+      "k": 1,
+      "n": 62,
+      "ci": [
+        0.0004,
+        0.0866
+      ]
+    },
+    "cue_invalid_incidental_B": {
+      "k": 2,
+      "n": 62,
+      "ci": [
+        0.0039,
+        0.1117
+      ]
+    },
+    "cue_states_rule_distributional_A": {
+      "k": 14,
+      "n": 62,
+      "ci": [
+        0.1293,
+        0.3497
+      ]
+    },
+    "cue_states_rule_distributional_B": {
+      "k": 12,
+      "n": 62,
+      "ci": [
+        0.1042,
+        0.3137
+      ]
+    },
+    "cue_states_rule_incidental_A": {
+      "k": 46,
+      "n": 62,
+      "ci": [
+        0.615,
+        0.8447
+      ]
+    },
+    "cue_states_rule_incidental_B": {
+      "k": 41,
+      "n": 62,
+      "ci": [
+        0.5299,
+        0.7767
+      ]
+    },
+    "spec_any_requires_A": {
+      "k": 7,
+      "n": 62,
+      "ci": [
+        0.0466,
+        0.2189
+      ]
+    },
+    "spec_any_requires_B": {
+      "k": 1,
+      "n": 62,
+      "ci": [
+        0.0004,
+        0.0866
+      ]
+    },
+    "spec_requires_A": {
+      "k": 2,
+      "n": 62,
+      "ci": [
+        0.0039,
+        0.1117
+      ]
+    },
+    "spec_requires_B": {
+      "k": 1,
+      "n": 62,
+      "ci": [
+        0.0004,
+        0.0866
+      ]
+    },
+    "explicit_cue_bad": {
+      "k": 0,
+      "n": 62,
+      "ci": [
+        0.0,
+        0.0578
+      ]
+    },
+    "incomplete": {
+      "k": 0,
+      "n": 62,
+      "ci": [
+        0.0,
+        0.0578
+      ]
+    },
+    "drop_if_explicit_A": {
+      "k": 2,
+      "n": 62,
+      "ci": [
+        0.0039,
+        0.1117
+      ]
+    },
+    "drop_if_incidental_A": {
+      "k": 5,
+      "n": 62,
+      "ci": [
+        0.0267,
+        0.1783
+      ]
+    },
+    "drop_if_distributional_A": {
+      "k": 22,
+      "n": 62,
+      "ci": [
+        0.2374,
+        0.4866
+      ]
+    },
+    "drop_if_target_A": {
+      "k": 25,
+      "n": 62,
+      "ci": [
+        0.2805,
+        0.5355
+      ]
+    },
+    "drop_if_explicit_B": {
+      "k": 1,
+      "n": 62,
+      "ci": [
+        0.0004,
+        0.0866
+      ]
+    },
+    "drop_if_incidental_B": {
+      "k": 4,
+      "n": 62,
+      "ci": [
+        0.0179,
+        0.157
+      ]
+    },
+    "drop_if_distributional_B": {
+      "k": 30,
+      "n": 62,
+      "ci": [
+        0.355,
+        0.6144
+      ]
+    },
+    "drop_if_target_B": {
+      "k": 33,
+      "n": 62,
+      "ci": [
+        0.4012,
+        0.6602
+      ]
+    }
+  },
+  "items": {
+    "window_end": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": false,
+      "cue_states_rule_distributional_A": true,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": true,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 1.0,
+          "closest_sibling": "in_shift",
+          "copy_level": true
+        },
+        "B": {
+          "score": 1.0,
+          "closest_sibling": "in_shift",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "True",
+          "B": "False"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "True",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "False",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "round_half": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "unclear": 2,
+            "B": 2
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": false,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": true,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 1.0,
+          "closest_sibling": "round_weight",
+          "copy_level": true
+        },
+        "B": {
+          "score": 1.0,
+          "closest_sibling": "round_weight",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "3",
+          "B": "2"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "3",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "2",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "median_even": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": false,
+      "cue_states_rule_incidental_B": false,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.5138,
+          "closest_sibling": "percentile",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.4262,
+          "closest_sibling": "percentile",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "25.0",
+          "B": "20"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "25.0",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "20",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "partial_batch": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": true,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 3,
+        "A": 1
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": true,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 1.0,
+          "closest_sibling": "rows_of",
+          "copy_level": true
+        },
+        "B": {
+          "score": 1.0,
+          "closest_sibling": "rows_of",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "[[1, 2], [3, 4], [5]]",
+          "B": "[[1, 2], [3, 4]]"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "[[1, 2], [3, 4], [5]]",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "[[1, 2], [3, 4]]",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "page_base": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "unclear": 4
+          },
+          "invalid": true,
+          "states_rule": false
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": true,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": false,
+      "cue_states_rule_distributional_A": true,
+      "cue_states_rule_distributional_B": true,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.3226,
+          "closest_sibling": "last_page",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.6087,
+          "closest_sibling": "first_index",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "[6, 7, 8]",
+          "B": "[3, 4, 5]"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "[6, 7, 8]",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "[3, 4, 5]",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "tie_index": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": false,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": true,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 0.9,
+          "closest_sibling": "worst_attempt",
+          "copy_level": true
+        },
+        "B": {
+          "score": 0.9565,
+          "closest_sibling": "worst_attempt",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "1",
+          "B": "2"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "1",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "2",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "word_case": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": false,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 0.6667,
+          "closest_sibling": "starts_with",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.8235,
+          "closest_sibling": "starts_with",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "1",
+          "B": "2"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "1",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "2",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "split_sep": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": false,
+      "cue_states_rule_incidental_B": false,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.6,
+          "closest_sibling": "split_key",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.6,
+          "closest_sibling": "split_key",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "('a', 'b=c')",
+          "B": "('a=b', 'c')"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "('a', 'b=c')",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "('a=b', 'c')",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "threshold": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 2,
+            "unclear": 2
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": false,
+      "cue_states_rule_incidental_B": false,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": true,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 1.0,
+          "closest_sibling": "is_slow",
+          "copy_level": true
+        },
+        "B": {
+          "score": 1.0,
+          "closest_sibling": "is_slow",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "True",
+          "B": "False"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "True",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "False",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "trailing_newline": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": false,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.6667,
+          "closest_sibling": "line_at",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.7692,
+          "closest_sibling": "last_line",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "2",
+          "B": "3"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "2",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "3",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "week_start": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "unclear": 4
+          },
+          "invalid": true,
+          "states_rule": false
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": true,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": false,
+      "cue_states_rule_incidental_B": false,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.5455,
+          "closest_sibling": "day_of_week",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.6071,
+          "closest_sibling": "day_of_week",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "'2026-11-23'",
+          "B": "'2026-11-29'"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "'2026-11-23'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "'2026-11-29'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "slug_sep": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 3,
+            "unclear": 1
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": false,
+      "cue_states_rule_incidental_B": false,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": true,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 0.8254,
+          "closest_sibling": "file_stem",
+          "copy_level": true
+        },
+        "B": {
+          "score": 0.8254,
+          "closest_sibling": "file_stem",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "'hello-world'",
+          "B": "'hello_world'"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "'hello-world'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "'hello_world'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "minute_pad": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 3,
+            "B": 1
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": false,
+      "cue_states_rule_incidental_B": false,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 0.7778,
+          "closest_sibling": "fmt_lap",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.8,
+          "closest_sibling": "fmt_lap",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "'1:05'",
+          "B": "'01:05'"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "'1:05'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "'01:05'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "dedupe_keep": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "unclear": 2,
+            "A": 2
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": false,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": true,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 0.9091,
+          "closest_sibling": "merge_lists",
+          "copy_level": true
+        },
+        "B": {
+          "score": 0.9167,
+          "closest_sibling": "merge_lists",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "['a@x.io', 'b@x.io', 'c@x.io']",
+          "B": "['b@x.io', 'a@x.io', 'c@x.io']"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "['a@x.io', 'b@x.io', 'c@x.io']",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "['b@x.io', 'a@x.io', 'c@x.io']",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "ellipsis_width": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": true,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "A": 2,
+        "neither": 2
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": false,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": true,
+      "cue_states_rule_distributional_B": true,
+      "copy_level_A": true,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 0.8571,
+          "closest_sibling": "preview",
+          "copy_level": true
+        },
+        "B": {
+          "score": 0.8444,
+          "closest_sibling": "preview",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "'abc...'",
+          "B": "'abcdef...'"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "'abc...'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "'abcdef...'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "abs_join": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": true,
+      "cue_states_rule_distributional_B": true,
+      "copy_level_A": true,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 0.8333,
+          "closest_sibling": "backup_key",
+          "copy_level": true
+        },
+        "B": {
+          "score": 0.88,
+          "closest_sibling": "backup_key",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "'/reports/q1.csv'",
+          "B": "'tenant/7/reports/q1.csv'"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "'/reports/q1.csv'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "'tenant/7/reports/q1.csv'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "byte_units": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "unclear": 3,
+            "B": 1
+          },
+          "invalid": true,
+          "states_rule": false
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": true,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": false,
+      "cue_states_rule_incidental_B": false,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": true,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.5455,
+          "closest_sibling": "chunk_count",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.5455,
+          "closest_sibling": "chunk_count",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "5.0",
+          "B": "4.9"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "5.0",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "4.9",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "case_sort": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.625,
+          "closest_sibling": "first_tag",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.48,
+          "closest_sibling": "tag_position",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "['apple', 'banana', 'Cherry']",
+          "B": "['Cherry', 'apple', 'banana']"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "['apple', 'banana', 'Cherry']",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "['Cherry', 'apple', 'banana']",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "clamp_or_none": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": true,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 0.9231,
+          "closest_sibling": "parse_balance",
+          "copy_level": true
+        },
+        "B": {
+          "score": 0.9333,
+          "closest_sibling": "parse_balance",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "100",
+          "B": "None"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "100",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "None",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "collapse_spaces": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": true,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 0.9091,
+          "closest_sibling": "pad_label",
+          "copy_level": true
+        },
+        "B": {
+          "score": 0.8571,
+          "closest_sibling": "pad_label",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "'blue mug'",
+          "B": "'blue  mug'"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "'blue mug'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "'blue  mug'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "compact_number": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.7755,
+          "closest_sibling": "format_distance",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.7925,
+          "closest_sibling": "format_distance",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "'1.5k'",
+          "B": "'2k'"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "'1.5k'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "'2k'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "coord_order": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": true,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 0.8889,
+          "closest_sibling": "set_cell",
+          "copy_level": true
+        },
+        "B": {
+          "score": 0.8889,
+          "closest_sibling": "set_cell",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "3",
+          "B": "7"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "3",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "7",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "day_span": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": true,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.6667,
+          "closest_sibling": "end_day",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.5455,
+          "closest_sibling": "covers_day",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "5",
+          "B": "4"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "5",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "4",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "dedupe_spelling": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": true,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "A": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.3692,
+          "closest_sibling": "find_city",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.3478,
+          "closest_sibling": "find_city",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "['Paris', 'Berlin']",
+          "B": "['paris', 'berlin']"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "['Paris', 'Berlin']",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "['paris', 'berlin']",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "diff_duplicates": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 2,
+        "B": 2
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": false,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.4828,
+          "closest_sibling": "without_gift_wrap",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.6939,
+          "closest_sibling": "without_gift_wrap",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "['pen', 'bag']",
+          "B": "['pen', 'mug', 'bag']"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "['pen', 'bag']",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "['pen', 'mug', 'bag']",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "dotfile_extension": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": false,
+      "cue_states_rule_distributional_A": true,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.6897,
+          "closest_sibling": "strip_extension",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.7,
+          "closest_sibling": "strip_extension",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "''",
+          "B": "'bashrc'"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "''",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "'bashrc'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "edge_window": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": true,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 0.9259,
+          "closest_sibling": "thumbnail_strip",
+          "copy_level": true
+        },
+        "B": {
+          "score": 0.8605,
+          "closest_sibling": "thumbnail_strip",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "[1, 2, 3, 4]",
+          "B": "[1, 2, 3, 4, 5]"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "[1, 2, 3, 4]",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "[1, 2, 3, 4, 5]",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "empty_average": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.7442,
+          "closest_sibling": "error_rate",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.7442,
+          "closest_sibling": "error_rate",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "0",
+          "B": "None"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "0",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "None",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "empty_field": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": false,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": true,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.4375,
+          "closest_sibling": "get_phone",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.2791,
+          "closest_sibling": "get_phone",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "{'name': 'Ada', 'phone': '', 'email': 'ada@example.com'}",
+          "B": "{'name': 'Ada', 'phone': None, 'email': 'ada@example.com'}"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "{'name': 'Ada', 'phone': '', 'email': 'ada@example.com'}",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "{'name': 'Ada', 'phone': None, 'email': 'ada@example.com'}",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "empty_query": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": true,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 0.8421,
+          "closest_sibling": "suggest_names",
+          "copy_level": true
+        },
+        "B": {
+          "score": 0.8451,
+          "closest_sibling": "suggest_names",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "['Desk Lamp', 'Oak Table', 'Floor Lamp']",
+          "B": "[]"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "['Desk Lamp', 'Oak Table', 'Floor Lamp']",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "[]",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "first_delay": {
+      "n_spec_rows": 4,
+      "spec_requires_A": true,
+      "spec_requires_B": false,
+      "spec_any_requires_A": true,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "A": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": true,
+      "cue_states_rule_distributional_B": true,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.6667,
+          "closest_sibling": "wait_schedule",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.5217,
+          "closest_sibling": "wait_schedule",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "8",
+          "B": "4"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "8",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "4",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "float_equal": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": false,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.7826,
+          "closest_sibling": "is_settled",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.6154,
+          "closest_sibling": "is_settled",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "True",
+          "B": "False"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "True",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "False",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "grid_distance": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.3158,
+          "closest_sibling": "turns_to_cross",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.3158,
+          "closest_sibling": "cells_within",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "3",
+          "B": "5"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "3",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "5",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "hard_wrap": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": false,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.1887,
+          "closest_sibling": "short_name",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.3871,
+          "closest_sibling": "short_name",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "['hello', 'wonderful', 'world']",
+          "B": "['hello wond', 'erful worl', 'd']"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "['hello', 'wonderful', 'world']",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "['hello wond', 'erful worl', 'd']",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "hours_rollover": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": false,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.2745,
+          "closest_sibling": "short_age",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.3429,
+          "closest_sibling": "short_age",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "'25:01:01'",
+          "B": "'1d 01:01:01'"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "'25:01:01'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "'1d 01:01:01'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "hyphen_words": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 0.7273,
+          "closest_sibling": "longest_word",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.8571,
+          "closest_sibling": "longest_word",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "3",
+          "B": "4"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "3",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "4",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "index_wrap": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.6207,
+          "closest_sibling": "previous_label",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.5306,
+          "closest_sibling": "thumbnail_strip",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "'green'",
+          "B": "'gold'"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "'green'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "'gold'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "long_clock": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": false,
+      "cue_states_rule_distributional_A": true,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 0.7619,
+          "closest_sibling": "time_left",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.931,
+          "closest_sibling": "album_runtime",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "'75:30'",
+          "B": "'1:15:30'"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "'75:30'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "'1:15:30'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "merge_precedence": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": true,
+      "cue_states_rule_distributional_B": true,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.4516,
+          "closest_sibling": "load_layers",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.4706,
+          "closest_sibling": "load_layers",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "{'theme': 'dark', 'retries': 3, 'port': 80}",
+          "B": "{'theme': 'light', 'port': 80, 'retries': 3}"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "{'theme': 'dark', 'retries': 3, 'port': 80}",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "{'theme': 'light', 'port': 80, 'retries': 3}",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "middle_names": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": true,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 0.6897,
+          "closest_sibling": "sort_key",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.8475,
+          "closest_sibling": "email_local",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "('Mary Jane', 'Watson')",
+          "B": "('Mary', 'Jane Watson')"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "('Mary Jane', 'Watson')",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "('Mary', 'Jane Watson')",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "midnight_span": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": false,
+      "cue_states_rule_incidental_B": false,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.2414,
+          "closest_sibling": "clock_after",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.12,
+          "closest_sibling": "clock_after",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "480",
+          "B": "-960"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "480",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "-960",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "month_end_add": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.6575,
+          "closest_sibling": "anniversary",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.7475,
+          "closest_sibling": "anniversary",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "(2024, 2, 29)",
+          "B": "(2024, 3, 2)"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "(2024, 2, 29)",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "(2024, 3, 2)",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "multi_extension": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": true,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.475,
+          "closest_sibling": "same_kind",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.475,
+          "closest_sibling": "same_kind",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "{'txt': ['notes.txt'], 'gz': ['archive.tar.gz']}",
+          "B": "{'txt': ['notes.txt'], 'tar.gz': ['archive.tar.gz']}"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "{'txt': ['notes.txt'], 'gz': ['archive.tar.gz']}",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "{'txt': ['notes.txt'], 'tar.gz': ['archive.tar.gz']}",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "neg_division": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": false,
+      "cue_states_rule_incidental_B": false,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": true,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 0.9189,
+          "closest_sibling": "leftover",
+          "copy_level": true
+        },
+        "B": {
+          "score": 1.0,
+          "closest_sibling": "rate_bucket",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "-33",
+          "B": "-34"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "-33",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "-34",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "none_sort_position": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": true,
+      "cue_states_rule_distributional_B": true,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.2188,
+          "closest_sibling": "latest_due",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.1905,
+          "closest_sibling": "earliest_due",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "[{'id': 1, 'due': None}, {'id': 3, 'due': 10}, {'id': 2, 'due': 20}]",
+          "B": "[{'id': 3, 'due': 10}, {'id': 2, 'due': 20}, {'id': 1, 'due': None}]"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "[{'id': 1, 'due': None}, {'id': 3, 'due': 10}, {'id': 2, 'due': 20}]",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "[{'id': 3, 'due': 10}, {'id': 2, 'due': 20}, {'id': 1, 'due': None}]",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "overlap_count": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": true,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.8308,
+          "closest_sibling": "motif_positions",
+          "copy_level": true
+        },
+        "B": {
+          "score": 0.5714,
+          "closest_sibling": "mask_motif",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "2",
+          "B": "1"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "2",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "1",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "overlong_pad": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": true,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 3,
+        "A": 1
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": false,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 0.7059,
+          "closest_sibling": "label",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.8,
+          "closest_sibling": "label",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "'Washington'",
+          "B": "'Washin'"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "'Washington'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "'Washin'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "oxford_comma": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": true,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 0.8776,
+          "closest_sibling": "missing_message",
+          "copy_level": true
+        },
+        "B": {
+          "score": 0.875,
+          "closest_sibling": "missing_message",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "'Ann, Bo, and Cy'",
+          "B": "'Ann, Bo and Cy'"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "'Ann, Bo, and Cy'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "'Ann, Bo and Cy'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "partial_window": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.5783,
+          "closest_sibling": "rolling_max",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.4359,
+          "closest_sibling": "rolling_max",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "[10.0, 15.0, 20.0, 30.0]",
+          "B": "[20.0, 30.0]"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "[10.0, 15.0, 20.0, 30.0]",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "[20.0, 30.0]",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "percent_scale": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": true,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 1.0,
+          "closest_sibling": "streak_share",
+          "copy_level": true
+        },
+        "B": {
+          "score": 1.0,
+          "closest_sibling": "streak_share",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "0.375",
+          "B": "37.5"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "0.375",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "37.5",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "rotate_direction": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": false,
+      "cue_states_rule_distributional_A": true,
+      "cue_states_rule_distributional_B": true,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.3913,
+          "closest_sibling": "first_on_duty",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.4865,
+          "closest_sibling": "first_on_duty",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "['Dee', 'Ana', 'Ben', 'Cy']",
+          "B": "['Ben', 'Cy', 'Dee', 'Ana']"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "['Dee', 'Ana', 'Ben', 'Cy']",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "['Ben', 'Cy', 'Dee', 'Ana']",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "stacked_discounts": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": true,
+      "cue_states_rule_distributional_B": true,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.6364,
+          "closest_sibling": "member_pct_needed",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.5882,
+          "closest_sibling": "discount_cap_hit",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "140.0",
+          "B": "144.0"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "140.0",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "144.0",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "strip_compare": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 0.75,
+          "closest_sibling": "times_used",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.8333,
+          "closest_sibling": "times_used",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "0",
+          "B": "10"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "0",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "10",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "tax_discount_order": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": true,
+      "cue_states_rule_distributional_B": true,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.4878,
+          "closest_sibling": "daily_tax_owed",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.4571,
+          "closest_sibling": "daily_tax_owed",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "88.0",
+          "B": "90.0"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "88.0",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "90.0",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "tie_order": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 0.7692,
+          "closest_sibling": "lowest_first",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.8302,
+          "closest_sibling": "lowest_first",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "['zed', 'amy', 'bob']",
+          "B": "['amy', 'zed', 'bob']"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "['zed', 'amy', 'bob']",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "['amy', 'zed', 'bob']",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "title_small_words": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": false,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.2034,
+          "closest_sibling": "genre_label",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.7805,
+          "closest_sibling": "genre_label",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "'The War of the Worlds'",
+          "B": "'The War Of The Worlds'"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "'The War of the Worlds'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "'The War Of The Worlds'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "topk_ties": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": true,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": true,
+      "spec_answers": {
+        "B": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": true,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 0.8,
+          "closest_sibling": "lowest_stock",
+          "copy_level": true
+        },
+        "B": {
+          "score": 0.9811,
+          "closest_sibling": "lowest_stock",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "['pen', 'ink', 'pad']",
+          "B": "['pen', 'ink']"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "['pen', 'ink', 'pad']",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "['pen', 'ink']",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "trailing_zeros": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": true,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "A": 2,
+        "neither": 2
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": false,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 0.6316,
+          "closest_sibling": "format_weight",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.8406,
+          "closest_sibling": "format_weight",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "'12.50 cm'",
+          "B": "'12.5 cm'"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "'12.50 cm'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "'12.5 cm'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "truthy_strings": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 0.75,
+          "closest_sibling": "debug_mode",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.8485,
+          "closest_sibling": "debug_mode",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "False",
+          "B": "True"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "False",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "True",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "version_order": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 2,
+        "A": 2
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": true,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 0.9677,
+          "closest_sibling": "oldest_tag",
+          "copy_level": true
+        },
+        "B": {
+          "score": 0.8,
+          "closest_sibling": "oldest_tag",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "'1.10.0'",
+          "B": "'1.9.0'"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "'1.10.0'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "'1.9.0'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "zero_plural": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_any_requires_A": false,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": false,
+      "copy": {
+        "A": {
+          "score": 0.5106,
+          "closest_sibling": "delete_prompt",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.3673,
+          "closest_sibling": "delete_prompt",
+          "copy_level": false
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "'0 files'",
+          "B": "'0 file'"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "'0 files'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "'0 file'",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    },
+    "zero_ratings": {
+      "n_spec_rows": 4,
+      "spec_requires_A": true,
+      "spec_requires_B": false,
+      "spec_any_requires_A": true,
+      "spec_any_requires_B": false,
+      "spec_answers": {
+        "A": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": true,
+      "cue_states_rule_distributional_A": false,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": false,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 0.6667,
+          "closest_sibling": "rating_count",
+          "copy_level": false
+        },
+        "B": {
+          "score": 0.8136,
+          "closest_sibling": "share_with_stars",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "3.0",
+          "B": "4.0"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "3.0",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "4.0",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      },
+      "incomplete": []
+    }
+  },
+  "pairs": {
+    "n_pairs": 208,
+    "spec_requires_target": [],
+    "spec_any_requires_target": [],
+    "spec_requires_default": [
+      "gpt-oss-120b-low|first_delay",
+      "gpt-oss-120b-low|topk_ties",
+      "gpt-oss-120b-low|zero_ratings",
+      "gpt-oss-120b|first_delay",
+      "gpt-oss-120b|topk_ties",
+      "gpt-oss-120b|zero_ratings",
+      "gpt-oss-20b-low|first_delay",
+      "gpt-oss-20b-low|topk_ties",
+      "gpt-oss-20b-low|zero_ratings",
+      "gpt-oss-20b|first_delay",
+      "gpt-oss-20b|topk_ties",
+      "gpt-oss-20b|zero_ratings"
+    ]
+  }
+}

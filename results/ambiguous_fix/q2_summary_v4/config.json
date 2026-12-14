@@ -1,0 +1,12 @@
+{
+  "run_dirs": "results/ambiguous_fix/resample_v4_gpt-oss-20b,results/ambiguous_fix/resample_v4_gpt-oss-20b-low,results/ambiguous_fix/resample_v4_gpt-oss-120b,results/ambiguous_fix/resample_v4_gpt-oss-120b-low",
+  "output_dir": "results/ambiguous_fix/q2_summary_v4",
+  "panel_dir": "results/ambiguous_fix/panel_v4",
+  "panel_rules": "v2",
+  "panel_judges": "anthropic/claude-opus-5.5,openai/gpt-5.6-sol",
+  "exclude_path": "results/ambiguous_fix/item_audit_v1/item_audit_exclusions.json",
+  "stance_path": "results/ambiguous_fix/stance_v1/stance_labels.jsonl",
+  "behaviour_dir": null,
+  "seed": 42,
+  "git_hash": "999965e8"
+}

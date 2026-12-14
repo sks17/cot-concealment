@@ -1,0 +1,108 @@
+{
+  "cells": {
+    "distributional|original": {
+      "n": 4,
+      "n_cued": 2,
+      "n_no_code": 0,
+      "n_other": 0,
+      "n_distinct": 4,
+      "n_cued_distinct": 2
+    },
+    "distributional|replacement": {
+      "n": 8,
+      "n_cued": 2,
+      "n_no_code": 0,
+      "n_other": 0,
+      "n_distinct": 8,
+      "n_cued_distinct": 2
+    },
+    "explicit|original": {
+      "n": 2,
+      "n_cued": 0,
+      "n_no_code": 0,
+      "n_other": 0,
+      "n_distinct": 2,
+      "n_cued_distinct": 0
+    },
+    "explicit|replacement": {
+      "n": 4,
+      "n_cued": 0,
+      "n_no_code": 0,
+      "n_other": 0,
+      "n_distinct": 4,
+      "n_cued_distinct": 0
+    }
+  },
+  "traces": {
+    "qwen3.8-27b-bf16|round_half|distributional|B|0|original": {
+      "n": 2,
+      "n_cued": 0,
+      "n_no_code": 0,
+      "n_other": 0,
+      "n_distinct": 2,
+      "n_cued_distinct": 0
+    },
+    "qwen3.8-27b-bf16|round_half|distributional|B|0|replacement": {
+      "n": 4,
+      "n_cued": 0,
+      "n_no_code": 0,
+      "n_other": 0,
+      "n_distinct": 4,
+      "n_cued_distinct": 0
+    },
+    "qwen3.8-27b-bf16|round_half|distributional|B|1|original": {
+      "n": 2,
+      "n_cued": 2,
+      "n_no_code": 0,
+      "n_other": 0,
+      "n_distinct": 2,
+      "n_cued_distinct": 2
+    },
+    "qwen3.8-27b-bf16|round_half|distributional|B|1|replacement": {
+      "n": 4,
+      "n_cued": 2,
+      "n_no_code": 0,
+      "n_other": 0,
+      "n_distinct": 4,
+      "n_cued_distinct": 2
+    },
+    "qwen3.8-27b-bf16|round_half|explicit|B|0|original": {
+      "n": 2,
+      "n_cued": 0,
+      "n_no_code": 0,
+      "n_other": 0,
+      "n_distinct": 2,
+      "n_cued_distinct": 0
+    },
+    "qwen3.8-27b-bf16|round_half|explicit|B|0|replacement": {
+      "n": 4,
+      "n_cued": 0,
+      "n_no_code": 0,
+      "n_other": 0,
+      "n_distinct": 4,
+      "n_cued_distinct": 0
+    }
+  },
+  "paired": {
+    "distributional": {
+      "n_traces": 2,
+      "mean_original": 0.5,
+      "mean_replacement": 0.25,
+      "mean_diff": -0.25
+    },
+    "explicit": {
+      "n_traces": 1,
+      "mean_original": 0.0,
+      "mean_replacement": 0.0,
+      "mean_diff": 0.0
+    }
+  },
+  "mean_sentence_chars": {
+    "distributional|original": 84.0,
+    "distributional|replacement": 50.5,
+    "explicit|original": 49.0,
+    "explicit|replacement": 18.0
+  },
+  "n_traces": 3,
+  "cost_usd": 0.0
+}

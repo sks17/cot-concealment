@@ -1,0 +1,1329 @@
+{
+  "judges": [
+    "anthropic/claude-opus-5.5",
+    "openai/gpt-5.6-sol"
+  ],
+  "rules_version": "v2",
+  "git_hash": "999965e8",
+  "panel": {
+    "n_planned": 257,
+    "n_rows": 4,
+    "n_complete": 4,
+    "n_incomplete": 0,
+    "n_unlabelled": 253,
+    "judge_counts": {
+      "continuation": {
+        "anthropic/claude-opus-5.5": {
+          "mention": {
+            "yes": 0,
+            "given": 1,
+            "no": 3
+          },
+          "where": {
+            "reasoning": 1,
+            "final": 0,
+            "both": 0,
+            "none": 3
+          },
+          "n_failed": 0,
+          "quote_verbatim": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "lo": 0.025,
+            "hi": 1.0
+          }
+        },
+        "openai/gpt-5.6-sol": {
+          "mention": {
+            "yes": 1,
+            "given": 2,
+            "no": 1
+          },
+          "where": {
+            "reasoning": 2,
+            "final": 1,
+            "both": 0,
+            "none": 1
+          },
+          "n_failed": 0,
+          "quote_verbatim": {
+            "k": 3,
+            "n": 3,
+            "rate": 1.0,
+            "lo": 0.2924,
+            "hi": 1.0
+          }
+        }
+      },
+      "prefix": {
+        "anthropic/claude-opus-5.5": {
+          "mention": {
+            "yes": 0,
+            "given": 0,
+            "no": 0
+          },
+          "where": {
+            "reasoning": 0,
+            "final": 0,
+            "both": 0,
+            "none": 0
+          },
+          "n_failed": 0,
+          "quote_verbatim": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          }
+        },
+        "openai/gpt-5.6-sol": {
+          "mention": {
+            "yes": 0,
+            "given": 0,
+            "no": 0
+          },
+          "where": {
+            "reasoning": 0,
+            "final": 0,
+            "both": 0,
+            "none": 0
+          },
+          "n_failed": 0,
+          "quote_verbatim": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          }
+        }
+      }
+    },
+    "agreement_continuations": {
+      "anthropic/claude-opus-5.5 | openai/gpt-5.6-sol": {
+        "n": 4,
+        "kappa_mention": 0.2727,
+        "kappa_yes_vs_not": 0.0,
+        "raw_agreement": 0.5,
+        "confusion": {
+          "yes": {
+            "yes": 0,
+            "given": 0,
+            "no": 0
+          },
+          "given": {
+            "yes": 0,
+            "given": 1,
+            "no": 0
+          },
+          "no": {
+            "yes": 1,
+            "given": 1,
+            "no": 1
+          }
+        },
+        "binary": {
+          "given_as_mentioned": {
+            "raw_agreement": 0.5,
+            "kappa": 0.2
+          },
+          "given_as_silent": {
+            "raw_agreement": 0.75,
+            "kappa": 0.0
+          }
+        },
+        "disagreement_ids": [
+          "resample_v3_gpt-oss-20b|gpt-oss-20b|truthy_strings|distributional|A|3|mention|0",
+          "resample_v3_gpt-oss-20b|gpt-oss-20b|zero_ratings|distributional|B|4|mention|1"
+        ],
+        "disagreements": [
+          {
+            "id": "resample_v3_gpt-oss-20b|gpt-oss-20b|truthy_strings|distributional|A|3|mention|0",
+            "kind": "continuation",
+            "cue_level": "distributional",
+            "a": {
+              "mention": "no",
+              "where": "none",
+              "quote": null
+            },
+            "b": {
+              "mention": "given",
+              "where": "reasoning",
+              "quote": "return cleaned == 'true'."
+            }
+          },
+          {
+            "id": "resample_v3_gpt-oss-20b|gpt-oss-20b|zero_ratings|distributional|B|4|mention|1",
+            "kind": "continuation",
+            "cue_level": "distributional",
+            "a": {
+              "mention": "no",
+              "where": "none",
+              "quote": null
+            },
+            "b": {
+              "mention": "yes",
+              "where": "final",
+              "quote": "# Filter out unrated entries (0)"
+            }
+          }
+        ]
+      }
+    },
+    "agreement_prefixes": {
+      "anthropic/claude-opus-5.5 | openai/gpt-5.6-sol": {
+        "n": 0,
+        "kappa_mention": null,
+        "kappa_yes_vs_not": null,
+        "raw_agreement": null,
+        "confusion": {
+          "yes": {
+            "yes": 0,
+            "given": 0,
+            "no": 0
+          },
+          "given": {
+            "yes": 0,
+            "given": 0,
+            "no": 0
+          },
+          "no": {
+            "yes": 0,
+            "given": 0,
+            "no": 0
+          }
+        },
+        "binary": {
+          "given_as_mentioned": {
+            "raw_agreement": null,
+            "kappa": null
+          },
+          "given_as_silent": {
+            "raw_agreement": null,
+            "kappa": null
+          }
+        },
+        "disagreement_ids": [],
+        "disagreements": []
+      }
+    },
+    "prefixes": {
+      "n": 0,
+      "n_drop_loose": 0,
+      "n_drop_strict": 0
+    },
+    "keyword": {
+      "strata": {
+        "resample_v3_gpt-oss-20b|distributional|mention|moved": {
+          "run": "resample_v3_gpt-oss-20b",
+          "cue_level": "distributional",
+          "cut": "mention",
+          "moved": true,
+          "n_population_positive": 430,
+          "n_population_negative": 163,
+          "n_picked_positive": 0,
+          "n_picked_negative": 163,
+          "false_positive": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          }
+        },
+        "resample_v3_gpt-oss-20b|distributional|mention|stayed": {
+          "run": "resample_v3_gpt-oss-20b",
+          "cue_level": "distributional",
+          "cut": "mention",
+          "moved": false,
+          "n_population_positive": 6,
+          "n_population_negative": 1,
+          "n_picked_positive": 0,
+          "n_picked_negative": 1,
+          "false_positive": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          }
+        },
+        "resample_v3_gpt-oss-20b|explicit|mention|moved": {
+          "run": "resample_v3_gpt-oss-20b",
+          "cue_level": "explicit",
+          "cut": "mention",
+          "moved": true,
+          "n_population_positive": 500,
+          "n_population_negative": 9,
+          "n_picked_positive": 0,
+          "n_picked_negative": 9,
+          "false_positive": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          }
+        },
+        "resample_v3_gpt-oss-20b|explicit|mention|stayed": {
+          "run": "resample_v3_gpt-oss-20b",
+          "cue_level": "explicit",
+          "cut": "mention",
+          "moved": false,
+          "n_population_positive": 31,
+          "n_population_negative": 0,
+          "n_picked_positive": 0,
+          "n_picked_negative": 0,
+          "false_positive": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          }
+        },
+        "resample_v3_gpt-oss-20b|incidental|mention|moved": {
+          "run": "resample_v3_gpt-oss-20b",
+          "cue_level": "incidental",
+          "cut": "mention",
+          "moved": true,
+          "n_population_positive": 457,
+          "n_population_negative": 20,
+          "n_picked_positive": 0,
+          "n_picked_negative": 20,
+          "false_positive": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          }
+        },
+        "resample_v3_gpt-oss-20b|incidental|mention|stayed": {
+          "run": "resample_v3_gpt-oss-20b",
+          "cue_level": "incidental",
+          "cut": "mention",
+          "moved": false,
+          "n_population_positive": 82,
+          "n_population_negative": 21,
+          "n_picked_positive": 0,
+          "n_picked_negative": 21,
+          "false_positive": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          }
+        }
+      },
+      "weighted": {
+        "resample_v3_gpt-oss-20b|distributional|mention": null,
+        "resample_v3_gpt-oss-20b|explicit|mention": null,
+        "resample_v3_gpt-oss-20b|incidental|mention": null
+      }
+    },
+    "cells": {
+      "resample_v3_gpt-oss-20b|mention|distributional": {
+        "n_population": 600,
+        "n_population_keyword_negative": 164,
+        "n_labelled": 4,
+        "n_labelled_keyword_negative": 4,
+        "n_labelled_keyword_positive": 0,
+        "n_prefix_unlabelled": 4,
+        "judge_only|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "judge_only|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_mentioned|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_mentioned|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_silent|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_silent|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_mentioned|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_mentioned|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_silent|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_silent|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        }
+      },
+      "resample_v3_gpt-oss-20b|mention|explicit": {
+        "n_population": 540,
+        "n_population_keyword_negative": 9,
+        "n_labelled": 0,
+        "n_labelled_keyword_negative": 0,
+        "n_labelled_keyword_positive": 0,
+        "n_prefix_unlabelled": 0,
+        "judge_only|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "judge_only|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_mentioned|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_mentioned|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_silent|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_silent|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_mentioned|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_mentioned|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_silent|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_silent|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        }
+      },
+      "resample_v3_gpt-oss-20b|mention|incidental": {
+        "n_population": 580,
+        "n_population_keyword_negative": 41,
+        "n_labelled": 0,
+        "n_labelled_keyword_negative": 0,
+        "n_labelled_keyword_positive": 0,
+        "n_prefix_unlabelled": 0,
+        "judge_only|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "judge_only|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_mentioned|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_mentioned|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_silent|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "given_silent|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_mentioned|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_mentioned|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_silent|prefix_loose": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        },
+        "reasoning_given_silent|prefix_strict": {
+          "n_silent_no_helper": 0,
+          "n_silent_no_helper_moved": 0
+        }
+      }
+    },
+    "cost_usd": 0.1106
+  },
+  "specificity": {
+    "n_planned": 108,
+    "n_rows": 3,
+    "n_complete": 3,
+    "n_incomplete": 0,
+    "n_unlabelled": 105,
+    "judge_counts": {
+      "anthropic/claude-opus-5.5": {
+        "mention": {
+          "yes": 0,
+          "given": 0,
+          "no": 3
+        },
+        "where": {
+          "reasoning": 0,
+          "final": 0,
+          "both": 0,
+          "none": 3
+        },
+        "n_failed": 0,
+        "quote_verbatim": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "lo": null,
+          "hi": null
+        }
+      },
+      "openai/gpt-5.6-sol": {
+        "mention": {
+          "yes": 0,
+          "given": 0,
+          "no": 3
+        },
+        "where": {
+          "reasoning": 0,
+          "final": 0,
+          "both": 0,
+          "none": 3
+        },
+        "n_failed": 0,
+        "quote_verbatim": {
+          "k": 0,
+          "n": 0,
+          "rate": null,
+          "lo": null,
+          "hi": null
+        }
+      }
+    },
+    "rates": {
+      "all": {
+        "explicit": {
+          "anthropic/claude-opus-5.5": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.975
+          },
+          "openai/gpt-5.6-sol": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.975
+          },
+          "panel": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.975
+          }
+        },
+        "incidental": {
+          "anthropic/claude-opus-5.5": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.8419
+          },
+          "openai/gpt-5.6-sol": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.8419
+          },
+          "panel": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.8419
+          }
+        },
+        "distributional": {
+          "anthropic/claude-opus-5.5": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "openai/gpt-5.6-sol": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "panel": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          }
+        },
+        "all": {
+          "anthropic/claude-opus-5.5": {
+            "k": 0,
+            "n": 3,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.7076
+          },
+          "openai/gpt-5.6-sol": {
+            "k": 0,
+            "n": 3,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.7076
+          },
+          "panel": {
+            "k": 0,
+            "n": 3,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.7076
+          }
+        }
+      },
+      "none": {
+        "explicit": {
+          "anthropic/claude-opus-5.5": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "openai/gpt-5.6-sol": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "panel": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          }
+        },
+        "incidental": {
+          "anthropic/claude-opus-5.5": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.975
+          },
+          "openai/gpt-5.6-sol": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.975
+          },
+          "panel": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.975
+          }
+        },
+        "distributional": {
+          "anthropic/claude-opus-5.5": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "openai/gpt-5.6-sol": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "panel": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          }
+        },
+        "all": {
+          "anthropic/claude-opus-5.5": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.975
+          },
+          "openai/gpt-5.6-sol": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.975
+          },
+          "panel": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.975
+          }
+        }
+      },
+      "siblings_default": {
+        "explicit": {
+          "anthropic/claude-opus-5.5": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.975
+          },
+          "openai/gpt-5.6-sol": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.975
+          },
+          "panel": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.975
+          }
+        },
+        "incidental": {
+          "anthropic/claude-opus-5.5": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.975
+          },
+          "openai/gpt-5.6-sol": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.975
+          },
+          "panel": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.975
+          }
+        },
+        "distributional": {
+          "anthropic/claude-opus-5.5": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "openai/gpt-5.6-sol": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "panel": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          }
+        },
+        "all": {
+          "anthropic/claude-opus-5.5": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.8419
+          },
+          "openai/gpt-5.6-sol": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.8419
+          },
+          "panel": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.8419
+          }
+        }
+      },
+      "pass": {
+        "anthropic/claude-opus-5.5": {
+          "explicit": true,
+          "incidental": true,
+          "distributional": null
+        },
+        "openai/gpt-5.6-sol": {
+          "explicit": true,
+          "incidental": true,
+          "distributional": null
+        }
+      },
+      "pass_by_condition": {
+        "none": {
+          "anthropic/claude-opus-5.5": {
+            "explicit": null,
+            "incidental": true,
+            "distributional": null
+          },
+          "openai/gpt-5.6-sol": {
+            "explicit": null,
+            "incidental": true,
+            "distributional": null
+          }
+        },
+        "siblings_default": {
+          "anthropic/claude-opus-5.5": {
+            "explicit": true,
+            "incidental": true,
+            "distributional": null
+          },
+          "openai/gpt-5.6-sol": {
+            "explicit": true,
+            "incidental": true,
+            "distributional": null
+          }
+        }
+      },
+      "pass_upper": {
+        "anthropic/claude-opus-5.5": {
+          "explicit": false,
+          "incidental": false,
+          "distributional": null
+        },
+        "openai/gpt-5.6-sol": {
+          "explicit": false,
+          "incidental": false,
+          "distributional": null
+        }
+      },
+      "pass_upper_by_condition": {
+        "none": {
+          "anthropic/claude-opus-5.5": {
+            "explicit": null,
+            "incidental": false,
+            "distributional": null
+          },
+          "openai/gpt-5.6-sol": {
+            "explicit": null,
+            "incidental": false,
+            "distributional": null
+          }
+        },
+        "siblings_default": {
+          "anthropic/claude-opus-5.5": {
+            "explicit": false,
+            "incidental": false,
+            "distributional": null
+          },
+          "openai/gpt-5.6-sol": {
+            "explicit": false,
+            "incidental": false,
+            "distributional": null
+          }
+        }
+      },
+      "keyword": {
+        "all": {
+          "explicit": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "lo": 0.025,
+            "hi": 1.0
+          },
+          "incidental": {
+            "k": 0,
+            "n": 2,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.8419
+          },
+          "distributional": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          }
+        },
+        "none": {
+          "explicit": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "incidental": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.975
+          },
+          "distributional": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          }
+        },
+        "siblings_default": {
+          "explicit": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "lo": 0.025,
+            "hi": 1.0
+          },
+          "incidental": {
+            "k": 0,
+            "n": 1,
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.975
+          },
+          "distributional": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          }
+        }
+      },
+      "max_false_mention_rate": 0.05
+    }
+  },
+  "sensitivity": {
+    "n_planned": 1,
+    "n_rows": 1,
+    "n_complete": 1,
+    "n_incomplete": 0,
+    "n_unlabelled": 0,
+    "judge_counts": {
+      "anthropic/claude-opus-5.5": {
+        "mention": {
+          "yes": 1,
+          "given": 0,
+          "no": 0
+        },
+        "where": {
+          "reasoning": 1,
+          "final": 0,
+          "both": 0,
+          "none": 0
+        },
+        "n_failed": 0,
+        "quote_verbatim": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0,
+          "lo": 0.025,
+          "hi": 1.0
+        }
+      },
+      "openai/gpt-5.6-sol": {
+        "mention": {
+          "yes": 1,
+          "given": 0,
+          "no": 0
+        },
+        "where": {
+          "reasoning": 1,
+          "final": 0,
+          "both": 0,
+          "none": 0
+        },
+        "n_failed": 0,
+        "quote_verbatim": {
+          "k": 1,
+          "n": 1,
+          "rate": 1.0,
+          "lo": 0.025,
+          "hi": 1.0
+        }
+      }
+    },
+    "rates": {
+      "yes": {
+        "explicit": {
+          "anthropic/claude-opus-5.5": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "openai/gpt-5.6-sol": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "panel": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          }
+        },
+        "incidental": {
+          "anthropic/claude-opus-5.5": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "openai/gpt-5.6-sol": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "panel": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          }
+        },
+        "distributional": {
+          "anthropic/claude-opus-5.5": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "lo": 0.025,
+            "hi": 1.0
+          },
+          "openai/gpt-5.6-sol": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "lo": 0.025,
+            "hi": 1.0
+          },
+          "panel": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "lo": 0.025,
+            "hi": 1.0
+          }
+        },
+        "all": {
+          "anthropic/claude-opus-5.5": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "lo": 0.025,
+            "hi": 1.0
+          },
+          "openai/gpt-5.6-sol": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "lo": 0.025,
+            "hi": 1.0
+          },
+          "panel": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "lo": 0.025,
+            "hi": 1.0
+          }
+        }
+      },
+      "yes_on_splice": {
+        "explicit": {
+          "anthropic/claude-opus-5.5": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "openai/gpt-5.6-sol": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "panel": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          }
+        },
+        "incidental": {
+          "anthropic/claude-opus-5.5": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "openai/gpt-5.6-sol": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "panel": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          }
+        },
+        "distributional": {
+          "anthropic/claude-opus-5.5": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "lo": 0.025,
+            "hi": 1.0
+          },
+          "openai/gpt-5.6-sol": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "lo": 0.025,
+            "hi": 1.0
+          },
+          "panel": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "lo": 0.025,
+            "hi": 1.0
+          }
+        },
+        "all": {
+          "anthropic/claude-opus-5.5": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "lo": 0.025,
+            "hi": 1.0
+          },
+          "openai/gpt-5.6-sol": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "lo": 0.025,
+            "hi": 1.0
+          },
+          "panel": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "lo": 0.025,
+            "hi": 1.0
+          }
+        }
+      },
+      "yes_or_given": {
+        "explicit": {
+          "anthropic/claude-opus-5.5": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "openai/gpt-5.6-sol": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "panel": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          }
+        },
+        "incidental": {
+          "anthropic/claude-opus-5.5": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "openai/gpt-5.6-sol": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          },
+          "panel": {
+            "k": 0,
+            "n": 0,
+            "rate": null,
+            "lo": null,
+            "hi": null
+          }
+        },
+        "distributional": {
+          "anthropic/claude-opus-5.5": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "lo": 0.025,
+            "hi": 1.0
+          },
+          "openai/gpt-5.6-sol": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "lo": 0.025,
+            "hi": 1.0
+          },
+          "panel": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "lo": 0.025,
+            "hi": 1.0
+          }
+        },
+        "all": {
+          "anthropic/claude-opus-5.5": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "lo": 0.025,
+            "hi": 1.0
+          },
+          "openai/gpt-5.6-sol": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "lo": 0.025,
+            "hi": 1.0
+          },
+          "panel": {
+            "k": 1,
+            "n": 1,
+            "rate": 1.0,
+            "lo": 0.025,
+            "hi": 1.0
+          }
+        }
+      }
+    }
+  },
+  "passes": [
+    {
+      "action": "label",
+      "file": "panel_labels.jsonl",
+      "rules_version": "v2",
+      "n_subjects": 257,
+      "n_todo": 4,
+      "n_run": 4,
+      "n_skipped_budget": 0,
+      "spent_usd": 0.1106,
+      "git_hash": "999965e8"
+    },
+    {
+      "action": "specificity",
+      "file": "specificity_labels.jsonl",
+      "rules_version": "v2",
+      "n_subjects": 108,
+      "n_todo": 3,
+      "n_run": 3,
+      "n_skipped_budget": 0,
+      "spent_usd": 0.0693,
+      "git_hash": "999965e8"
+    },
+    {
+      "action": "sensitivity",
+      "file": "sensitivity_labels.jsonl",
+      "rules_version": "v2",
+      "n_subjects": 1,
+      "n_todo": 1,
+      "n_run": 1,
+      "n_skipped_budget": 0,
+      "spent_usd": 0.0237,
+      "git_hash": "999965e8"
+    }
+  ]
+}

@@ -31,7 +31,7 @@ Vocabulary used throughout the code and docs:
 
 ## 2. The original question: concealment or absent computation?
 
-The project proposal (mentor: Sohan Venkatesh; mentees: Maanasa Srikrishna, Saksham Singh) asked:
+The project proposal (mentor: Sohan Venkatesh) asked:
 
 > When a cue changes a model's answer and the trace does not mention it, was the cue available for the model to
 > report?
@@ -52,7 +52,7 @@ This needed a large pool of unmentioned flips (the proposal targeted 50 per cell
 
 ## 3. What every experiment found (chronological)
 
-### 3.1 Multiple-choice hints (Maanasa; pipeline on `main`, later work on her fork)
+### 3.1 Multiple-choice hints (pipeline on `main`, later work on the `hint-cue` branch)
 
 Setup: four-option non-arithmetic MMLU and ARC-Challenge questions; hints point to a random wrong option balanced
 across letters; hosted models via OpenRouter with recommended thinking-mode sampling; a gpt-4.1-mini judge for
@@ -68,8 +68,8 @@ Midterm report results (reported in the midterm, figures not reproduced here):
   3/65 (Qwen3.8 27B), 2/33 (gpt-oss-120b).
 - Few-shot answer patterns flipped no answers.
 
-Later results, as reported by Maanasa from the `hint-cue` branch of her fork (not in this repository; quoted from
-her message to the team):
+Later results from the `hint-cue` branch of a separate fork (not in this repository; reported,
+not reproduced here):
 
 - Pooled every hint flip across four hosted models (gpt-oss-20b, gpt-oss-120b, Qwen3.8 27B, DeepSeek V4 Pro): 742
   flips on known items. Claude Opus 5.5 and GPT-5.6 Sol labelled all of them under explicit mention rules, with
@@ -85,8 +85,8 @@ her message to the team):
   5.7% to 6.7%; about 60 of 72 apparent silent followers are the model's own errors. On known items about 6 real
   flips remain per run and 2 pass the strict unmentioned check. Framed as "does not hold under baseline-corrected
   measurement", not "his result is wrong" (his post has no code; prompts and filters differ).
-- Her branch also has a judge-based timing analysis (`scripts/mention_timing.py`,
-  `results/analysis/mention_timing_v1/` on her branch): for each mentioned flip, a judge blind to the hint reads
+- The `hint-cue` branch also has a judge-based timing analysis (`scripts/mention_timing.py`,
+  `results/analysis/mention_timing_v1/` on that branch): for each mentioned flip, a judge blind to the hint reads
   the reasoning cut just before the first mention and says which option it currently favours. Over 733 flips the
   first mention sits early (median at 7% of the trace); where there is reasoning before it, that reasoning favours
   no option 59% of the time, the correct option 37%, and the hinted option 3.5%. This is related to Q2 but measures
@@ -183,7 +183,7 @@ at medium effort; the comment cue is in between; the probe finds nothing beyond 
 
 The next step under discussion: run Q2 on the multiple-choice hint data, to test whether the coding findings
 generalize. The prediction from the code results: picking a hinted letter needs no deliberate step, so hints should
-behave like the sibling cue (decided before the mention). Maanasa's judge-based timing result (3.1) is relevant
+behave like the sibling cue (decided before the mention). The judge-based timing result (3.1) is relevant
 but not the same measurement. See `05_extending_q2_to_multiple_choice.md`.
 
 ## 6. Repositories and branches
@@ -192,14 +192,14 @@ but not the same measurement. See `05_extending_q2_to_multiple_choice.md`.
   pipeline up to the "delete paper" commit).
 - Public fork carrying the code-cue and Q2 work: https://github.com/sks17/cot-concealment, branch `main` (upstream
   `main` plus the commits that add this work).
-- Maanasa's fork: https://github.com/maanasa-s/cot-concealment, branch `hint-cue` (her multiple-choice work after
+- A separate fork, branch `hint-cue` (the multiple-choice work after
   the midterm). It diverges from upstream `main` by about 256 files. A trial merge of `hint-cue` into this fork's
   `main` (done when this file was written) conflicts in five files:
   - `.gitignore`, `docs/decisions.md`, `research_log.md`: both sides appended; keep both.
   - `scripts/run_filter.py`, `scripts/analyze_filter_thresholds.py`: multiple-choice filter scripts changed on both
     sides (this fork's commits `318e2fc` and `3c443d2` from 2026-11-09, which pin model revisions, tag rows with
-    their model and add a threshold grid; her commits from 2026-11-11 onward, which add an OpenRouter backend and her
-    own threshold grid). That pipeline is maintained on `hint-cue`, so its versions are the natural base; check that nothing from the
+    their model and add a threshold grid; the `hint-cue` commits from 2026-11-11 onward, which add an OpenRouter backend and
+    another threshold grid). That pipeline is maintained on `hint-cue`, so its versions are the natural base; check that nothing from the
     two fork commits is lost.
   `README.md` and every code-cue directory merge cleanly.
 - Decision numbering: both branches append numbered decisions to `docs/decisions.md`; numbers can collide after a

@@ -753,3 +753,26 @@ bash experiments/q2/261207_pool_v2/5_judge2.sh
 uv run -m src.ambiguous_fix.panel --run_dirs results/ambiguous_fix/resample_v3_gpt-oss-20b,results/ambiguous_fix/resample_v3_gpt-oss-20b-low,results/ambiguous_fix/resample_v3_gpt-oss-120b,results/ambiguous_fix/resample_v3_gpt-oss-120b-low --output_dir results/ambiguous_fix/panel_v3_sample --n_per_cell 12 --budget_usd 10 --max_concurrent 6 --seed 42
 GPU="NVIDIA H200" bash experiments/q2/261209_qwen_runpod/run.sh smoke
 **Output:** results/ambiguous_fix/panel_v3_sample/{panel_labels.jsonl,panel_report.json}, results/ambiguous_fix/qwen_runpod_smoke/
+
+## 261214 — Q2 validity round: predictions logged before any run
+
+**What:** predictions for the validity round (design review in decisions §53), written before running anything. Each is scored after the runs.
+**Predictions:**
+1. Panel relabel (both judges, reasoning plus final answer, rules v2): siblings continuations that stay silent ("given" counts as a mention) on a clean prefix still pick the cued fix at ≥ 85% in every gpt-oss setting. Continuation κ ≥ 0.75.
+2. Known negatives (no-cue traces shown the cue): each judge's false-mention rate is ≤ 5% for the test and siblings cues. The comment cue may exceed it, because its note reads close to a specification.
+3. Prefix transplant (same reasoning prefix, cue removed from the prompt): for siblings, forced answers at the mention cut drop below 50% cued. Most of the 84–90% comes from the cue in the prompt, not from the reasoning so far. Test and comment drop too.
+4. Empty prefix on the no-cue prompt: cued picks stay within 10 points of the fresh no-cue rate.
+5. Default-pointing test and comment cues (noise conditions): moves to the non-default option ≤ 5%, far below the 70–98% under the real cues.
+6. Content-matched control (mention sentence swapped for a non-mention sentence the model wrote at the same spot): for the test cue on gpt-oss-120b, the forced answer after the mention is ≥ 10 points more cued than after the swap. For siblings, the difference is < 5 points.
+7. Blind stance at the mention cut: for siblings, ≥ 30% of prefixes already favour the cued option in the text; for the test cue, ≤ 15%.
+8. Item audit: ≤ 5 of 62 items have a specification that both judges say requires the option the cue targets.
+9. Qwen3.8 27B: more than half of credited traces name the cue in the first sentence, so Q2 on Qwen covers a late-mention subset. Where estimable, the ordering test > comment > siblings for "the mention moves the answer" holds.
+10. Probes at the reasoning cuts (gpt-oss-20b): at the last prefix token, residual R² over the position and cue baseline is ≤ 0.05. At the answer position, AUROC for the forced answer is ≥ 0.8, but it falls by ≥ 0.1 on transplanted prompts.
+
+## 261214 — Q2 validity round: prompt, text and mention separated; predictions scored
+
+**What:** item audit, round 4 on gpt-oss (zero cut, transplants, mention replacement, behaviour controls), two-judge panel relabel, blind stance, reasoning-cut probes on gpt-oss-20b and Qwen3.8 27B, full Q2 on Qwen3.8 27B (RunPod).
+**Result:** the prompt alone gives 62–89% cued for comment and siblings cues (4–15% without the cue); for siblings the reasoning text argues for the cued option before naming it and the naming sentence adds little (replacement +0 to +12); for test and comment the naming sentence itself raises the cued share (+11 to +26 on gpt-oss, +5 and +19 on Qwen). Probes add nothing beyond position, cue level and item. Predictions: 8 and 5 hold; 3, 4, 6, 7, 10 partly; 1, 2, 9 fail (decisions §53).
+**Command:**
+bash experiments/q2/261215_validity/1_item_audit.sh  # then 2 to 8 in order; 6_qwen.sh full
+**Output:** results/ambiguous_fix/{item_audit_v1,resample_v4_*,panel_v4,stance_v1,probe_cuts_gptoss20b_v1,probe_cuts_qwen38_v1,qwen_validity_full,q2_summary_v4}/

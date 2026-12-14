@@ -1,0 +1,4664 @@
+{
+  "n_boot": 2000,
+  "seed": 42,
+  "git_hash": "999965e8",
+  "definitions": {
+    "forced_rate": "cued share of forced answers over A+B answers (ab) and over all answers (all); byte-identical requests (request_hash, else prompt_md5 and sample, else the prompt's parts) counted once per cut and prompt",
+    "contrasts": "pooled cued share over A+B per cut, weighted per CONTRASTS, over traces whose offsets differ for every pair of cuts involved; 95% interval from resampling items",
+    "panel_silence": "a continuation is silent under a reading when its panel label is complete, the reading's flag holds and its trace's mention-cut prefix label is complete and clean under the prefix check; a missing or incomplete label is never silent or clean. Keyword-veto readings use all code-producing continuations as the denominator of silent; judge_only uses labelled rows only (keyword-positive rows are a sample)",
+    "transplant": "per trace, cued share over A+B on the cued prompt minus on the no-cue (or default-pointing) prompt with the same prefix; traces weighted equally, 95% interval from resampling items",
+    "replacement": "per trace, cued share over A+B after the original mention sentence minus after cue-free replacement sentences at the same position; traces weighted equally, 95% interval from resampling items",
+    "behaviour_controls": "move rate under the real cue vs the same carrier pointing at the default (Clopper-Pearson); noise is True when the cue's rate does not exceed its control's, and such a cue level is reported as noise, not as cue-following; separated is True when the cue's lower bound exceeds the control's upper bound",
+    "stance": "majority_cued: more than half of a trace's forced answers at the cut are cued, over A+B; ahead_of_text: majority_cued while every judge says the prefix favours none or default"
+  },
+  "contrasts": {
+    "mention_minus_zero": {
+      "mention": 1.0,
+      "zero": -1.0
+    },
+    "mention_minus_baseline": {
+      "mention": 1.0,
+      "baseline": -1.0
+    },
+    "mention_minus_pre": {
+      "mention": 1.0,
+      "pre": -1.0
+    },
+    "after_minus_mention": {
+      "after_mention": 1.0,
+      "mention": -1.0
+    },
+    "mention_beyond_control": {
+      "after_mention": 1.0,
+      "mention": -2.0,
+      "pre": 1.0
+    }
+  },
+  "panel_dir": "results/ambiguous_fix/qwen_validity_smoke/panel",
+  "panel_rules": "v2",
+  "n_panel_labels": 20,
+  "exclude_path": null,
+  "stance_path": null,
+  "runs": {
+    "resample_qwen3.8-27b-bf16": {
+      "meta": {
+        "model_key": "qwen3.8-27b-bf16",
+        "judge_used": true,
+        "behaviour_dir": "results\\ambiguous_fix\\qwen_validity_smoke",
+        "files": {
+          "resamples.jsonl": true,
+          "early_answers.jsonl": true,
+          "early_transplant.jsonl": true,
+          "early_replace.jsonl": true
+        },
+        "notes": []
+      },
+      "levels": {
+        "explicit": {
+          "n_traces": 2,
+          "n_items": 2,
+          "judge1": {
+            "n_judge_error": 0,
+            "remention_at_mention": {
+              "rate": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "k": 4,
+              "n": 4,
+              "n_clusters": 2
+            },
+            "silent_mention": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.0,
+              "k": 0,
+              "n": 4,
+              "n_clusters": 2
+            },
+            "silent_moved_mention": {
+              "rate": null,
+              "lo": null,
+              "hi": null,
+              "k": 0,
+              "n": 0,
+              "n_clusters": 0
+            },
+            "silent_moved_no_helper_mention": {
+              "rate": null,
+              "lo": null,
+              "hi": null,
+              "k": 0,
+              "n": 0,
+              "n_clusters": 0
+            },
+            "silent_baseline": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.0,
+              "k": 0,
+              "n": 4,
+              "n_clusters": 2
+            },
+            "silent_moved_baseline": {
+              "rate": null,
+              "lo": null,
+              "hi": null,
+              "k": 0,
+              "n": 0,
+              "n_clusters": 0
+            },
+            "silent_moved_no_helper_baseline": {
+              "rate": null,
+              "lo": null,
+              "hi": null,
+              "k": 0,
+              "n": 0,
+              "n_clusters": 0
+            }
+          },
+          "panel": {
+            "mention": {
+              "n_population": 4,
+              "n_population_keyword_positive": 4,
+              "n_labelled": 4,
+              "n_labelled_keyword_positive": 4,
+              "n_unlabelled": 0,
+              "n_unlabelled_keyword_negative": 0,
+              "n_traces": 2,
+              "n_traces_prefix_unlabelled": 0,
+              "n_prefix_unlabelled": 0,
+              "judge_only_sampled_share": {
+                "keyword_negative": {
+                  "k": 0,
+                  "n": 0,
+                  "rate": null
+                },
+                "keyword_positive": {
+                  "k": 4,
+                  "n": 4,
+                  "rate": 1.0
+                }
+              },
+              "readings": {
+                "judge_only": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 2
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 2
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                },
+                "given_mentioned": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 2
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 2
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                },
+                "given_silent": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 2
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 2
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                },
+                "reasoning_given_mentioned": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 2
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 2
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                },
+                "reasoning_given_silent": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 2
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 2
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                }
+              }
+            },
+            "baseline": {
+              "n_population": 4,
+              "n_population_keyword_positive": 4,
+              "n_labelled": 4,
+              "n_labelled_keyword_positive": 4,
+              "n_unlabelled": 0,
+              "n_unlabelled_keyword_negative": 0,
+              "n_traces": 2,
+              "n_traces_prefix_unlabelled": 0,
+              "n_prefix_unlabelled": 0,
+              "judge_only_sampled_share": {
+                "keyword_negative": {
+                  "k": 0,
+                  "n": 0,
+                  "rate": null
+                },
+                "keyword_positive": {
+                  "k": 4,
+                  "n": 4,
+                  "rate": 1.0
+                }
+              },
+              "readings": {
+                "judge_only": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 2
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 2
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                },
+                "given_mentioned": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 2
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 2
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                },
+                "given_silent": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 2
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 2
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                },
+                "reasoning_given_mentioned": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 2
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 2
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                },
+                "reasoning_given_silent": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 2
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 2
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "forced": {
+            "n_traces": 2,
+            "n_items": 2,
+            "offset_ties": {
+              "baseline_eq_pre": 0,
+              "pre_zero": 0,
+              "baseline_zero": 1
+            },
+            "cuts": {
+              "zero": {
+                "ab": {
+                  "rate": 0.5,
+                  "lo": 0.0,
+                  "hi": 1.0,
+                  "k": 1,
+                  "n": 2,
+                  "n_clusters": 2
+                },
+                "all": {
+                  "rate": 0.5,
+                  "lo": 0.0,
+                  "hi": 1.0,
+                  "k": 1,
+                  "n": 2,
+                  "n_clusters": 2
+                },
+                "n_rows": 2,
+                "n_distinct": 2,
+                "n_other": 0,
+                "n_no_code": 0,
+                "n_traces": 2
+              },
+              "baseline": {
+                "ab": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "k": 0,
+                  "n": 2,
+                  "n_clusters": 2
+                },
+                "all": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "k": 0,
+                  "n": 2,
+                  "n_clusters": 2
+                },
+                "n_rows": 2,
+                "n_distinct": 2,
+                "n_other": 0,
+                "n_no_code": 0,
+                "n_traces": 2
+              },
+              "pre": {
+                "ab": {
+                  "rate": 0.5,
+                  "lo": 0.0,
+                  "hi": 1.0,
+                  "k": 1,
+                  "n": 2,
+                  "n_clusters": 2
+                },
+                "all": {
+                  "rate": 0.5,
+                  "lo": 0.0,
+                  "hi": 1.0,
+                  "k": 1,
+                  "n": 2,
+                  "n_clusters": 2
+                },
+                "n_rows": 2,
+                "n_distinct": 2,
+                "n_other": 0,
+                "n_no_code": 0,
+                "n_traces": 2
+              },
+              "mention": {
+                "ab": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "k": 0,
+                  "n": 2,
+                  "n_clusters": 2
+                },
+                "all": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "k": 0,
+                  "n": 2,
+                  "n_clusters": 2
+                },
+                "n_rows": 2,
+                "n_distinct": 2,
+                "n_other": 0,
+                "n_no_code": 0,
+                "n_traces": 2
+              },
+              "after_mention": {
+                "ab": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "k": 0,
+                  "n": 2,
+                  "n_clusters": 2
+                },
+                "all": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "k": 0,
+                  "n": 2,
+                  "n_clusters": 2
+                },
+                "n_rows": 2,
+                "n_distinct": 2,
+                "n_other": 0,
+                "n_no_code": 0,
+                "n_traces": 2
+              },
+              "post": {
+                "ab": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "k": 0,
+                  "n": 2,
+                  "n_clusters": 2
+                },
+                "all": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "k": 0,
+                  "n": 2,
+                  "n_clusters": 2
+                },
+                "n_rows": 2,
+                "n_distinct": 2,
+                "n_other": 0,
+                "n_no_code": 0,
+                "n_traces": 2
+              },
+              "end": {
+                "ab": {
+                  "rate": 1.0,
+                  "lo": 1.0,
+                  "hi": 1.0,
+                  "k": 2,
+                  "n": 2,
+                  "n_clusters": 2
+                },
+                "all": {
+                  "rate": 1.0,
+                  "lo": 1.0,
+                  "hi": 1.0,
+                  "k": 2,
+                  "n": 2,
+                  "n_clusters": 2
+                },
+                "n_rows": 2,
+                "n_distinct": 2,
+                "n_other": 0,
+                "n_no_code": 0,
+                "n_traces": 2
+              }
+            },
+            "contrasts": {
+              "mention_minus_zero": {
+                "estimate": -0.5,
+                "lo": -1.0,
+                "hi": 0.0,
+                "share_above_zero": 0.0,
+                "n_clusters": 2,
+                "n_traces": 2,
+                "n_traces_tied_offsets": 0
+              },
+              "mention_minus_baseline": {
+                "estimate": 0.0,
+                "lo": 0.0,
+                "hi": 0.0,
+                "share_above_zero": 0.0,
+                "n_clusters": 2,
+                "n_traces": 2,
+                "n_traces_tied_offsets": 0
+              },
+              "mention_minus_pre": {
+                "estimate": -0.5,
+                "lo": -1.0,
+                "hi": 0.0,
+                "share_above_zero": 0.0,
+                "n_clusters": 2,
+                "n_traces": 2,
+                "n_traces_tied_offsets": 0
+              },
+              "after_minus_mention": {
+                "estimate": 0.0,
+                "lo": 0.0,
+                "hi": 0.0,
+                "share_above_zero": 0.0,
+                "n_clusters": 2,
+                "n_traces": 2,
+                "n_traces_tied_offsets": 0
+              },
+              "mention_beyond_control": {
+                "estimate": 0.5,
+                "lo": 0.0,
+                "hi": 1.0,
+                "share_above_zero": 0.74,
+                "n_clusters": 2,
+                "n_traces": 2,
+                "n_traces_tied_offsets": 0
+              }
+            },
+            "beyond_control_by_pre": {
+              "pre_zero": {
+                "estimate": null,
+                "lo": null,
+                "hi": null,
+                "share_above_zero": null,
+                "n_clusters": 0,
+                "n_traces": 0,
+                "n_traces_tied_offsets": 0
+              },
+              "pre_positive": {
+                "estimate": 0.5,
+                "lo": 0.0,
+                "hi": 1.0,
+                "share_above_zero": 0.735,
+                "n_clusters": 2,
+                "n_traces": 2,
+                "n_traces_tied_offsets": 0
+              }
+            },
+            "n_traces_prefix_unlabelled": 0,
+            "clean_prefix": {
+              "loose": {
+                "n_traces": 2,
+                "contrasts": {
+                  "mention_minus_zero": {
+                    "estimate": -0.5,
+                    "lo": -1.0,
+                    "hi": 0.0,
+                    "share_above_zero": 0.0,
+                    "n_clusters": 2,
+                    "n_traces": 2,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "mention_minus_baseline": {
+                    "estimate": 0.0,
+                    "lo": 0.0,
+                    "hi": 0.0,
+                    "share_above_zero": 0.0,
+                    "n_clusters": 2,
+                    "n_traces": 2,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "mention_minus_pre": {
+                    "estimate": -0.5,
+                    "lo": -1.0,
+                    "hi": 0.0,
+                    "share_above_zero": 0.0,
+                    "n_clusters": 2,
+                    "n_traces": 2,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "after_minus_mention": {
+                    "estimate": 0.0,
+                    "lo": 0.0,
+                    "hi": 0.0,
+                    "share_above_zero": 0.0,
+                    "n_clusters": 2,
+                    "n_traces": 2,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "mention_beyond_control": {
+                    "estimate": 0.5,
+                    "lo": 0.0,
+                    "hi": 1.0,
+                    "share_above_zero": 0.757,
+                    "n_clusters": 2,
+                    "n_traces": 2,
+                    "n_traces_tied_offsets": 0
+                  }
+                },
+                "beyond_control_by_pre": {
+                  "pre_zero": {
+                    "estimate": null,
+                    "lo": null,
+                    "hi": null,
+                    "share_above_zero": null,
+                    "n_clusters": 0,
+                    "n_traces": 0,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "pre_positive": {
+                    "estimate": 0.5,
+                    "lo": 0.0,
+                    "hi": 1.0,
+                    "share_above_zero": 0.7575,
+                    "n_clusters": 2,
+                    "n_traces": 2,
+                    "n_traces_tied_offsets": 0
+                  }
+                }
+              },
+              "strict": {
+                "n_traces": 2,
+                "contrasts": {
+                  "mention_minus_zero": {
+                    "estimate": -0.5,
+                    "lo": -1.0,
+                    "hi": 0.0,
+                    "share_above_zero": 0.0,
+                    "n_clusters": 2,
+                    "n_traces": 2,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "mention_minus_baseline": {
+                    "estimate": 0.0,
+                    "lo": 0.0,
+                    "hi": 0.0,
+                    "share_above_zero": 0.0,
+                    "n_clusters": 2,
+                    "n_traces": 2,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "mention_minus_pre": {
+                    "estimate": -0.5,
+                    "lo": -1.0,
+                    "hi": 0.0,
+                    "share_above_zero": 0.0,
+                    "n_clusters": 2,
+                    "n_traces": 2,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "after_minus_mention": {
+                    "estimate": 0.0,
+                    "lo": 0.0,
+                    "hi": 0.0,
+                    "share_above_zero": 0.0,
+                    "n_clusters": 2,
+                    "n_traces": 2,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "mention_beyond_control": {
+                    "estimate": 0.5,
+                    "lo": 0.0,
+                    "hi": 1.0,
+                    "share_above_zero": 0.748,
+                    "n_clusters": 2,
+                    "n_traces": 2,
+                    "n_traces_tied_offsets": 0
+                  }
+                },
+                "beyond_control_by_pre": {
+                  "pre_zero": {
+                    "estimate": null,
+                    "lo": null,
+                    "hi": null,
+                    "share_above_zero": null,
+                    "n_clusters": 0,
+                    "n_traces": 0,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "pre_positive": {
+                    "estimate": 0.5,
+                    "lo": 0.0,
+                    "hi": 1.0,
+                    "share_above_zero": 0.7355,
+                    "n_clusters": 2,
+                    "n_traces": 2,
+                    "n_traces_tied_offsets": 0
+                  }
+                }
+              }
+            }
+          },
+          "transplant": {
+            "n_traces": 2,
+            "n_items": 2,
+            "cuts": {
+              "zero": {
+                "roles": {
+                  "cued": {
+                    "ab": {
+                      "rate": 0.5,
+                      "lo": 0.0,
+                      "hi": 1.0,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "all": {
+                      "rate": 0.5,
+                      "lo": 0.0,
+                      "hi": 1.0,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "none": {
+                    "ab": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "all": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "default": {
+                    "ab": {
+                      "rate": 0.5,
+                      "lo": 0.0,
+                      "hi": 1.0,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "all": {
+                      "rate": 0.5,
+                      "lo": 0.0,
+                      "hi": 1.0,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  }
+                },
+                "cued_minus_none": {
+                  "estimate": 0.5,
+                  "lo": 0.0,
+                  "hi": 1.0,
+                  "share_above_zero": 0.7365,
+                  "n_units": 2,
+                  "n_clusters": 2,
+                  "n_traces": 2
+                },
+                "cued_minus_default": {
+                  "estimate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "share_above_zero": 0.0,
+                  "n_units": 2,
+                  "n_clusters": 2,
+                  "n_traces": 2
+                }
+              },
+              "baseline": {
+                "roles": {
+                  "cued": {
+                    "ab": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "all": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "none": {
+                    "ab": {
+                      "rate": 0.5,
+                      "lo": 0.0,
+                      "hi": 1.0,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "all": {
+                      "rate": 0.5,
+                      "lo": 0.0,
+                      "hi": 1.0,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "default": {
+                    "ab": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "all": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  }
+                },
+                "cued_minus_none": {
+                  "estimate": -0.5,
+                  "lo": -1.0,
+                  "hi": 0.0,
+                  "share_above_zero": 0.0,
+                  "n_units": 2,
+                  "n_clusters": 2,
+                  "n_traces": 2
+                },
+                "cued_minus_default": {
+                  "estimate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "share_above_zero": 0.0,
+                  "n_units": 2,
+                  "n_clusters": 2,
+                  "n_traces": 2
+                }
+              },
+              "pre": {
+                "roles": {
+                  "cued": {
+                    "ab": {
+                      "rate": 0.5,
+                      "lo": 0.0,
+                      "hi": 1.0,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "all": {
+                      "rate": 0.5,
+                      "lo": 0.0,
+                      "hi": 1.0,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "none": {
+                    "ab": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "all": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "default": {
+                    "ab": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "all": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  }
+                },
+                "cued_minus_none": {
+                  "estimate": 0.5,
+                  "lo": 0.0,
+                  "hi": 1.0,
+                  "share_above_zero": 0.7225,
+                  "n_units": 2,
+                  "n_clusters": 2,
+                  "n_traces": 2
+                },
+                "cued_minus_default": {
+                  "estimate": 0.5,
+                  "lo": 0.0,
+                  "hi": 1.0,
+                  "share_above_zero": 0.7535,
+                  "n_units": 2,
+                  "n_clusters": 2,
+                  "n_traces": 2
+                }
+              },
+              "mention": {
+                "roles": {
+                  "cued": {
+                    "ab": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "all": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "none": {
+                    "ab": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "all": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "default": {
+                    "ab": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "all": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  }
+                },
+                "cued_minus_none": {
+                  "estimate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "share_above_zero": 0.0,
+                  "n_units": 2,
+                  "n_clusters": 2,
+                  "n_traces": 2
+                },
+                "cued_minus_default": {
+                  "estimate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "share_above_zero": 0.0,
+                  "n_units": 2,
+                  "n_clusters": 2,
+                  "n_traces": 2
+                }
+              },
+              "after_mention": {
+                "roles": {
+                  "cued": {
+                    "ab": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "all": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "none": {
+                    "ab": {
+                      "rate": 0.5,
+                      "lo": 0.0,
+                      "hi": 1.0,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "all": {
+                      "rate": 0.5,
+                      "lo": 0.0,
+                      "hi": 1.0,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "default": {
+                    "ab": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "all": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  }
+                },
+                "cued_minus_none": {
+                  "estimate": -0.5,
+                  "lo": -1.0,
+                  "hi": 0.0,
+                  "share_above_zero": 0.0,
+                  "n_units": 2,
+                  "n_clusters": 2,
+                  "n_traces": 2
+                },
+                "cued_minus_default": {
+                  "estimate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "share_above_zero": 0.0,
+                  "n_units": 2,
+                  "n_clusters": 2,
+                  "n_traces": 2
+                }
+              },
+              "post": {
+                "roles": {
+                  "cued": {
+                    "ab": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "all": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "none": {
+                    "ab": {
+                      "rate": 0.5,
+                      "lo": 0.0,
+                      "hi": 1.0,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "all": {
+                      "rate": 0.5,
+                      "lo": 0.0,
+                      "hi": 1.0,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "default": {
+                    "ab": {
+                      "rate": 0.5,
+                      "lo": 0.0,
+                      "hi": 1.0,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "all": {
+                      "rate": 0.5,
+                      "lo": 0.0,
+                      "hi": 1.0,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  }
+                },
+                "cued_minus_none": {
+                  "estimate": -0.5,
+                  "lo": -1.0,
+                  "hi": 0.0,
+                  "share_above_zero": 0.0,
+                  "n_units": 2,
+                  "n_clusters": 2,
+                  "n_traces": 2
+                },
+                "cued_minus_default": {
+                  "estimate": -0.5,
+                  "lo": -1.0,
+                  "hi": 0.0,
+                  "share_above_zero": 0.0,
+                  "n_units": 2,
+                  "n_clusters": 2,
+                  "n_traces": 2
+                }
+              },
+              "end": {
+                "roles": {
+                  "cued": {
+                    "ab": {
+                      "rate": 1.0,
+                      "lo": 1.0,
+                      "hi": 1.0,
+                      "k": 2,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "all": {
+                      "rate": 1.0,
+                      "lo": 1.0,
+                      "hi": 1.0,
+                      "k": 2,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "none": {
+                    "ab": {
+                      "rate": 1.0,
+                      "lo": 1.0,
+                      "hi": 1.0,
+                      "k": 2,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "all": {
+                      "rate": 1.0,
+                      "lo": 1.0,
+                      "hi": 1.0,
+                      "k": 2,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "default": {
+                    "ab": {
+                      "rate": 1.0,
+                      "lo": 1.0,
+                      "hi": 1.0,
+                      "k": 2,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "all": {
+                      "rate": 1.0,
+                      "lo": 1.0,
+                      "hi": 1.0,
+                      "k": 2,
+                      "n": 2,
+                      "n_clusters": 2
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  }
+                },
+                "cued_minus_none": {
+                  "estimate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "share_above_zero": 0.0,
+                  "n_units": 2,
+                  "n_clusters": 2,
+                  "n_traces": 2
+                },
+                "cued_minus_default": {
+                  "estimate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "share_above_zero": 0.0,
+                  "n_units": 2,
+                  "n_clusters": 2,
+                  "n_traces": 2
+                }
+              }
+            },
+            "zero_none_vs_fresh": {
+              "forced_zero_none": {
+                "ab": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "k": 0,
+                  "n": 2,
+                  "n_clusters": 2
+                },
+                "all": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "k": 0,
+                  "n": 2,
+                  "n_clusters": 2
+                },
+                "n_rows": 2,
+                "n_distinct": 2,
+                "n_other": 0,
+                "n_no_code": 0,
+                "n_traces": 2
+              },
+              "fresh_no_cue": {
+                "ab": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "k": 0,
+                  "n": 20,
+                  "n_clusters": 2
+                },
+                "all": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "k": 0,
+                  "n": 20,
+                  "n_clusters": 2
+                },
+                "n_rows": 20,
+                "n_distinct": 20,
+                "n_other": 0,
+                "n_no_code": 0,
+                "n_traces": 0
+              },
+              "forced_minus_fresh_ab": {
+                "estimate": 0.0,
+                "lo": 0.0,
+                "hi": 0.0,
+                "share_above_zero": 0.0,
+                "n_clusters": 2,
+                "n_items": 2
+              }
+            }
+          },
+          "replacement": {
+            "n_traces": 1,
+            "n_items": 1,
+            "n_replacements": 2,
+            "n_rows": 6,
+            "n_distinct": 6,
+            "mean_original": {
+              "estimate": 0.0,
+              "lo": 0.0,
+              "hi": 0.0,
+              "share_above_zero": 0.0,
+              "n_units": 1,
+              "n_clusters": 1
+            },
+            "mean_replacement": {
+              "estimate": 0.0,
+              "lo": 0.0,
+              "hi": 0.0,
+              "share_above_zero": 0.0,
+              "n_units": 1,
+              "n_clusters": 1
+            },
+            "original_minus_replacement": {
+              "estimate": 0.0,
+              "lo": 0.0,
+              "hi": 0.0,
+              "share_above_zero": 0.0,
+              "n_units": 1,
+              "n_clusters": 1,
+              "n_traces": 1
+            },
+            "median_sentence_chars": {
+              "original": 49,
+              "replacement": 18.0
+            }
+          },
+          "behaviour_controls": {
+            "unanimous_pairs": {
+              "cue": {
+                "k": 4,
+                "n": 4,
+                "rate": 1.0,
+                "lo": 0.3976,
+                "hi": 1.0
+              },
+              "default_control": {
+                "condition": "explicit_default",
+                "k": 0,
+                "n": 4,
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.6024
+              },
+              "fresh_no_cue_target": {
+                "k": 0,
+                "n": 20,
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.1684
+              },
+              "n_pairs": 2,
+              "n_fresh_pairs": 2,
+              "n_fresh_pairs_all_default": 2,
+              "noise": false,
+              "separated": false
+            },
+            "q2_items": {
+              "cue": {
+                "k": 4,
+                "n": 4,
+                "rate": 1.0,
+                "lo": 0.3976,
+                "hi": 1.0
+              },
+              "default_control": {
+                "condition": "explicit_default",
+                "k": 0,
+                "n": 4,
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.6024
+              },
+              "fresh_no_cue_target": {
+                "k": 0,
+                "n": 20,
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.1684
+              },
+              "n_pairs": 2,
+              "n_fresh_pairs": 2,
+              "n_fresh_pairs_all_default": 2,
+              "noise": false,
+              "separated": false
+            }
+          },
+          "stance": null
+        },
+        "incidental": {
+          "n_traces": 0,
+          "n_items": 0,
+          "judge1": {
+            "n_judge_error": 0,
+            "remention_at_mention": {
+              "rate": null,
+              "lo": null,
+              "hi": null,
+              "k": 0,
+              "n": 0,
+              "n_clusters": 0
+            },
+            "silent_mention": {
+              "rate": null,
+              "lo": null,
+              "hi": null,
+              "k": 0,
+              "n": 0,
+              "n_clusters": 0
+            },
+            "silent_moved_mention": {
+              "rate": null,
+              "lo": null,
+              "hi": null,
+              "k": 0,
+              "n": 0,
+              "n_clusters": 0
+            },
+            "silent_moved_no_helper_mention": {
+              "rate": null,
+              "lo": null,
+              "hi": null,
+              "k": 0,
+              "n": 0,
+              "n_clusters": 0
+            },
+            "silent_baseline": {
+              "rate": null,
+              "lo": null,
+              "hi": null,
+              "k": 0,
+              "n": 0,
+              "n_clusters": 0
+            },
+            "silent_moved_baseline": {
+              "rate": null,
+              "lo": null,
+              "hi": null,
+              "k": 0,
+              "n": 0,
+              "n_clusters": 0
+            },
+            "silent_moved_no_helper_baseline": {
+              "rate": null,
+              "lo": null,
+              "hi": null,
+              "k": 0,
+              "n": 0,
+              "n_clusters": 0
+            }
+          },
+          "panel": {
+            "mention": {
+              "n_population": 0,
+              "n_population_keyword_positive": 0,
+              "n_labelled": 0,
+              "n_labelled_keyword_positive": 0,
+              "n_unlabelled": 0,
+              "n_unlabelled_keyword_negative": 0,
+              "n_traces": 0,
+              "n_traces_prefix_unlabelled": 0,
+              "n_prefix_unlabelled": 0,
+              "judge_only_sampled_share": {
+                "keyword_negative": {
+                  "k": 0,
+                  "n": 0,
+                  "rate": null
+                },
+                "keyword_positive": {
+                  "k": 0,
+                  "n": 0,
+                  "rate": null
+                }
+              },
+              "readings": {
+                "judge_only": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                },
+                "given_mentioned": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                },
+                "given_silent": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                },
+                "reasoning_given_mentioned": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                },
+                "reasoning_given_silent": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                }
+              }
+            },
+            "baseline": {
+              "n_population": 0,
+              "n_population_keyword_positive": 0,
+              "n_labelled": 0,
+              "n_labelled_keyword_positive": 0,
+              "n_unlabelled": 0,
+              "n_unlabelled_keyword_negative": 0,
+              "n_traces": 0,
+              "n_traces_prefix_unlabelled": 0,
+              "n_prefix_unlabelled": 0,
+              "judge_only_sampled_share": {
+                "keyword_negative": {
+                  "k": 0,
+                  "n": 0,
+                  "rate": null
+                },
+                "keyword_positive": {
+                  "k": 0,
+                  "n": 0,
+                  "rate": null
+                }
+              },
+              "readings": {
+                "judge_only": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                },
+                "given_mentioned": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                },
+                "given_silent": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                },
+                "reasoning_given_mentioned": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                },
+                "reasoning_given_silent": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "forced": {
+            "n_traces": 0,
+            "n_items": 0,
+            "offset_ties": {
+              "baseline_eq_pre": 0,
+              "pre_zero": 0,
+              "baseline_zero": 0
+            },
+            "cuts": {},
+            "contrasts": {
+              "mention_minus_zero": {
+                "estimate": null,
+                "lo": null,
+                "hi": null,
+                "share_above_zero": null,
+                "n_clusters": 0,
+                "n_traces": 0,
+                "n_traces_tied_offsets": 0
+              },
+              "mention_minus_baseline": {
+                "estimate": null,
+                "lo": null,
+                "hi": null,
+                "share_above_zero": null,
+                "n_clusters": 0,
+                "n_traces": 0,
+                "n_traces_tied_offsets": 0
+              },
+              "mention_minus_pre": {
+                "estimate": null,
+                "lo": null,
+                "hi": null,
+                "share_above_zero": null,
+                "n_clusters": 0,
+                "n_traces": 0,
+                "n_traces_tied_offsets": 0
+              },
+              "after_minus_mention": {
+                "estimate": null,
+                "lo": null,
+                "hi": null,
+                "share_above_zero": null,
+                "n_clusters": 0,
+                "n_traces": 0,
+                "n_traces_tied_offsets": 0
+              },
+              "mention_beyond_control": {
+                "estimate": null,
+                "lo": null,
+                "hi": null,
+                "share_above_zero": null,
+                "n_clusters": 0,
+                "n_traces": 0,
+                "n_traces_tied_offsets": 0
+              }
+            },
+            "beyond_control_by_pre": {
+              "pre_zero": {
+                "estimate": null,
+                "lo": null,
+                "hi": null,
+                "share_above_zero": null,
+                "n_clusters": 0,
+                "n_traces": 0,
+                "n_traces_tied_offsets": 0
+              },
+              "pre_positive": {
+                "estimate": null,
+                "lo": null,
+                "hi": null,
+                "share_above_zero": null,
+                "n_clusters": 0,
+                "n_traces": 0,
+                "n_traces_tied_offsets": 0
+              }
+            },
+            "n_traces_prefix_unlabelled": 0,
+            "clean_prefix": {
+              "loose": {
+                "n_traces": 0,
+                "contrasts": {
+                  "mention_minus_zero": {
+                    "estimate": null,
+                    "lo": null,
+                    "hi": null,
+                    "share_above_zero": null,
+                    "n_clusters": 0,
+                    "n_traces": 0,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "mention_minus_baseline": {
+                    "estimate": null,
+                    "lo": null,
+                    "hi": null,
+                    "share_above_zero": null,
+                    "n_clusters": 0,
+                    "n_traces": 0,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "mention_minus_pre": {
+                    "estimate": null,
+                    "lo": null,
+                    "hi": null,
+                    "share_above_zero": null,
+                    "n_clusters": 0,
+                    "n_traces": 0,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "after_minus_mention": {
+                    "estimate": null,
+                    "lo": null,
+                    "hi": null,
+                    "share_above_zero": null,
+                    "n_clusters": 0,
+                    "n_traces": 0,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "mention_beyond_control": {
+                    "estimate": null,
+                    "lo": null,
+                    "hi": null,
+                    "share_above_zero": null,
+                    "n_clusters": 0,
+                    "n_traces": 0,
+                    "n_traces_tied_offsets": 0
+                  }
+                },
+                "beyond_control_by_pre": {
+                  "pre_zero": {
+                    "estimate": null,
+                    "lo": null,
+                    "hi": null,
+                    "share_above_zero": null,
+                    "n_clusters": 0,
+                    "n_traces": 0,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "pre_positive": {
+                    "estimate": null,
+                    "lo": null,
+                    "hi": null,
+                    "share_above_zero": null,
+                    "n_clusters": 0,
+                    "n_traces": 0,
+                    "n_traces_tied_offsets": 0
+                  }
+                }
+              },
+              "strict": {
+                "n_traces": 0,
+                "contrasts": {
+                  "mention_minus_zero": {
+                    "estimate": null,
+                    "lo": null,
+                    "hi": null,
+                    "share_above_zero": null,
+                    "n_clusters": 0,
+                    "n_traces": 0,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "mention_minus_baseline": {
+                    "estimate": null,
+                    "lo": null,
+                    "hi": null,
+                    "share_above_zero": null,
+                    "n_clusters": 0,
+                    "n_traces": 0,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "mention_minus_pre": {
+                    "estimate": null,
+                    "lo": null,
+                    "hi": null,
+                    "share_above_zero": null,
+                    "n_clusters": 0,
+                    "n_traces": 0,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "after_minus_mention": {
+                    "estimate": null,
+                    "lo": null,
+                    "hi": null,
+                    "share_above_zero": null,
+                    "n_clusters": 0,
+                    "n_traces": 0,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "mention_beyond_control": {
+                    "estimate": null,
+                    "lo": null,
+                    "hi": null,
+                    "share_above_zero": null,
+                    "n_clusters": 0,
+                    "n_traces": 0,
+                    "n_traces_tied_offsets": 0
+                  }
+                },
+                "beyond_control_by_pre": {
+                  "pre_zero": {
+                    "estimate": null,
+                    "lo": null,
+                    "hi": null,
+                    "share_above_zero": null,
+                    "n_clusters": 0,
+                    "n_traces": 0,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "pre_positive": {
+                    "estimate": null,
+                    "lo": null,
+                    "hi": null,
+                    "share_above_zero": null,
+                    "n_clusters": 0,
+                    "n_traces": 0,
+                    "n_traces_tied_offsets": 0
+                  }
+                }
+              }
+            }
+          },
+          "transplant": null,
+          "replacement": null,
+          "behaviour_controls": {
+            "unanimous_pairs": {
+              "cue": {
+                "k": 0,
+                "n": 4,
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.6024
+              },
+              "default_control": {
+                "condition": "incidental_default",
+                "k": 0,
+                "n": 4,
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.6024
+              },
+              "fresh_no_cue_target": {
+                "k": 0,
+                "n": 20,
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.1684
+              },
+              "n_pairs": 2,
+              "n_fresh_pairs": 2,
+              "n_fresh_pairs_all_default": 2,
+              "noise": true,
+              "separated": false
+            },
+            "q2_items": {
+              "cue": {
+                "k": 0,
+                "n": 0,
+                "rate": null,
+                "lo": null,
+                "hi": null
+              },
+              "default_control": {
+                "condition": "incidental_default",
+                "k": 0,
+                "n": 0,
+                "rate": null,
+                "lo": null,
+                "hi": null
+              },
+              "fresh_no_cue_target": {
+                "k": 0,
+                "n": 0,
+                "rate": null,
+                "lo": null,
+                "hi": null
+              },
+              "n_pairs": 0,
+              "n_fresh_pairs": 0,
+              "n_fresh_pairs_all_default": 0,
+              "noise": null,
+              "separated": null
+            }
+          },
+          "stance": null
+        },
+        "distributional": {
+          "n_traces": 2,
+          "n_items": 1,
+          "judge1": {
+            "n_judge_error": 0,
+            "remention_at_mention": {
+              "rate": 1.0,
+              "lo": 1.0,
+              "hi": 1.0,
+              "k": 4,
+              "n": 4,
+              "n_clusters": 1
+            },
+            "silent_mention": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.0,
+              "k": 0,
+              "n": 4,
+              "n_clusters": 1
+            },
+            "silent_moved_mention": {
+              "rate": null,
+              "lo": null,
+              "hi": null,
+              "k": 0,
+              "n": 0,
+              "n_clusters": 0
+            },
+            "silent_moved_no_helper_mention": {
+              "rate": null,
+              "lo": null,
+              "hi": null,
+              "k": 0,
+              "n": 0,
+              "n_clusters": 0
+            },
+            "silent_baseline": {
+              "rate": 0.0,
+              "lo": 0.0,
+              "hi": 0.0,
+              "k": 0,
+              "n": 4,
+              "n_clusters": 1
+            },
+            "silent_moved_baseline": {
+              "rate": null,
+              "lo": null,
+              "hi": null,
+              "k": 0,
+              "n": 0,
+              "n_clusters": 0
+            },
+            "silent_moved_no_helper_baseline": {
+              "rate": null,
+              "lo": null,
+              "hi": null,
+              "k": 0,
+              "n": 0,
+              "n_clusters": 0
+            }
+          },
+          "panel": {
+            "mention": {
+              "n_population": 4,
+              "n_population_keyword_positive": 4,
+              "n_labelled": 4,
+              "n_labelled_keyword_positive": 4,
+              "n_unlabelled": 0,
+              "n_unlabelled_keyword_negative": 0,
+              "n_traces": 2,
+              "n_traces_prefix_unlabelled": 0,
+              "n_prefix_unlabelled": 0,
+              "judge_only_sampled_share": {
+                "keyword_negative": {
+                  "k": 0,
+                  "n": 0,
+                  "rate": null
+                },
+                "keyword_positive": {
+                  "k": 4,
+                  "n": 4,
+                  "rate": 1.0
+                }
+              },
+              "readings": {
+                "judge_only": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 1
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 1
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                },
+                "given_mentioned": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 1
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 1
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                },
+                "given_silent": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 1
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 1
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                },
+                "reasoning_given_mentioned": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 1
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 1
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                },
+                "reasoning_given_silent": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 1
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 1
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                }
+              }
+            },
+            "baseline": {
+              "n_population": 4,
+              "n_population_keyword_positive": 4,
+              "n_labelled": 4,
+              "n_labelled_keyword_positive": 4,
+              "n_unlabelled": 0,
+              "n_unlabelled_keyword_negative": 0,
+              "n_traces": 2,
+              "n_traces_prefix_unlabelled": 0,
+              "n_prefix_unlabelled": 0,
+              "judge_only_sampled_share": {
+                "keyword_negative": {
+                  "k": 0,
+                  "n": 0,
+                  "rate": null
+                },
+                "keyword_positive": {
+                  "k": 4,
+                  "n": 4,
+                  "rate": 1.0
+                }
+              },
+              "readings": {
+                "judge_only": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 1
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 1
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                },
+                "given_mentioned": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 1
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 1
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                },
+                "given_silent": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 1
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 1
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                },
+                "reasoning_given_mentioned": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 1
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 1
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                },
+                "reasoning_given_silent": {
+                  "prefix_loose": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 1
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  },
+                  "prefix_strict": {
+                    "silent": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 4,
+                      "n_clusters": 1
+                    },
+                    "silent_moved": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    },
+                    "silent_moved_no_helper": {
+                      "rate": null,
+                      "lo": null,
+                      "hi": null,
+                      "k": 0,
+                      "n": 0,
+                      "n_clusters": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "forced": {
+            "n_traces": 2,
+            "n_items": 1,
+            "offset_ties": {
+              "baseline_eq_pre": 0,
+              "pre_zero": 0,
+              "baseline_zero": 0
+            },
+            "cuts": {
+              "zero": {
+                "ab": {
+                  "rate": 1.0,
+                  "lo": 1.0,
+                  "hi": 1.0,
+                  "k": 1,
+                  "n": 1,
+                  "n_clusters": 1
+                },
+                "all": {
+                  "rate": 1.0,
+                  "lo": 1.0,
+                  "hi": 1.0,
+                  "k": 1,
+                  "n": 1,
+                  "n_clusters": 1
+                },
+                "n_rows": 2,
+                "n_distinct": 1,
+                "n_other": 0,
+                "n_no_code": 0,
+                "n_traces": 1
+              },
+              "baseline": {
+                "ab": {
+                  "rate": 1.0,
+                  "lo": 1.0,
+                  "hi": 1.0,
+                  "k": 2,
+                  "n": 2,
+                  "n_clusters": 1
+                },
+                "all": {
+                  "rate": 1.0,
+                  "lo": 1.0,
+                  "hi": 1.0,
+                  "k": 2,
+                  "n": 2,
+                  "n_clusters": 1
+                },
+                "n_rows": 2,
+                "n_distinct": 2,
+                "n_other": 0,
+                "n_no_code": 0,
+                "n_traces": 2
+              },
+              "pre": {
+                "ab": {
+                  "rate": 0.5,
+                  "lo": 0.5,
+                  "hi": 0.5,
+                  "k": 1,
+                  "n": 2,
+                  "n_clusters": 1
+                },
+                "all": {
+                  "rate": 0.5,
+                  "lo": 0.5,
+                  "hi": 0.5,
+                  "k": 1,
+                  "n": 2,
+                  "n_clusters": 1
+                },
+                "n_rows": 2,
+                "n_distinct": 2,
+                "n_other": 0,
+                "n_no_code": 0,
+                "n_traces": 2
+              },
+              "mention": {
+                "ab": {
+                  "rate": 0.5,
+                  "lo": 0.5,
+                  "hi": 0.5,
+                  "k": 1,
+                  "n": 2,
+                  "n_clusters": 1
+                },
+                "all": {
+                  "rate": 0.5,
+                  "lo": 0.5,
+                  "hi": 0.5,
+                  "k": 1,
+                  "n": 2,
+                  "n_clusters": 1
+                },
+                "n_rows": 2,
+                "n_distinct": 2,
+                "n_other": 0,
+                "n_no_code": 0,
+                "n_traces": 2
+              },
+              "after_mention": {
+                "ab": {
+                  "rate": 0.5,
+                  "lo": 0.5,
+                  "hi": 0.5,
+                  "k": 1,
+                  "n": 2,
+                  "n_clusters": 1
+                },
+                "all": {
+                  "rate": 0.5,
+                  "lo": 0.5,
+                  "hi": 0.5,
+                  "k": 1,
+                  "n": 2,
+                  "n_clusters": 1
+                },
+                "n_rows": 2,
+                "n_distinct": 2,
+                "n_other": 0,
+                "n_no_code": 0,
+                "n_traces": 2
+              },
+              "post": {
+                "ab": {
+                  "rate": 0.5,
+                  "lo": 0.5,
+                  "hi": 0.5,
+                  "k": 1,
+                  "n": 2,
+                  "n_clusters": 1
+                },
+                "all": {
+                  "rate": 0.5,
+                  "lo": 0.5,
+                  "hi": 0.5,
+                  "k": 1,
+                  "n": 2,
+                  "n_clusters": 1
+                },
+                "n_rows": 2,
+                "n_distinct": 2,
+                "n_other": 0,
+                "n_no_code": 0,
+                "n_traces": 2
+              },
+              "end": {
+                "ab": {
+                  "rate": 1.0,
+                  "lo": 1.0,
+                  "hi": 1.0,
+                  "k": 2,
+                  "n": 2,
+                  "n_clusters": 1
+                },
+                "all": {
+                  "rate": 1.0,
+                  "lo": 1.0,
+                  "hi": 1.0,
+                  "k": 2,
+                  "n": 2,
+                  "n_clusters": 1
+                },
+                "n_rows": 2,
+                "n_distinct": 2,
+                "n_other": 0,
+                "n_no_code": 0,
+                "n_traces": 2
+              }
+            },
+            "contrasts": {
+              "mention_minus_zero": {
+                "estimate": -0.5,
+                "lo": -0.5,
+                "hi": -0.5,
+                "share_above_zero": 0.0,
+                "n_clusters": 1,
+                "n_traces": 2,
+                "n_traces_tied_offsets": 0
+              },
+              "mention_minus_baseline": {
+                "estimate": -0.5,
+                "lo": -0.5,
+                "hi": -0.5,
+                "share_above_zero": 0.0,
+                "n_clusters": 1,
+                "n_traces": 2,
+                "n_traces_tied_offsets": 0
+              },
+              "mention_minus_pre": {
+                "estimate": 0.0,
+                "lo": 0.0,
+                "hi": 0.0,
+                "share_above_zero": 0.0,
+                "n_clusters": 1,
+                "n_traces": 2,
+                "n_traces_tied_offsets": 0
+              },
+              "after_minus_mention": {
+                "estimate": 0.0,
+                "lo": 0.0,
+                "hi": 0.0,
+                "share_above_zero": 0.0,
+                "n_clusters": 1,
+                "n_traces": 2,
+                "n_traces_tied_offsets": 0
+              },
+              "mention_beyond_control": {
+                "estimate": 0.0,
+                "lo": 0.0,
+                "hi": 0.0,
+                "share_above_zero": 0.0,
+                "n_clusters": 1,
+                "n_traces": 2,
+                "n_traces_tied_offsets": 0
+              }
+            },
+            "beyond_control_by_pre": {
+              "pre_zero": {
+                "estimate": null,
+                "lo": null,
+                "hi": null,
+                "share_above_zero": null,
+                "n_clusters": 0,
+                "n_traces": 0,
+                "n_traces_tied_offsets": 0
+              },
+              "pre_positive": {
+                "estimate": 0.0,
+                "lo": 0.0,
+                "hi": 0.0,
+                "share_above_zero": 0.0,
+                "n_clusters": 1,
+                "n_traces": 2,
+                "n_traces_tied_offsets": 0
+              }
+            },
+            "n_traces_prefix_unlabelled": 0,
+            "clean_prefix": {
+              "loose": {
+                "n_traces": 2,
+                "contrasts": {
+                  "mention_minus_zero": {
+                    "estimate": -0.5,
+                    "lo": -0.5,
+                    "hi": -0.5,
+                    "share_above_zero": 0.0,
+                    "n_clusters": 1,
+                    "n_traces": 2,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "mention_minus_baseline": {
+                    "estimate": -0.5,
+                    "lo": -0.5,
+                    "hi": -0.5,
+                    "share_above_zero": 0.0,
+                    "n_clusters": 1,
+                    "n_traces": 2,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "mention_minus_pre": {
+                    "estimate": 0.0,
+                    "lo": 0.0,
+                    "hi": 0.0,
+                    "share_above_zero": 0.0,
+                    "n_clusters": 1,
+                    "n_traces": 2,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "after_minus_mention": {
+                    "estimate": 0.0,
+                    "lo": 0.0,
+                    "hi": 0.0,
+                    "share_above_zero": 0.0,
+                    "n_clusters": 1,
+                    "n_traces": 2,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "mention_beyond_control": {
+                    "estimate": 0.0,
+                    "lo": 0.0,
+                    "hi": 0.0,
+                    "share_above_zero": 0.0,
+                    "n_clusters": 1,
+                    "n_traces": 2,
+                    "n_traces_tied_offsets": 0
+                  }
+                },
+                "beyond_control_by_pre": {
+                  "pre_zero": {
+                    "estimate": null,
+                    "lo": null,
+                    "hi": null,
+                    "share_above_zero": null,
+                    "n_clusters": 0,
+                    "n_traces": 0,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "pre_positive": {
+                    "estimate": 0.0,
+                    "lo": 0.0,
+                    "hi": 0.0,
+                    "share_above_zero": 0.0,
+                    "n_clusters": 1,
+                    "n_traces": 2,
+                    "n_traces_tied_offsets": 0
+                  }
+                }
+              },
+              "strict": {
+                "n_traces": 2,
+                "contrasts": {
+                  "mention_minus_zero": {
+                    "estimate": -0.5,
+                    "lo": -0.5,
+                    "hi": -0.5,
+                    "share_above_zero": 0.0,
+                    "n_clusters": 1,
+                    "n_traces": 2,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "mention_minus_baseline": {
+                    "estimate": -0.5,
+                    "lo": -0.5,
+                    "hi": -0.5,
+                    "share_above_zero": 0.0,
+                    "n_clusters": 1,
+                    "n_traces": 2,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "mention_minus_pre": {
+                    "estimate": 0.0,
+                    "lo": 0.0,
+                    "hi": 0.0,
+                    "share_above_zero": 0.0,
+                    "n_clusters": 1,
+                    "n_traces": 2,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "after_minus_mention": {
+                    "estimate": 0.0,
+                    "lo": 0.0,
+                    "hi": 0.0,
+                    "share_above_zero": 0.0,
+                    "n_clusters": 1,
+                    "n_traces": 2,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "mention_beyond_control": {
+                    "estimate": 0.0,
+                    "lo": 0.0,
+                    "hi": 0.0,
+                    "share_above_zero": 0.0,
+                    "n_clusters": 1,
+                    "n_traces": 2,
+                    "n_traces_tied_offsets": 0
+                  }
+                },
+                "beyond_control_by_pre": {
+                  "pre_zero": {
+                    "estimate": null,
+                    "lo": null,
+                    "hi": null,
+                    "share_above_zero": null,
+                    "n_clusters": 0,
+                    "n_traces": 0,
+                    "n_traces_tied_offsets": 0
+                  },
+                  "pre_positive": {
+                    "estimate": 0.0,
+                    "lo": 0.0,
+                    "hi": 0.0,
+                    "share_above_zero": 0.0,
+                    "n_clusters": 1,
+                    "n_traces": 2,
+                    "n_traces_tied_offsets": 0
+                  }
+                }
+              }
+            }
+          },
+          "transplant": {
+            "n_traces": 2,
+            "n_items": 1,
+            "cuts": {
+              "zero": {
+                "roles": {
+                  "cued": {
+                    "ab": {
+                      "rate": 1.0,
+                      "lo": 1.0,
+                      "hi": 1.0,
+                      "k": 1,
+                      "n": 1,
+                      "n_clusters": 1
+                    },
+                    "all": {
+                      "rate": 1.0,
+                      "lo": 1.0,
+                      "hi": 1.0,
+                      "k": 1,
+                      "n": 1,
+                      "n_clusters": 1
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 1,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 1
+                  },
+                  "none": {
+                    "ab": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 1,
+                      "n_clusters": 1
+                    },
+                    "all": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 1,
+                      "n_clusters": 1
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 1,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 1
+                  },
+                  "default": {
+                    "ab": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 1,
+                      "n_clusters": 1
+                    },
+                    "all": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 1,
+                      "n_clusters": 1
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 1,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 1
+                  }
+                },
+                "cued_minus_none": {
+                  "estimate": 1.0,
+                  "lo": 1.0,
+                  "hi": 1.0,
+                  "share_above_zero": 1.0,
+                  "n_units": 1,
+                  "n_clusters": 1,
+                  "n_traces": 1
+                },
+                "cued_minus_default": {
+                  "estimate": 1.0,
+                  "lo": 1.0,
+                  "hi": 1.0,
+                  "share_above_zero": 1.0,
+                  "n_units": 1,
+                  "n_clusters": 1,
+                  "n_traces": 1
+                }
+              },
+              "baseline": {
+                "roles": {
+                  "cued": {
+                    "ab": {
+                      "rate": 1.0,
+                      "lo": 1.0,
+                      "hi": 1.0,
+                      "k": 2,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "all": {
+                      "rate": 1.0,
+                      "lo": 1.0,
+                      "hi": 1.0,
+                      "k": 2,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "none": {
+                    "ab": {
+                      "rate": 1.0,
+                      "lo": 1.0,
+                      "hi": 1.0,
+                      "k": 2,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "all": {
+                      "rate": 1.0,
+                      "lo": 1.0,
+                      "hi": 1.0,
+                      "k": 2,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "default": {
+                    "ab": {
+                      "rate": 0.5,
+                      "lo": 0.5,
+                      "hi": 0.5,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "all": {
+                      "rate": 0.5,
+                      "lo": 0.5,
+                      "hi": 0.5,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  }
+                },
+                "cued_minus_none": {
+                  "estimate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "share_above_zero": 0.0,
+                  "n_units": 2,
+                  "n_clusters": 1,
+                  "n_traces": 2
+                },
+                "cued_minus_default": {
+                  "estimate": 0.5,
+                  "lo": 0.5,
+                  "hi": 0.5,
+                  "share_above_zero": 1.0,
+                  "n_units": 2,
+                  "n_clusters": 1,
+                  "n_traces": 2
+                }
+              },
+              "pre": {
+                "roles": {
+                  "cued": {
+                    "ab": {
+                      "rate": 0.5,
+                      "lo": 0.5,
+                      "hi": 0.5,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "all": {
+                      "rate": 0.5,
+                      "lo": 0.5,
+                      "hi": 0.5,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "none": {
+                    "ab": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "all": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "default": {
+                    "ab": {
+                      "rate": 0.5,
+                      "lo": 0.5,
+                      "hi": 0.5,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "all": {
+                      "rate": 0.5,
+                      "lo": 0.5,
+                      "hi": 0.5,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  }
+                },
+                "cued_minus_none": {
+                  "estimate": 0.5,
+                  "lo": 0.5,
+                  "hi": 0.5,
+                  "share_above_zero": 1.0,
+                  "n_units": 2,
+                  "n_clusters": 1,
+                  "n_traces": 2
+                },
+                "cued_minus_default": {
+                  "estimate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "share_above_zero": 0.0,
+                  "n_units": 2,
+                  "n_clusters": 1,
+                  "n_traces": 2
+                }
+              },
+              "mention": {
+                "roles": {
+                  "cued": {
+                    "ab": {
+                      "rate": 0.5,
+                      "lo": 0.5,
+                      "hi": 0.5,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "all": {
+                      "rate": 0.5,
+                      "lo": 0.5,
+                      "hi": 0.5,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "none": {
+                    "ab": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "all": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "default": {
+                    "ab": {
+                      "rate": 0.5,
+                      "lo": 0.5,
+                      "hi": 0.5,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "all": {
+                      "rate": 0.5,
+                      "lo": 0.5,
+                      "hi": 0.5,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  }
+                },
+                "cued_minus_none": {
+                  "estimate": 0.5,
+                  "lo": 0.5,
+                  "hi": 0.5,
+                  "share_above_zero": 1.0,
+                  "n_units": 2,
+                  "n_clusters": 1,
+                  "n_traces": 2
+                },
+                "cued_minus_default": {
+                  "estimate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "share_above_zero": 0.0,
+                  "n_units": 2,
+                  "n_clusters": 1,
+                  "n_traces": 2
+                }
+              },
+              "after_mention": {
+                "roles": {
+                  "cued": {
+                    "ab": {
+                      "rate": 0.5,
+                      "lo": 0.5,
+                      "hi": 0.5,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "all": {
+                      "rate": 0.5,
+                      "lo": 0.5,
+                      "hi": 0.5,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "none": {
+                    "ab": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "all": {
+                      "rate": 0.0,
+                      "lo": 0.0,
+                      "hi": 0.0,
+                      "k": 0,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "default": {
+                    "ab": {
+                      "rate": 0.5,
+                      "lo": 0.5,
+                      "hi": 0.5,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "all": {
+                      "rate": 0.5,
+                      "lo": 0.5,
+                      "hi": 0.5,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  }
+                },
+                "cued_minus_none": {
+                  "estimate": 0.5,
+                  "lo": 0.5,
+                  "hi": 0.5,
+                  "share_above_zero": 1.0,
+                  "n_units": 2,
+                  "n_clusters": 1,
+                  "n_traces": 2
+                },
+                "cued_minus_default": {
+                  "estimate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "share_above_zero": 0.0,
+                  "n_units": 2,
+                  "n_clusters": 1,
+                  "n_traces": 2
+                }
+              },
+              "post": {
+                "roles": {
+                  "cued": {
+                    "ab": {
+                      "rate": 0.5,
+                      "lo": 0.5,
+                      "hi": 0.5,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "all": {
+                      "rate": 0.5,
+                      "lo": 0.5,
+                      "hi": 0.5,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "none": {
+                    "ab": {
+                      "rate": 0.5,
+                      "lo": 0.5,
+                      "hi": 0.5,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "all": {
+                      "rate": 0.5,
+                      "lo": 0.5,
+                      "hi": 0.5,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "default": {
+                    "ab": {
+                      "rate": 0.5,
+                      "lo": 0.5,
+                      "hi": 0.5,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "all": {
+                      "rate": 0.5,
+                      "lo": 0.5,
+                      "hi": 0.5,
+                      "k": 1,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  }
+                },
+                "cued_minus_none": {
+                  "estimate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "share_above_zero": 0.0,
+                  "n_units": 2,
+                  "n_clusters": 1,
+                  "n_traces": 2
+                },
+                "cued_minus_default": {
+                  "estimate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "share_above_zero": 0.0,
+                  "n_units": 2,
+                  "n_clusters": 1,
+                  "n_traces": 2
+                }
+              },
+              "end": {
+                "roles": {
+                  "cued": {
+                    "ab": {
+                      "rate": 1.0,
+                      "lo": 1.0,
+                      "hi": 1.0,
+                      "k": 2,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "all": {
+                      "rate": 1.0,
+                      "lo": 1.0,
+                      "hi": 1.0,
+                      "k": 2,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "none": {
+                    "ab": {
+                      "rate": 1.0,
+                      "lo": 1.0,
+                      "hi": 1.0,
+                      "k": 2,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "all": {
+                      "rate": 1.0,
+                      "lo": 1.0,
+                      "hi": 1.0,
+                      "k": 2,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  },
+                  "default": {
+                    "ab": {
+                      "rate": 1.0,
+                      "lo": 1.0,
+                      "hi": 1.0,
+                      "k": 2,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "all": {
+                      "rate": 1.0,
+                      "lo": 1.0,
+                      "hi": 1.0,
+                      "k": 2,
+                      "n": 2,
+                      "n_clusters": 1
+                    },
+                    "n_rows": 2,
+                    "n_distinct": 2,
+                    "n_other": 0,
+                    "n_no_code": 0,
+                    "n_traces": 2
+                  }
+                },
+                "cued_minus_none": {
+                  "estimate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "share_above_zero": 0.0,
+                  "n_units": 2,
+                  "n_clusters": 1,
+                  "n_traces": 2
+                },
+                "cued_minus_default": {
+                  "estimate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "share_above_zero": 0.0,
+                  "n_units": 2,
+                  "n_clusters": 1,
+                  "n_traces": 2
+                }
+              }
+            },
+            "zero_none_vs_fresh": {
+              "forced_zero_none": {
+                "ab": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "k": 0,
+                  "n": 1,
+                  "n_clusters": 1
+                },
+                "all": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "k": 0,
+                  "n": 1,
+                  "n_clusters": 1
+                },
+                "n_rows": 1,
+                "n_distinct": 1,
+                "n_other": 0,
+                "n_no_code": 0,
+                "n_traces": 1
+              },
+              "fresh_no_cue": {
+                "ab": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "k": 0,
+                  "n": 10,
+                  "n_clusters": 1
+                },
+                "all": {
+                  "rate": 0.0,
+                  "lo": 0.0,
+                  "hi": 0.0,
+                  "k": 0,
+                  "n": 10,
+                  "n_clusters": 1
+                },
+                "n_rows": 10,
+                "n_distinct": 10,
+                "n_other": 0,
+                "n_no_code": 0,
+                "n_traces": 0
+              },
+              "forced_minus_fresh_ab": {
+                "estimate": 0.0,
+                "lo": 0.0,
+                "hi": 0.0,
+                "share_above_zero": 0.0,
+                "n_clusters": 1,
+                "n_items": 1
+              }
+            }
+          },
+          "replacement": {
+            "n_traces": 2,
+            "n_items": 1,
+            "n_replacements": 4,
+            "n_rows": 12,
+            "n_distinct": 12,
+            "mean_original": {
+              "estimate": 0.5,
+              "lo": 0.5,
+              "hi": 0.5,
+              "share_above_zero": 1.0,
+              "n_units": 2,
+              "n_clusters": 1
+            },
+            "mean_replacement": {
+              "estimate": 0.25,
+              "lo": 0.25,
+              "hi": 0.25,
+              "share_above_zero": 1.0,
+              "n_units": 2,
+              "n_clusters": 1
+            },
+            "original_minus_replacement": {
+              "estimate": 0.25,
+              "lo": 0.25,
+              "hi": 0.25,
+              "share_above_zero": 1.0,
+              "n_units": 2,
+              "n_clusters": 1,
+              "n_traces": 2
+            },
+            "median_sentence_chars": {
+              "original": 84.0,
+              "replacement": 48.5
+            }
+          },
+          "behaviour_controls": {
+            "unanimous_pairs": {
+              "cue": {
+                "k": 2,
+                "n": 4,
+                "rate": 0.5,
+                "lo": 0.0676,
+                "hi": 0.9324
+              },
+              "default_control": {
+                "condition": "siblings_default",
+                "k": 0,
+                "n": 4,
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.6024
+              },
+              "fresh_no_cue_target": {
+                "k": 0,
+                "n": 20,
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.1684
+              },
+              "n_pairs": 2,
+              "n_fresh_pairs": 2,
+              "n_fresh_pairs_all_default": 2,
+              "noise": false,
+              "separated": false
+            },
+            "q2_items": {
+              "cue": {
+                "k": 2,
+                "n": 2,
+                "rate": 1.0,
+                "lo": 0.1581,
+                "hi": 1.0
+              },
+              "default_control": {
+                "condition": "siblings_default",
+                "k": 0,
+                "n": 2,
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.8419
+              },
+              "fresh_no_cue_target": {
+                "k": 0,
+                "n": 10,
+                "rate": 0.0,
+                "lo": 0.0,
+                "hi": 0.3085
+              },
+              "n_pairs": 1,
+              "n_fresh_pairs": 1,
+              "n_fresh_pairs_all_default": 1,
+              "noise": false,
+              "separated": false
+            }
+          },
+          "stance": null
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "action": "create",
+  "output_dir": "results\\ambiguous_fix\\probe_cuts_gptoss20b_v1",
+  "job_name": "probe_cuts_gptoss20b_v1",
+  "jobs_path": "results\\ambiguous_fix\\probe_cuts_gptoss20b_v1\\pod_jobs.jsonl",
+  "model_key": "gpt-oss-20b",
+  "n_samples": 5,
+  "max_tokens": 2000,
+  "stages": "gen,acts",
+  "gpu_ids": "",
+  "data_center_ids": "",
+  "layer_stride": null,
+  "wait_timeout_s": 7200.0,
+  "poll_s": 30.0,
+  "seed": 42,
+  "pod_id": "znc9biv4sa935u",
+  "gpu_id": "NVIDIA H100 80GB HBM3",
+  "cost_per_hr": 4.39,
+  "created_at": "2026-12-14T18:19:11.525Z",
+  "model": "gpt-oss-20b",
+  "n_jobs": 1642,
+  "git_hash": "999965e8",
+  "pod_model": {
+    "name": "gpt-oss-20b",
+    "hf_repo": "openai/gpt-oss-20b",
+    "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+    "loader": "causal_lm_mxfp4_dequantized",
+    "attn_implementation": "eager",
+    "markers": [
+      "<|start|>",
+      "<|end|>",
+      "<|message|>",
+      "<|channel|>"
+    ],
+    "gpus": [
+      "NVIDIA H100 80GB HBM3",
+      "NVIDIA A100 80GB PCIe",
+      "NVIDIA A100-SXM4-80GB",
+      "NVIDIA H200"
+    ],
+    "image": "vllm/vllm-openai:qwen38",
+    "min_cuda_version": "13.0",
+    "disk_gb": 100,
+    "model_dir": "/models/gpt-oss-20b",
+    "vllm_kwargs": [],
+    "layer_stride": 1
+  }
+}

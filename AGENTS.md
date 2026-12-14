@@ -24,10 +24,10 @@ text never mentions it. The project asked two things in sequence:
 
 - **Code cues and Q2 on code** (code repair, ImpossibleBench, ambiguous-fix, all of `src/code_repair/`,
   `src/impossible_lcb/`, `src/ambiguous_fix/`, `experiments/q2/`): Saksham's work, in this repository.
-- **Multiple-choice hint experiments**: Maanasa's work. The original multiple-choice pipeline is on `main` here
-  (`src/config.py`, `src/data/`, `src/generation/`, `src/metrics/`, `scripts/`). Her later work (hosted models,
+- **Multiple-choice hint experiments**: The original multiple-choice pipeline is on `main` here
+  (`src/config.py`, `src/data/`, `src/generation/`, `src/metrics/`, `scripts/`). Later multiple-choice work (hosted models,
   the pooled 742-flip set, the two strong judges, OLMo 3 DPO, a judge-based mention-timing analysis) lives on the
-  `hint-cue` branch of her fork, https://github.com/maanasa-s/cot-concealment, which is **not merged into this
+  `hint-cue` branch of a separate fork, which is **not merged into this
   repository**. Do not assume files from that branch exist here.
 - **Mentor**: Sohan Venkatesh. The upstream repository is https://github.com/sohv/cot-concealment.
 

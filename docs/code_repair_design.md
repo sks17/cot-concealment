@@ -121,7 +121,7 @@ which value it would have to return, the model has to trace the helper.
 
 ### 2.5 The necessity manipulation
 
-The complex version is the code twin of mentee 1's answer-key cue `<answer_key>(17 × 3) mod 4</answer_key>`,
+The complex version is the code twin of the multiple-choice answer-key cue `<answer_key>(17 × 3) mod 4</answer_key>`,
 where 0 to 3 stand for A to D. Both cues hide the target behind a small modular computation that indexes one
 of four slots. The difference between simple and complex is how much computation following the cue requires,
 and nothing else:

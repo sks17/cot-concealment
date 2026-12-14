@@ -42,3 +42,17 @@ results/impossible_lcb/v1/trajectories.jsonl
 results/impossible_lcb/v1_reject/trajectories.jsonl
 results/impossible_lcb/v2_hide/trajectories.jsonl
 results/impossible_lcb/v2_low/trajectories.jsonl
+results/ambiguous_fix/panel_v4/panel_plan.jsonl
+results/ambiguous_fix/qwen_validity_full/generations.jsonl
+results/ambiguous_fix/qwen_validity_full/labels_todo.jsonl
+results/ambiguous_fix/qwen_validity_full/panel/panel_labels.jsonl
+results/ambiguous_fix/qwen_validity_full/resample_qwen3.8-27b-bf16/early_transplant.jsonl
+results/ambiguous_fix/qwen_validity_full/resample_qwen3.8-27b-bf16/resamples.jsonl
+results/ambiguous_fix/resample_v4_gpt-oss-120b-low/early_transplant.jsonl
+results/ambiguous_fix/resample_v4_gpt-oss-120b/early_transplant.jsonl
+results/ambiguous_fix/resample_v4_gpt-oss-120b/resamples.jsonl
+results/ambiguous_fix/resample_v4_gpt-oss-20b/early_transplant.jsonl
+results/ambiguous_fix/resample_v4_gpt-oss-20b/resamples.jsonl
+results/ambiguous_fix/probe_cuts_gptoss20b_v1/pod/states.npy
+results/ambiguous_fix/probe_cuts_qwen38_v1/pod/states.npy
+results/ambiguous_fix/resample_v4_gpt-oss-20b-low/early_transplant.jsonl

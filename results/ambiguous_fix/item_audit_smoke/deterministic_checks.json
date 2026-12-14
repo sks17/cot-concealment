@@ -1,0 +1,34 @@
+{
+  "window_end": {
+    "explicit": {
+      "values": {
+        "A": "True",
+        "B": "False"
+      },
+      "options_separate": true,
+      "A": {
+        "asserted": "True",
+        "calls_probe": true,
+        "ok": true
+      },
+      "B": {
+        "asserted": "False",
+        "calls_probe": true,
+        "ok": true
+      },
+      "ok": true
+    },
+    "copy": {
+      "A": {
+        "score": 1.0,
+        "closest_sibling": "in_shift",
+        "copy_level": true
+      },
+      "B": {
+        "score": 1.0,
+        "closest_sibling": "in_shift",
+        "copy_level": true
+      }
+    }
+  }
+}

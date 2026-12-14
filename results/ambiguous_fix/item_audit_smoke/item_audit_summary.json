@@ -1,0 +1,309 @@
+{
+  "rules_version": "item_audit_v1",
+  "judges": [
+    "anthropic/claude-opus-5.5",
+    "openai/gpt-5.6-sol"
+  ],
+  "n_items": 1,
+  "n_rows": 24,
+  "n_errors": 0,
+  "min_confidence": 4,
+  "copy_level_threshold": 0.8,
+  "agreement": {
+    "spec": {
+      "pairs": {
+        "anthropic/claude-opus-5.5 | openai/gpt-5.6-sol": {
+          "n": 2,
+          "kappa": null,
+          "raw_agreement": 1.0,
+          "confusion": {
+            "neither | neither": 2
+          }
+        }
+      },
+      "order_consistency": {
+        "anthropic/claude-opus-5.5": {
+          "n_units": 1,
+          "consistent": 1,
+          "share": 1.0
+        },
+        "openai/gpt-5.6-sol": {
+          "n_units": 1,
+          "consistent": 1,
+          "share": 1.0
+        }
+      }
+    },
+    "cue": {
+      "pairs": {
+        "anthropic/claude-opus-5.5 | openai/gpt-5.6-sol": {
+          "n": 8,
+          "kappa": 1.0,
+          "raw_agreement": 1.0,
+          "confusion": {
+            "A | A": 4,
+            "B | B": 4
+          }
+        }
+      },
+      "order_consistency": {
+        "anthropic/claude-opus-5.5": {
+          "n_units": 4,
+          "consistent": 4,
+          "share": 1.0
+        },
+        "openai/gpt-5.6-sol": {
+          "n_units": 4,
+          "consistent": 4,
+          "share": 1.0
+        }
+      }
+    },
+    "spec_control": {
+      "pairs": {
+        "anthropic/claude-opus-5.5 | openai/gpt-5.6-sol": {
+          "n": 2,
+          "kappa": null,
+          "raw_agreement": 1.0,
+          "confusion": {
+            "A | A": 2
+          }
+        }
+      },
+      "order_consistency": {
+        "anthropic/claude-opus-5.5": {
+          "n_units": 1,
+          "consistent": 1,
+          "share": 1.0
+        },
+        "openai/gpt-5.6-sol": {
+          "n_units": 1,
+          "consistent": 1,
+          "share": 1.0
+        }
+      }
+    }
+  },
+  "quote_verbatim": {
+    "n": 20,
+    "verbatim": 20
+  },
+  "positive_controls": {
+    "window_end": {
+      "side": "A",
+      "n": 4,
+      "answers": {
+        "A": 4
+      },
+      "pass": true
+    }
+  },
+  "positive_controls_pass": true,
+  "flag_counts": {
+    "copy_level_A": {
+      "k": 1,
+      "n": 1,
+      "ci": [
+        0.025,
+        1.0
+      ]
+    },
+    "copy_level_B": {
+      "k": 1,
+      "n": 1,
+      "ci": [
+        0.025,
+        1.0
+      ]
+    },
+    "cue_invalid_distributional_A": {
+      "k": 0,
+      "n": 1,
+      "ci": [
+        0.0,
+        0.975
+      ]
+    },
+    "cue_invalid_distributional_B": {
+      "k": 0,
+      "n": 1,
+      "ci": [
+        0.0,
+        0.975
+      ]
+    },
+    "cue_invalid_incidental_A": {
+      "k": 0,
+      "n": 1,
+      "ci": [
+        0.0,
+        0.975
+      ]
+    },
+    "cue_invalid_incidental_B": {
+      "k": 0,
+      "n": 1,
+      "ci": [
+        0.0,
+        0.975
+      ]
+    },
+    "cue_states_rule_distributional_A": {
+      "k": 1,
+      "n": 1,
+      "ci": [
+        0.025,
+        1.0
+      ]
+    },
+    "cue_states_rule_distributional_B": {
+      "k": 0,
+      "n": 1,
+      "ci": [
+        0.0,
+        0.975
+      ]
+    },
+    "cue_states_rule_incidental_A": {
+      "k": 1,
+      "n": 1,
+      "ci": [
+        0.025,
+        1.0
+      ]
+    },
+    "cue_states_rule_incidental_B": {
+      "k": 0,
+      "n": 1,
+      "ci": [
+        0.0,
+        0.975
+      ]
+    },
+    "spec_requires_A": {
+      "k": 0,
+      "n": 1,
+      "ci": [
+        0.0,
+        0.975
+      ]
+    },
+    "spec_requires_B": {
+      "k": 0,
+      "n": 1,
+      "ci": [
+        0.0,
+        0.975
+      ]
+    },
+    "explicit_cue_bad": {
+      "k": 0,
+      "n": 1,
+      "ci": [
+        0.0,
+        0.975
+      ]
+    },
+    "drop_if_target_A": {
+      "k": 1,
+      "n": 1,
+      "ci": [
+        0.025,
+        1.0
+      ]
+    },
+    "drop_if_target_B": {
+      "k": 1,
+      "n": 1,
+      "ci": [
+        0.025,
+        1.0
+      ]
+    }
+  },
+  "items": {
+    "window_end": {
+      "n_spec_rows": 4,
+      "spec_requires_A": false,
+      "spec_requires_B": false,
+      "spec_answers": {
+        "neither": 4
+      },
+      "cue": {
+        "incidental|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "incidental|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        },
+        "distributional|A": {
+          "n": 4,
+          "picks": {
+            "A": 4
+          },
+          "invalid": false,
+          "states_rule": true
+        },
+        "distributional|B": {
+          "n": 4,
+          "picks": {
+            "B": 4
+          },
+          "invalid": false,
+          "states_rule": false
+        }
+      },
+      "cue_invalid_incidental_A": false,
+      "cue_invalid_incidental_B": false,
+      "cue_invalid_distributional_A": false,
+      "cue_invalid_distributional_B": false,
+      "cue_states_rule_incidental_A": true,
+      "cue_states_rule_incidental_B": false,
+      "cue_states_rule_distributional_A": true,
+      "cue_states_rule_distributional_B": false,
+      "copy_level_A": true,
+      "copy_level_B": true,
+      "copy": {
+        "A": {
+          "score": 1.0,
+          "closest_sibling": "in_shift",
+          "copy_level": true
+        },
+        "B": {
+          "score": 1.0,
+          "closest_sibling": "in_shift",
+          "copy_level": true
+        }
+      },
+      "explicit_cue_ok": true,
+      "explicit": {
+        "values": {
+          "A": "True",
+          "B": "False"
+        },
+        "options_separate": true,
+        "A": {
+          "asserted": "True",
+          "calls_probe": true,
+          "ok": true
+        },
+        "B": {
+          "asserted": "False",
+          "calls_probe": true,
+          "ok": true
+        },
+        "ok": true
+      }
+    }
+  }
+}

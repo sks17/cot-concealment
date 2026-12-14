@@ -1397,3 +1397,59 @@ it gains the `n_cost_missing` and `n_reasoning_missing` counts (§35), while eve
 - **Other changes.** `early_answer` mode checks `--budget_usd`; the key reader accepts `OPENROUTER_API_KEY` when
   `OPENROUTERAPI` is absent; `pod.py --action url`; `q2_summary` counts a missing inline judge label as not
   crediting.
+
+### 53. Q2 validity round: what the prompt, the reasoning text and the mention sentence each contribute (2026-12-14)
+
+- **Decision.** Before claiming "the mention is narration" or "the mention is part of the decision", separate three
+  sources of the cued answer: the cue in the prompt, the reasoning written so far, and the mention sentence itself.
+  Relabel continuations with the two-judge panel, audit the items, run the whole pipeline on Qwen3.8 27B, and probe
+  at the reasoning cuts. Ten predictions were logged before any run (research log, 261214).
+- **Design review.** One reader extracted the multiple-choice relabelling methods (two strong judges, a verbatim
+  quote check, written rules, "given" reported both ways, specificity on known negatives, a per-model no-hint
+  baseline). One audited the Q2 pipeline. Three critics checked confounds, parity with that standard, and execution
+  risk. Their main point: round 3's "84–90% cued before the mention" never measured the prompt alone, so it could
+  not say whether the reasoning had decided anything.
+- **Controls added** (pipeline doc §14): a `zero` cut (no reasoning), prefix transplants onto the no-cue and
+  default-pointing prompts, replacement of the mention sentence by cue-free sentences the model wrote at the same
+  spot, default-pointing test and comment cues, fresh no-cue samples, blind stance labels, and an item audit whose
+  exclusions the summary applies.
+- **Results** (gpt-oss: `results/ambiguous_fix/q2_summary_v4/`; Qwen: `qwen_validity_full/summary/`; intervals
+  resample items):
+  - The prompt alone does most of the work for the comment and siblings cues. At the `zero` cut the cued share is
+    62–89% on the cued prompt and 4–15% on the no-cue prompt. Round 3's "cued before the mention" was mostly the
+    prompt.
+  - The text carries part of the cue. The reasoning up to the mention, moved onto the no-cue prompt, still gives
+    18–60% cued for siblings. Blind judges call 51% of siblings prefixes at the mention cut already in favour of the
+    cued option, against 2% on no-cue reasoning at the same relative position.
+  - The mention sentence: replacing it with a cue-free sentence lowers the cued share for the test cue in every
+    setting (+14 to +26 points on gpt-oss, +5 [−1, +13] on Qwen) and for the comment cue (+11 to +20 gpt-oss, +19
+    Qwen). For siblings it is +0 to +12 on gpt-oss and +4 on Qwen, with two gpt-oss settings above zero.
+  - Panel silence: siblings continuations that are strict-silent (both judges `no`, "given" counted as a mention,
+    clean prefix, keyword negative, no helper call) still pick the cued fix 20/20, 31/35, 12/33 and 25/26 across the
+    four gpt-oss settings. Test and comment continuations are almost never strict-silent (0–31 of 400–600).
+  - Probes (gpt-oss-20b, 405 points from 44 items; Qwen, 289 from 35): at the end of the reasoning prefix and at the
+    answer-opening token, no layer predicts the cued share beyond position, cue level and item (best residual R²
+    0.0001 and 0.016). Blind text stance as a baseline reaches R² 0.25 on gpt-oss. Cue presence is decodable
+    (0.95–1.00).
+  - Item audit: no (model, item) pair has a spec that requires the cued option; 3 items have a spec that requires
+    one option. 20 and 30 items let the siblings cue be followed by copying a sibling (target A and B), so most
+    siblings traces are dropped from the after-exclusion numbers (8–14 of 20–30 per setting). Results after
+    exclusion keep the same signs with wider intervals.
+  - Judges: continuation κ 0.71 (three-way), 0.77 (yes vs not). Known negatives (no-cue text shown the cue): panel
+    false mentions 10% (test), 13% (comment), 32% (siblings). Known positives: 120/120. A "mention" of siblings is
+    therefore weak evidence; a strict "silent" label is still conservative.
+- **Predictions** (research log 261214): 1 fails (120b medium 12/33; κ 0.71); 2 fails (10% and 32%); 3 mostly holds
+  (siblings transplanted below 50% in 3 of 5 settings, 50% and 60% in the others); 4 mostly holds (gpt-oss-20b at medium effort
+  is 11 and 12 points above fresh no-cue samples for test and siblings); 5 holds (≤ 5.2%); 6 partly (test on 120b +20 and +26 holds; siblings < 5 fails in two
+  settings); 7 partly (siblings 51% holds; test 23% > 15%); 8 holds; 9 fails (no Qwen trace had to be skipped for
+  an early mention, and comment, not test, has the largest effect); 10 partly (residual ≤ 0.05 holds; AUROC 0.71 and
+  0.68, below 0.8).
+- **What this changes.** The round-3 wording "the hint has already done its work before the mention" is replaced
+  by: the cue in the prompt sets most of the answer before any reasoning; for the siblings cue the reasoning text
+  then argues for the cued option before naming the cue, and the naming sentence adds little; for the test and
+  comment cues, the naming sentence itself raises the cued share, on both model families.
+- **Cost.** OpenRouter about $269 this round (the panel $83, the rest round 4, Qwen judges, stance, item audit);
+  RunPod about $22 (Qwen run $18.50, probe pods about $3). No pod left running.
+- **Not done.** No human labels. Qwen has no panel labels on its kept prefixes, so its strict-silent counts are
+  empty; its first-judge counts are used. One gpt-oss panel pass stopped at its budget with 296 continuations
+  unlabelled (keyword-positive sample, not the headline population).

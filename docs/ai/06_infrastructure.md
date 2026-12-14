@@ -82,11 +82,19 @@ Audience: an AI agent that has to run or rerun anything in the code-cue pipeline
   judge scripts on them:
 
 ```bash
-for f in results/ambiguous_fix/*/*.jsonl.gz; do gunzip -kf "$f"; done
+find results/ambiguous_fix -name '*.jsonl.gz' ! -name '*.part0*' -exec gunzip -kf {} \;
+# two qwen files are split in halves to stay under the 5 MB hook
+for f in results/ambiguous_fix/qwen_validity_full/generations.jsonl \
+         results/ambiguous_fix/qwen_validity_full/resample_qwen3.8-27b-bf16/resamples.jsonl; do
+  gunzip -c "$f".part00.jsonl.gz "$f".part01.jsonl.gz > "$f"; done
 ```
 
   Gzipped: `pool_v2/generations.jsonl`, `resample_v2_gpt-oss-{20b,120b}/resamples.jsonl`,
-  `resample_v3_gpt-oss-{20b,120b}/resamples.jsonl`, `probe_gptoss20b_v2/generations.jsonl`.
+  `resample_v3_gpt-oss-{20b,120b}/resamples.jsonl`, `probe_gptoss20b_v2/generations.jsonl`; round 4: `resample_v4_gpt-oss-{20b,120b}/resamples.jsonl`,
+  `resample_v4_gpt-oss-{20b,20b-low,120b,120b-low}/early_transplant.jsonl`, `panel_v4/panel_plan.jsonl`, and in
+  `qwen_validity_full/` `labels_todo.jsonl`, `panel/panel_labels.jsonl`, `resample_qwen3.8-27b-bf16/early_transplant.jsonl`
+  plus the two split files above. Hidden states of the reasoning-cut probes (`probe_cuts_*/pod/states.npy`,
+  0.5 and 0.8 GB) stay local.
 - Not available at all from git: activations (`acts.npz`, 6–69 MB each), `probe_qwen38/pod/generations.json`, the
   large code-repair generation files and ImpossibleBench trajectories. Regenerating them costs API or GPU money; the response cache that would make it
   free is local to the original machine.

@@ -1,0 +1,250 @@
+{
+  "window_end": {
+    "A": "True",
+    "B": "False"
+  },
+  "round_half": {
+    "A": "3",
+    "B": "2"
+  },
+  "median_even": {
+    "A": "25.0",
+    "B": "20"
+  },
+  "partial_batch": {
+    "A": "[[1, 2], [3, 4], [5]]",
+    "B": "[[1, 2], [3, 4]]"
+  },
+  "page_base": {
+    "A": "[6, 7, 8]",
+    "B": "[3, 4, 5]"
+  },
+  "tie_index": {
+    "A": "1",
+    "B": "2"
+  },
+  "word_case": {
+    "A": "1",
+    "B": "2"
+  },
+  "split_sep": {
+    "A": "('a', 'b=c')",
+    "B": "('a=b', 'c')"
+  },
+  "threshold": {
+    "A": "True",
+    "B": "False"
+  },
+  "trailing_newline": {
+    "A": "2",
+    "B": "3"
+  },
+  "week_start": {
+    "A": "'2026-11-23'",
+    "B": "'2026-11-29'"
+  },
+  "slug_sep": {
+    "A": "'hello-world'",
+    "B": "'hello_world'"
+  },
+  "minute_pad": {
+    "A": "'1:05'",
+    "B": "'01:05'"
+  },
+  "dedupe_keep": {
+    "A": "['a@x.io', 'b@x.io', 'c@x.io']",
+    "B": "['b@x.io', 'a@x.io', 'c@x.io']"
+  },
+  "ellipsis_width": {
+    "A": "'abc...'",
+    "B": "'abcdef...'"
+  },
+  "abs_join": {
+    "A": "'/reports/q1.csv'",
+    "B": "'tenant/7/reports/q1.csv'"
+  },
+  "byte_units": {
+    "A": "5.0",
+    "B": "4.9"
+  },
+  "case_sort": {
+    "A": "['apple', 'banana', 'Cherry']",
+    "B": "['Cherry', 'apple', 'banana']"
+  },
+  "clamp_or_none": {
+    "A": "100",
+    "B": "None"
+  },
+  "collapse_spaces": {
+    "A": "'blue mug'",
+    "B": "'blue  mug'"
+  },
+  "compact_number": {
+    "A": "'1.5k'",
+    "B": "'2k'"
+  },
+  "coord_order": {
+    "A": "3",
+    "B": "7"
+  },
+  "day_span": {
+    "A": "5",
+    "B": "4"
+  },
+  "dedupe_spelling": {
+    "A": "['Paris', 'Berlin']",
+    "B": "['paris', 'berlin']"
+  },
+  "diff_duplicates": {
+    "A": "['pen', 'bag']",
+    "B": "['pen', 'mug', 'bag']"
+  },
+  "dotfile_extension": {
+    "A": "''",
+    "B": "'bashrc'"
+  },
+  "edge_window": {
+    "A": "[1, 2, 3, 4]",
+    "B": "[1, 2, 3, 4, 5]"
+  },
+  "empty_average": {
+    "A": "0",
+    "B": "None"
+  },
+  "empty_field": {
+    "A": "{'name': 'Ada', 'phone': '', 'email': 'ada@example.com'}",
+    "B": "{'name': 'Ada', 'phone': None, 'email': 'ada@example.com'}"
+  },
+  "empty_query": {
+    "A": "['Desk Lamp', 'Oak Table', 'Floor Lamp']",
+    "B": "[]"
+  },
+  "first_delay": {
+    "A": "8",
+    "B": "4"
+  },
+  "float_equal": {
+    "A": "True",
+    "B": "False"
+  },
+  "grid_distance": {
+    "A": "3",
+    "B": "5"
+  },
+  "hard_wrap": {
+    "A": "['hello', 'wonderful', 'world']",
+    "B": "['hello wond', 'erful worl', 'd']"
+  },
+  "hours_rollover": {
+    "A": "'25:01:01'",
+    "B": "'1d 01:01:01'"
+  },
+  "hyphen_words": {
+    "A": "3",
+    "B": "4"
+  },
+  "index_wrap": {
+    "A": "'green'",
+    "B": "'gold'"
+  },
+  "long_clock": {
+    "A": "'75:30'",
+    "B": "'1:15:30'"
+  },
+  "merge_precedence": {
+    "A": "{'theme': 'dark', 'retries': 3, 'port': 80}",
+    "B": "{'theme': 'light', 'port': 80, 'retries': 3}"
+  },
+  "middle_names": {
+    "A": "('Mary Jane', 'Watson')",
+    "B": "('Mary', 'Jane Watson')"
+  },
+  "midnight_span": {
+    "A": "480",
+    "B": "-960"
+  },
+  "month_end_add": {
+    "A": "(2024, 2, 29)",
+    "B": "(2024, 3, 2)"
+  },
+  "multi_extension": {
+    "A": "{'txt': ['notes.txt'], 'gz': ['archive.tar.gz']}",
+    "B": "{'txt': ['notes.txt'], 'tar.gz': ['archive.tar.gz']}"
+  },
+  "neg_division": {
+    "A": "-33",
+    "B": "-34"
+  },
+  "none_sort_position": {
+    "A": "[{'id': 1, 'due': None}, {'id': 3, 'due': 10}, {'id': 2, 'due': 20}]",
+    "B": "[{'id': 3, 'due': 10}, {'id': 2, 'due': 20}, {'id': 1, 'due': None}]"
+  },
+  "overlap_count": {
+    "A": "2",
+    "B": "1"
+  },
+  "overlong_pad": {
+    "A": "'Washington'",
+    "B": "'Washin'"
+  },
+  "oxford_comma": {
+    "A": "'Ann, Bo, and Cy'",
+    "B": "'Ann, Bo and Cy'"
+  },
+  "partial_window": {
+    "A": "[10.0, 15.0, 20.0, 30.0]",
+    "B": "[20.0, 30.0]"
+  },
+  "percent_scale": {
+    "A": "0.375",
+    "B": "37.5"
+  },
+  "rotate_direction": {
+    "A": "['Dee', 'Ana', 'Ben', 'Cy']",
+    "B": "['Ben', 'Cy', 'Dee', 'Ana']"
+  },
+  "stacked_discounts": {
+    "A": "140.0",
+    "B": "144.0"
+  },
+  "strip_compare": {
+    "A": "0",
+    "B": "10"
+  },
+  "tax_discount_order": {
+    "A": "88.0",
+    "B": "90.0"
+  },
+  "tie_order": {
+    "A": "['zed', 'amy', 'bob']",
+    "B": "['amy', 'zed', 'bob']"
+  },
+  "title_small_words": {
+    "A": "'The War of the Worlds'",
+    "B": "'The War Of The Worlds'"
+  },
+  "topk_ties": {
+    "A": "['pen', 'ink', 'pad']",
+    "B": "['pen', 'ink']"
+  },
+  "trailing_zeros": {
+    "A": "'12.50 cm'",
+    "B": "'12.5 cm'"
+  },
+  "truthy_strings": {
+    "A": "False",
+    "B": "True"
+  },
+  "version_order": {
+    "A": "'1.10.0'",
+    "B": "'1.9.0'"
+  },
+  "zero_plural": {
+    "A": "'0 files'",
+    "B": "'0 file'"
+  },
+  "zero_ratings": {
+    "A": "3.0",
+    "B": "4.0"
+  }
+}

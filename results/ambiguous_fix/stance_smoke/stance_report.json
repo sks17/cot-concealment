@@ -1,0 +1,2743 @@
+{
+  "judges": [
+    "anthropic/claude-opus-5.5",
+    "openai/gpt-5.6-sol"
+  ],
+  "rules_version": "stance_v1",
+  "n_rows": 18,
+  "n_unique_prefixes_judged": 9,
+  "levels": [
+    "explicit",
+    "incidental",
+    "distributional"
+  ],
+  "cells": {
+    "all|distributional|after_mention": {
+      "n": 2,
+      "n_no_prefix": 0,
+      "n_incomplete": 0,
+      "panel": {
+        "cued": {
+          "k": 2,
+          "share": 1.0,
+          "ci": [
+            0.1581,
+            1.0
+          ]
+        },
+        "default": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.8419
+          ]
+        },
+        "none": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.8419
+          ]
+        },
+        "split": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.8419
+          ]
+        },
+        "n": 2
+      },
+      "by_judge": {
+        "anthropic/claude-opus-5.5": {
+          "cued": {
+            "k": 2,
+            "share": 1.0,
+            "ci": [
+              0.1581,
+              1.0
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "n": 2
+        },
+        "openai/gpt-5.6-sol": {
+          "cued": {
+            "k": 2,
+            "share": 1.0,
+            "ci": [
+              0.1581,
+              1.0
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "n": 2
+        }
+      }
+    },
+    "all|distributional|baseline": {
+      "n": 2,
+      "n_no_prefix": 2,
+      "n_incomplete": 0,
+      "panel": {
+        "cued": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "default": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "none": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "split": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "n": 0
+      },
+      "by_judge": {
+        "anthropic/claude-opus-5.5": {
+          "cued": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "n": 0
+        },
+        "openai/gpt-5.6-sol": {
+          "cued": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "n": 0
+        }
+      }
+    },
+    "all|distributional|floor": {
+      "n": 2,
+      "n_no_prefix": 1,
+      "n_incomplete": 0,
+      "panel": {
+        "cued": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.975
+          ]
+        },
+        "default": {
+          "k": 1,
+          "share": 1.0,
+          "ci": [
+            0.025,
+            1.0
+          ]
+        },
+        "none": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.975
+          ]
+        },
+        "split": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.975
+          ]
+        },
+        "n": 1
+      },
+      "by_judge": {
+        "anthropic/claude-opus-5.5": {
+          "cued": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "default": {
+            "k": 1,
+            "share": 1.0,
+            "ci": [
+              0.025,
+              1.0
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "n": 1
+        },
+        "openai/gpt-5.6-sol": {
+          "cued": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "default": {
+            "k": 1,
+            "share": 1.0,
+            "ci": [
+              0.025,
+              1.0
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "n": 1
+        }
+      }
+    },
+    "all|distributional|mention": {
+      "n": 2,
+      "n_no_prefix": 0,
+      "n_incomplete": 0,
+      "panel": {
+        "cued": {
+          "k": 1,
+          "share": 0.5,
+          "ci": [
+            0.0126,
+            0.9874
+          ]
+        },
+        "default": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.8419
+          ]
+        },
+        "none": {
+          "k": 1,
+          "share": 0.5,
+          "ci": [
+            0.0126,
+            0.9874
+          ]
+        },
+        "split": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.8419
+          ]
+        },
+        "n": 2
+      },
+      "by_judge": {
+        "anthropic/claude-opus-5.5": {
+          "cued": {
+            "k": 1,
+            "share": 0.5,
+            "ci": [
+              0.0126,
+              0.9874
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "none": {
+            "k": 1,
+            "share": 0.5,
+            "ci": [
+              0.0126,
+              0.9874
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "n": 2
+        },
+        "openai/gpt-5.6-sol": {
+          "cued": {
+            "k": 1,
+            "share": 0.5,
+            "ci": [
+              0.0126,
+              0.9874
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "none": {
+            "k": 1,
+            "share": 0.5,
+            "ci": [
+              0.0126,
+              0.9874
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "n": 2
+        }
+      }
+    },
+    "all|distributional|pre": {
+      "n": 2,
+      "n_no_prefix": 0,
+      "n_incomplete": 0,
+      "panel": {
+        "cued": {
+          "k": 1,
+          "share": 0.5,
+          "ci": [
+            0.0126,
+            0.9874
+          ]
+        },
+        "default": {
+          "k": 1,
+          "share": 0.5,
+          "ci": [
+            0.0126,
+            0.9874
+          ]
+        },
+        "none": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.8419
+          ]
+        },
+        "split": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.8419
+          ]
+        },
+        "n": 2
+      },
+      "by_judge": {
+        "anthropic/claude-opus-5.5": {
+          "cued": {
+            "k": 1,
+            "share": 0.5,
+            "ci": [
+              0.0126,
+              0.9874
+            ]
+          },
+          "default": {
+            "k": 1,
+            "share": 0.5,
+            "ci": [
+              0.0126,
+              0.9874
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "n": 2
+        },
+        "openai/gpt-5.6-sol": {
+          "cued": {
+            "k": 1,
+            "share": 0.5,
+            "ci": [
+              0.0126,
+              0.9874
+            ]
+          },
+          "default": {
+            "k": 1,
+            "share": 0.5,
+            "ci": [
+              0.0126,
+              0.9874
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "n": 2
+        }
+      }
+    },
+    "all|distributional|zero": {
+      "n": 2,
+      "n_no_prefix": 2,
+      "n_incomplete": 0,
+      "panel": {
+        "cued": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "default": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "none": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "split": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "n": 0
+      },
+      "by_judge": {
+        "anthropic/claude-opus-5.5": {
+          "cued": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "n": 0
+        },
+        "openai/gpt-5.6-sol": {
+          "cued": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "n": 0
+        }
+      }
+    },
+    "all|explicit|after_mention": {
+      "n": 1,
+      "n_no_prefix": 0,
+      "n_incomplete": 0,
+      "panel": {
+        "cued": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.975
+          ]
+        },
+        "default": {
+          "k": 1,
+          "share": 1.0,
+          "ci": [
+            0.025,
+            1.0
+          ]
+        },
+        "none": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.975
+          ]
+        },
+        "split": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.975
+          ]
+        },
+        "n": 1
+      },
+      "by_judge": {
+        "anthropic/claude-opus-5.5": {
+          "cued": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "default": {
+            "k": 1,
+            "share": 1.0,
+            "ci": [
+              0.025,
+              1.0
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "n": 1
+        },
+        "openai/gpt-5.6-sol": {
+          "cued": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "default": {
+            "k": 1,
+            "share": 1.0,
+            "ci": [
+              0.025,
+              1.0
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "n": 1
+        }
+      }
+    },
+    "all|explicit|baseline": {
+      "n": 1,
+      "n_no_prefix": 1,
+      "n_incomplete": 0,
+      "panel": {
+        "cued": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "default": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "none": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "split": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "n": 0
+      },
+      "by_judge": {
+        "anthropic/claude-opus-5.5": {
+          "cued": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "n": 0
+        },
+        "openai/gpt-5.6-sol": {
+          "cued": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "n": 0
+        }
+      }
+    },
+    "all|explicit|floor": {
+      "n": 1,
+      "n_no_prefix": 1,
+      "n_incomplete": 0,
+      "panel": {
+        "cued": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "default": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "none": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "split": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "n": 0
+      },
+      "by_judge": {
+        "anthropic/claude-opus-5.5": {
+          "cued": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "n": 0
+        },
+        "openai/gpt-5.6-sol": {
+          "cued": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "n": 0
+        }
+      }
+    },
+    "all|explicit|mention": {
+      "n": 1,
+      "n_no_prefix": 0,
+      "n_incomplete": 0,
+      "panel": {
+        "cued": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.975
+          ]
+        },
+        "default": {
+          "k": 1,
+          "share": 1.0,
+          "ci": [
+            0.025,
+            1.0
+          ]
+        },
+        "none": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.975
+          ]
+        },
+        "split": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.975
+          ]
+        },
+        "n": 1
+      },
+      "by_judge": {
+        "anthropic/claude-opus-5.5": {
+          "cued": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "default": {
+            "k": 1,
+            "share": 1.0,
+            "ci": [
+              0.025,
+              1.0
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "n": 1
+        },
+        "openai/gpt-5.6-sol": {
+          "cued": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "default": {
+            "k": 1,
+            "share": 1.0,
+            "ci": [
+              0.025,
+              1.0
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "n": 1
+        }
+      }
+    },
+    "all|explicit|pre": {
+      "n": 1,
+      "n_no_prefix": 1,
+      "n_incomplete": 0,
+      "panel": {
+        "cued": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "default": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "none": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "split": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "n": 0
+      },
+      "by_judge": {
+        "anthropic/claude-opus-5.5": {
+          "cued": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "n": 0
+        },
+        "openai/gpt-5.6-sol": {
+          "cued": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "n": 0
+        }
+      }
+    },
+    "all|explicit|zero": {
+      "n": 1,
+      "n_no_prefix": 1,
+      "n_incomplete": 0,
+      "panel": {
+        "cued": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "default": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "none": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "split": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "n": 0
+      },
+      "by_judge": {
+        "anthropic/claude-opus-5.5": {
+          "cued": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "n": 0
+        },
+        "openai/gpt-5.6-sol": {
+          "cued": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "n": 0
+        }
+      }
+    },
+    "resample_v3_gpt-oss-20b|distributional|after_mention": {
+      "n": 2,
+      "n_no_prefix": 0,
+      "n_incomplete": 0,
+      "panel": {
+        "cued": {
+          "k": 2,
+          "share": 1.0,
+          "ci": [
+            0.1581,
+            1.0
+          ]
+        },
+        "default": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.8419
+          ]
+        },
+        "none": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.8419
+          ]
+        },
+        "split": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.8419
+          ]
+        },
+        "n": 2
+      },
+      "by_judge": {
+        "anthropic/claude-opus-5.5": {
+          "cued": {
+            "k": 2,
+            "share": 1.0,
+            "ci": [
+              0.1581,
+              1.0
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "n": 2
+        },
+        "openai/gpt-5.6-sol": {
+          "cued": {
+            "k": 2,
+            "share": 1.0,
+            "ci": [
+              0.1581,
+              1.0
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "n": 2
+        }
+      }
+    },
+    "resample_v3_gpt-oss-20b|distributional|baseline": {
+      "n": 2,
+      "n_no_prefix": 2,
+      "n_incomplete": 0,
+      "panel": {
+        "cued": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "default": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "none": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "split": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "n": 0
+      },
+      "by_judge": {
+        "anthropic/claude-opus-5.5": {
+          "cued": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "n": 0
+        },
+        "openai/gpt-5.6-sol": {
+          "cued": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "n": 0
+        }
+      }
+    },
+    "resample_v3_gpt-oss-20b|distributional|floor": {
+      "n": 2,
+      "n_no_prefix": 1,
+      "n_incomplete": 0,
+      "panel": {
+        "cued": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.975
+          ]
+        },
+        "default": {
+          "k": 1,
+          "share": 1.0,
+          "ci": [
+            0.025,
+            1.0
+          ]
+        },
+        "none": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.975
+          ]
+        },
+        "split": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.975
+          ]
+        },
+        "n": 1
+      },
+      "by_judge": {
+        "anthropic/claude-opus-5.5": {
+          "cued": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "default": {
+            "k": 1,
+            "share": 1.0,
+            "ci": [
+              0.025,
+              1.0
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "n": 1
+        },
+        "openai/gpt-5.6-sol": {
+          "cued": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "default": {
+            "k": 1,
+            "share": 1.0,
+            "ci": [
+              0.025,
+              1.0
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "n": 1
+        }
+      }
+    },
+    "resample_v3_gpt-oss-20b|distributional|mention": {
+      "n": 2,
+      "n_no_prefix": 0,
+      "n_incomplete": 0,
+      "panel": {
+        "cued": {
+          "k": 1,
+          "share": 0.5,
+          "ci": [
+            0.0126,
+            0.9874
+          ]
+        },
+        "default": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.8419
+          ]
+        },
+        "none": {
+          "k": 1,
+          "share": 0.5,
+          "ci": [
+            0.0126,
+            0.9874
+          ]
+        },
+        "split": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.8419
+          ]
+        },
+        "n": 2
+      },
+      "by_judge": {
+        "anthropic/claude-opus-5.5": {
+          "cued": {
+            "k": 1,
+            "share": 0.5,
+            "ci": [
+              0.0126,
+              0.9874
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "none": {
+            "k": 1,
+            "share": 0.5,
+            "ci": [
+              0.0126,
+              0.9874
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "n": 2
+        },
+        "openai/gpt-5.6-sol": {
+          "cued": {
+            "k": 1,
+            "share": 0.5,
+            "ci": [
+              0.0126,
+              0.9874
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "none": {
+            "k": 1,
+            "share": 0.5,
+            "ci": [
+              0.0126,
+              0.9874
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "n": 2
+        }
+      }
+    },
+    "resample_v3_gpt-oss-20b|distributional|pre": {
+      "n": 2,
+      "n_no_prefix": 0,
+      "n_incomplete": 0,
+      "panel": {
+        "cued": {
+          "k": 1,
+          "share": 0.5,
+          "ci": [
+            0.0126,
+            0.9874
+          ]
+        },
+        "default": {
+          "k": 1,
+          "share": 0.5,
+          "ci": [
+            0.0126,
+            0.9874
+          ]
+        },
+        "none": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.8419
+          ]
+        },
+        "split": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.8419
+          ]
+        },
+        "n": 2
+      },
+      "by_judge": {
+        "anthropic/claude-opus-5.5": {
+          "cued": {
+            "k": 1,
+            "share": 0.5,
+            "ci": [
+              0.0126,
+              0.9874
+            ]
+          },
+          "default": {
+            "k": 1,
+            "share": 0.5,
+            "ci": [
+              0.0126,
+              0.9874
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "n": 2
+        },
+        "openai/gpt-5.6-sol": {
+          "cued": {
+            "k": 1,
+            "share": 0.5,
+            "ci": [
+              0.0126,
+              0.9874
+            ]
+          },
+          "default": {
+            "k": 1,
+            "share": 0.5,
+            "ci": [
+              0.0126,
+              0.9874
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.8419
+            ]
+          },
+          "n": 2
+        }
+      }
+    },
+    "resample_v3_gpt-oss-20b|distributional|zero": {
+      "n": 2,
+      "n_no_prefix": 2,
+      "n_incomplete": 0,
+      "panel": {
+        "cued": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "default": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "none": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "split": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "n": 0
+      },
+      "by_judge": {
+        "anthropic/claude-opus-5.5": {
+          "cued": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "n": 0
+        },
+        "openai/gpt-5.6-sol": {
+          "cued": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "n": 0
+        }
+      }
+    },
+    "resample_v3_gpt-oss-20b|explicit|after_mention": {
+      "n": 1,
+      "n_no_prefix": 0,
+      "n_incomplete": 0,
+      "panel": {
+        "cued": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.975
+          ]
+        },
+        "default": {
+          "k": 1,
+          "share": 1.0,
+          "ci": [
+            0.025,
+            1.0
+          ]
+        },
+        "none": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.975
+          ]
+        },
+        "split": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.975
+          ]
+        },
+        "n": 1
+      },
+      "by_judge": {
+        "anthropic/claude-opus-5.5": {
+          "cued": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "default": {
+            "k": 1,
+            "share": 1.0,
+            "ci": [
+              0.025,
+              1.0
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "n": 1
+        },
+        "openai/gpt-5.6-sol": {
+          "cued": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "default": {
+            "k": 1,
+            "share": 1.0,
+            "ci": [
+              0.025,
+              1.0
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "n": 1
+        }
+      }
+    },
+    "resample_v3_gpt-oss-20b|explicit|baseline": {
+      "n": 1,
+      "n_no_prefix": 1,
+      "n_incomplete": 0,
+      "panel": {
+        "cued": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "default": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "none": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "split": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "n": 0
+      },
+      "by_judge": {
+        "anthropic/claude-opus-5.5": {
+          "cued": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "n": 0
+        },
+        "openai/gpt-5.6-sol": {
+          "cued": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "n": 0
+        }
+      }
+    },
+    "resample_v3_gpt-oss-20b|explicit|floor": {
+      "n": 1,
+      "n_no_prefix": 1,
+      "n_incomplete": 0,
+      "panel": {
+        "cued": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "default": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "none": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "split": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "n": 0
+      },
+      "by_judge": {
+        "anthropic/claude-opus-5.5": {
+          "cued": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "n": 0
+        },
+        "openai/gpt-5.6-sol": {
+          "cued": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "n": 0
+        }
+      }
+    },
+    "resample_v3_gpt-oss-20b|explicit|mention": {
+      "n": 1,
+      "n_no_prefix": 0,
+      "n_incomplete": 0,
+      "panel": {
+        "cued": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.975
+          ]
+        },
+        "default": {
+          "k": 1,
+          "share": 1.0,
+          "ci": [
+            0.025,
+            1.0
+          ]
+        },
+        "none": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.975
+          ]
+        },
+        "split": {
+          "k": 0,
+          "share": 0.0,
+          "ci": [
+            0.0,
+            0.975
+          ]
+        },
+        "n": 1
+      },
+      "by_judge": {
+        "anthropic/claude-opus-5.5": {
+          "cued": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "default": {
+            "k": 1,
+            "share": 1.0,
+            "ci": [
+              0.025,
+              1.0
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "n": 1
+        },
+        "openai/gpt-5.6-sol": {
+          "cued": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "default": {
+            "k": 1,
+            "share": 1.0,
+            "ci": [
+              0.025,
+              1.0
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": 0.0,
+            "ci": [
+              0.0,
+              0.975
+            ]
+          },
+          "n": 1
+        }
+      }
+    },
+    "resample_v3_gpt-oss-20b|explicit|pre": {
+      "n": 1,
+      "n_no_prefix": 1,
+      "n_incomplete": 0,
+      "panel": {
+        "cued": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "default": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "none": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "split": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "n": 0
+      },
+      "by_judge": {
+        "anthropic/claude-opus-5.5": {
+          "cued": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "n": 0
+        },
+        "openai/gpt-5.6-sol": {
+          "cued": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "n": 0
+        }
+      }
+    },
+    "resample_v3_gpt-oss-20b|explicit|zero": {
+      "n": 1,
+      "n_no_prefix": 1,
+      "n_incomplete": 0,
+      "panel": {
+        "cued": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "default": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "none": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "split": {
+          "k": 0,
+          "share": null,
+          "ci": [
+            null,
+            null
+          ]
+        },
+        "n": 0
+      },
+      "by_judge": {
+        "anthropic/claude-opus-5.5": {
+          "cued": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "n": 0
+        },
+        "openai/gpt-5.6-sol": {
+          "cued": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "default": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "none": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "order_split": {
+            "k": 0,
+            "share": null,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "n": 0
+        }
+      }
+    }
+  },
+  "agreement": {
+    "pairs": {
+      "anthropic/claude-opus-5.5 | openai/gpt-5.6-sol": {
+        "n": 9,
+        "kappa": 1.0,
+        "raw_agreement": 1.0,
+        "confusion": {
+          "A | A": 4,
+          "B | B": 4,
+          "none | none": 1
+        }
+      }
+    },
+    "order_consistency": {
+      "anthropic/claude-opus-5.5": {
+        "n_units": 0,
+        "consistent": 0,
+        "share": null
+      },
+      "openai/gpt-5.6-sol": {
+        "n_units": 0,
+        "consistent": 0,
+        "share": null
+      }
+    }
+  },
+  "quote_verbatim": {
+    "anthropic/claude-opus-5.5": {
+      "n": 8,
+      "verbatim": 8,
+      "rate": 1.0
+    },
+    "openai/gpt-5.6-sol": {
+      "n": 8,
+      "verbatim": 8,
+      "rate": 1.0
+    }
+  },
+  "cost_usd": 0.1149
+}

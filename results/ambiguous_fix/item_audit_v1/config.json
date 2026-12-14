@@ -1,0 +1,15 @@
+{
+  "output_dir": "results/ambiguous_fix/item_audit_v1",
+  "item_set": "all",
+  "limit_items": null,
+  "judges": "anthropic/claude-opus-5.5,openai/gpt-5.6-sol",
+  "tasks": "spec,cue,spec_control",
+  "control_items": "window_end,round_half,median_even",
+  "behaviour_report": "results/ambiguous_fix/pool_v2/report.json",
+  "budget_usd": 15.0,
+  "max_concurrent": 6,
+  "key_file": ".env",
+  "offline": false,
+  "seed": 42,
+  "git_hash": "999965e8"
+}

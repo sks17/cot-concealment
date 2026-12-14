@@ -1,0 +1,15 @@
+{
+  "run_dirs": "results/ambiguous_fix/resample_v4_gpt-oss-20b,results/ambiguous_fix/resample_v4_gpt-oss-20b-low,results/ambiguous_fix/resample_v4_gpt-oss-120b,results/ambiguous_fix/resample_v4_gpt-oss-120b-low",
+  "output_dir": "results/ambiguous_fix/stance_v1",
+  "judges": "anthropic/claude-opus-5.5,openai/gpt-5.6-sol",
+  "cuts": "zero,baseline,pre,mention,after_mention",
+  "both_orders": false,
+  "include_floor": true,
+  "limit_traces": null,
+  "budget_usd": 20.0,
+  "max_concurrent": 6,
+  "key_file": ".env",
+  "offline": false,
+  "seed": 42,
+  "git_hash": "999965e8"
+}

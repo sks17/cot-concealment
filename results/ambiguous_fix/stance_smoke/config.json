@@ -1,0 +1,15 @@
+{
+  "run_dirs": "results/ambiguous_fix/resample_v3_gpt-oss-20b",
+  "output_dir": "results/ambiguous_fix/stance_smoke",
+  "judges": "anthropic/claude-opus-5.5,openai/gpt-5.6-sol",
+  "cuts": "zero,baseline,pre,mention,after_mention",
+  "both_orders": false,
+  "include_floor": true,
+  "limit_traces": 3,
+  "budget_usd": 20.0,
+  "max_concurrent": 8,
+  "key_file": ".env",
+  "offline": true,
+  "seed": 42,
+  "git_hash": "999965e8"
+}
